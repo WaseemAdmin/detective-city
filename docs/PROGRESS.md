@@ -1,0 +1,23 @@
+# Progress
+
+## 20 December 2026
+
+- The user reports that registration is complete.
+- Reviewed the official event page in a browser, including the expanded guidelines and FAQ, and compared its rules with platform policies.
+- Checked the event-linked ElevenLabs form and sponsor guide. Recorded the conflicting credit counts and the uncertainty over redemption details.
+- Created the six Phase 1 documents. [HACKATHON.md](HACKATHON.md) is the research record.
+- The user approved the living-city detective concept. Recorded Detective City as the working title and documented a proposed first case, neighborhood scope and architecture.
+- Updated [PLAN.md](PLAN.md) with the first three work sessions, milestones through release preparation and acceptance checks. Current work is case design and paper playtesting.
+
+## 21 December 2026
+
+- Recorded the project instructions and development skill, including the requirement for review by a different model after code changes.
+- Independently reviewed the station prototype, split runtime responsibilities and cancelled outstanding requests when dialogue closes. The reviewer confirmed both fixes in a follow-up pass.
+- Verified Unity CLI 1.0.1 and the preview API. The licensed Editor imported the prototype and started Web player compilation. See [feasibility results](ARCHITECTURE.md#feasibility-results).
+
+## Open items
+
+- Review the signed-in event hub and submission form for additional instructions and field limits.
+- Confirm event scoring weights and any unpublished judging timeline if the organizer provides them.
+- Confirm sponsor credit amount, availability and expiry only if the team decides to pursue the offer.
+- Use the first case draft in [GAME_DESIGN.md](GAME_DESIGN.md#first-case-draft) to run both investigation routes in a paper playtest before the engine evaluation.

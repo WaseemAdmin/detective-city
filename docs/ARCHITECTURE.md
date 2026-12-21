@@ -1,0 +1,99 @@
+# Architecture
+
+**Status** Unity 6.7 LTS (`6000.7.1f1`) and Web Build Support are installed. The licensed Editor has imported the station prototype and reached Web player compilation. Engine adoption remains pending the browser test. Hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
+
+## Engine recommendation
+
+**Recommended candidate** Unity 6.7 LTS, C# gameplay scripts, the Universal Render Pipeline (URP), and a Web build targeting WebGL 2. Unity released 6.7 LTS on 9 December 2026. Its Web target supports 64-bit desktop browsers with WebGL 2 and WebAssembly. Unity documents URP support on WebGL. Select an available maintained 6.7 patch for the authorized feasibility test and record the exact version if adopted. [Unity 6.7 LTS release] · [Unity Web browser compatibility] · [Unity render pipeline comparison]
+
+**Project fit on 20 December 2026.** The team has about six weeks until the official cutoff and targets 28 January for release readiness. C# experience transfers to gameplay and a potential ASP.NET Core service. Unity's scene, input and UI workflows suit the small 3D neighborhood, inspectable clues, character routines, conversation panel and notebook in the revised case. Prioritize a direct browser link so judges can start a free session without a separate download or account. The official rule is a link to a playable build, free for judges. Browser delivery is the project's proposed choice. [Project milestones](PLAN.md#milestones) · [Official dates](HACKATHON.md#5-official-dates) · [Submission rules](HACKATHON.md#4-submission-requirements) · [Unity gameplay programming]
+
+| Option | C# fit | Judge delivery | Assessment for the remaining time |
+| --- | --- | --- | --- |
+| **Unity 6.7 LTS + C#** | Gameplay stays in C#. Browser-side .NET APIs have platform limits. | Supported Web build for compatible desktop browsers. [Unity Web browser compatibility] · [Unity Web technical limitations] | Best fit for both priorities. Verify download size, frame rate, keyboard input during dialogue and hosted build headers early. |
+| **Godot 4.8 + C#** | Official .NET editor and C# support on desktop. | A desktop download is the practical route. Godot 4.8's official Web exporter does not support C# projects. [Godot C# documentation] · [Godot Web export] | Good C# desktop option if judging devices and download access are confirmed. |
+| **Godot 4.8 + GDScript** | GDScript for the client. An ASP.NET Core backend can still use C#. | Supported Web export with the Compatibility renderer, WebGL 2 and WebAssembly. Single-threaded export simplifies hosting. [Godot Web export] | Primary browser-first fallback if Unity's build misses the feasibility checks and the team accepts a different client language. |
+| **Babylon.js + TypeScript** | JavaScript or TypeScript in the client. The service can still use C#. | Browser-native 3D with a normal web deployment. [Babylon.js documentation] · [Babylon.js hosting guide] | Viable if the team can work quickly in TypeScript. The project would need to assemble the neighborhood authoring and interaction workflows it needs. |
+| **Stride 4.4 + C#** | C# and .NET are central to the engine. | Official build targets include desktop platforms. The published target list does not include Web. [Stride platforms] · [Stride 4.4 release notes] | Worth considering for a desktop-first .NET project. A download adds a step for judges in the current plan. |
+| **Unreal Engine 5.9** | The documented Web route needs a C++ project. A Blueprint project needs a C++ class for Web packaging. | Epic offers an experimental WebAssembly/WebGPU target. Native builds are another delivery option. [Unreal 5.9 release notes] · [Unreal Web packaging] | Higher toolchain and compatibility risk for this deadline and the team's C# preference. |
+
+### Proposed browser delivery
+
+- Serve the release build directly over HTTPS and verify the host's WebAssembly MIME type and compression headers against Unity's deployment instructions. Use a small 3D scene, modest textures and restrained lighting effects. Confirm the team's Unity Personal eligibility under the Editor terms before use. [Unity Web deployment] · [Unity Editor terms]
+- For the hosted AI prototype, keep the authored solution, session state and provider credentials in the proposed ASP.NET Core service. Use asynchronous JSON requests from Unity through `UnityWebRequest`. Prefer serving the build and API from the same origin. If hosted separately, configure the API to allow the exact game origin. Use authored answers when the model is unavailable, with case-critical facts still governed by the game rules. [Unity Web networking] · [First case design](GAME_DESIGN.md#first-case-draft)
+
+### Feasibility test before adopting the engine
+
+1. After installation is authorized, build one station room, one walkable passage, one inspectable clue and one dialogue panel. Use placeholder art and an authored response returned over HTTP from a small test endpoint.
+2. Launch the hosted HTTPS build with an empty cache on a second computer using Chrome or Edge, and try one additional desktop browser. Check whether a judge can enter directly, move, inspect the clue, type into dialogue, leave dialogue and resume movement. Verify the HTTPS build can exchange JSON with the API and complete the interaction when the model is unavailable.
+3. Record compressed download size, time to the first controllable frame and frame rate while walking on the test laptop. Use 30 FPS as the provisional minimum during the basic scene test. Repeat the measurements with the complete neighborhood before release and track cold-load performance as content grows.
+4. Time-box the feasibility test to two focused sessions. Prefer the Godot 4.8 + GDScript Web fallback if a blocker prevents a playable browser build within this time box. Revisit the desktop download route if judge access and the target OS are confirmed. Record the outcome before starting production scenes.
+
+### Station prototype
+
+The Unity project lives under [game](../game). The blockout contains a station exhibit room, a walkable passage, the yellow Spill 07 tag and the caretaker's dialogue panel. It uses primitive geometry and a stationary camera to keep the trial focused on movement, inspection, browser text input and the request/response loop. The preview host uses local authored replies.
+
+1. Open `game` with Unity `6000.7.1f1`. Use **Detective City → Open Station Prototype** to prepare the scene and open it for Play Mode. Use **Detective City → Build Station Web** to export to `game/Builds/Web`. The same Web build is available through the batch method `DetectiveCity.StationPrototypeBuild.BuildWeb`.
+2. From the workspace root, run `dotnet run --project game/Preview/DetectiveCity.Preview.csproj` with the .NET 10 SDK and open `http://localhost:5180/`. The preview host serves the Web build and dialogue endpoint from the same origin. The local HTTP preview is separate from the eventual public HTTPS deployment.
+3. Move with WASD or the arrow keys. Approach the yellow tag and press **E** to read it. Close it, walk through the passage and press **E** next to the caretaker. Type a question, press **Enter** or **Ask**, then close the panel and resume movement. Run the host with the additional arguments `-- --simulate-dialogue-failure true` to exercise the authored fallback in the player.
+
+The station code gives each responsibility a clear owner. `StationPrototype` handles movement and interaction state, `StationLayout` creates the blockout, `StationPanelView` draws the clue and dialogue panels, and `StationDialogue` sends and cancels requests. The local preview host serves the Web player and authored HTTP replies.
+
+Unity CLI **1.0.1** is installed locally and reported an active sign-in. On Windows, if `unity` is unavailable on the command line, check `%LOCALAPPDATA%\Unity\bin\unity.exe`. The station's existing export command runs directly in the Editor.
+
+### Feasibility results
+
+| Check on 21 December 2026 | Observed result |
+| --- | --- |
+| Unity installation | Verified Unity Technologies signatures for the Windows installers. Confirmed Editor `6000.7.1f1` and its `WebGLSupport` module at the install location. Unity Hub 4.0.3 is installed. [Unity 6000.7.1f1 release notes] |
+| Prototype source | Added the generated station scene workflow, character movement, an inspectable clue, keyboard-driven dialogue and an authored fallback. Both Unity scripts passed a C# syntax check. Unity import and execution still need verification. |
+| Preview API | Built with the installed .NET 10 SDK with zero warnings or errors. A valid question returned HTTP 200 with the expected authored reply. A blank question returned 400 and a forced outage returned 503. |
+| Web export | The first batch run stopped at license activation. A later run after sign-in imported the project, saved the station scene and reached Web player compilation. [Unity license activation] |
+| Browser play and performance | Movement, clue inspection, dialogue focus and fallback inside the Web player, cold-load size and time, and frame rate still require a browser check. |
+| Independent code review | A different model reviewed the source and checked the fixes. The station runtime now has four focused classes. Closing dialogue or disabling the component stops its coroutine and cancels the HTTP request. The preview API checks still return the expected 200, 400 and 503 statuses. |
+
+**Resume point** Run the browser checks above after Web export and record the result before adopting the engine for production scenes.
+
+[Unity 6.7 LTS release]: https://unity.com/blog/unity-6.7-lts-is-now-available
+[Unity 6000.7.1f1 release notes]: https://unity.com/releases/editor/whats-new/6000.7.1f1
+[Unity license activation]: https://docs.unity.com/en-us/hub/manage-license
+[Unity Web browser compatibility]: https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/webgl/intro/browsercompatibility
+[Unity Web technical limitations]: https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/webgl/intro/technical-overview
+[Unity render pipeline comparison]: https://docs.unity.com/en-us/engine/6000.7/manual/render-pipelines/choose-a-render-pipeline/feature-comparison
+[Unity gameplay programming]: https://docs.unity.com/en-us/engine/6000.7/manual/scripting
+[Unity Web deployment]: https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/webgl/building-distribution/deploying
+[Unity Web networking]: https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/webgl/develop/networking
+[Unity Editor terms]: https://unity.com/legal/editor-terms-of-service/software
+[Godot C# documentation]: https://docs.godotengine.org/en/4.8/tutorials/scripting/c_sharp/index.html
+[Godot Web export]: https://docs.godotengine.org/en/4.8/tutorials/export/exporting_for_web.html
+[Babylon.js documentation]: https://doc.babylonjs.com/journey/learningTheDocs/
+[Babylon.js hosting guide]: https://doc.babylonjs.com/journey/theFirstStep
+[Stride platforms]: https://doc.stride3d.net/latest/en/manual/platforms/
+[Stride 4.4 release notes]: https://doc.stride3d.net/en/release-notes/4.4.html
+[Unreal 5.9 release notes]: https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes?application_version=5.9
+[Unreal Web packaging]: https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project-for-webassembly
+
+## Proposed first playable architecture
+
+| Concern | Proposed responsibility |
+| --- | --- |
+| Game client | The recommended Unity/C# client renders the neighborhood and characters and handles movement, interaction prompts, conversations, the notebook and the deduction screen. |
+| Investigation rules | Own the fixed timeline and evidence, validate player actions, apply changes to the current session and determine the case result. Start with one case that can run using authored dialogue. |
+| Game service | Evaluate ASP.NET Core based on the preference for C# and .NET. For a public build with hosted AI, keep provider credentials, private character knowledge and authoritative session state in the server process. |
+| Dialogue | Receive the player's message and a limited view of one character's known facts and relevant history. Return text and, where applicable, a proposed clue. The rules verify clue availability and validate session changes. Authored replies preserve the path through the case when AI is unavailable. |
+| Case and session storage | Keep the authored case in versioned data files. Start with one isolated, resettable session per player in memory. Revisit durable storage if saves, restart recovery or multiple server instances become required. |
+
+For the first integration, check response time, invalid model output, duplicate actions and simultaneous play from two independent sessions. See the [implementation sequence](PLAN.md#implementation-sequence).
+
+## Topics for the architecture review
+
+| Topic | What to document when selected |
+| --- | --- |
+| Stack and target | Game requirements, team familiarity, licensing, packaging and how judges will launch the build. |
+| Game systems | Responsibility for input, game state, rules, rendering and audio as the concept calls for them. |
+| Content pipeline | Asset sources, import workflow, AI contributions, reproducibility and attribution. |
+| Runtime AI | Verify the benefit in free-text questioning, agree character context and clue validation, set request limits, and exercise failure behavior. |
+| Delivery | Build and run instructions, public playable URL, configuration and release verification. |
+| Verification | Playthrough checks, controls, stability, performance targets and judging access. |
+
+Record architecture decisions and their rationale in [DECISIONS.md](DECISIONS.md).

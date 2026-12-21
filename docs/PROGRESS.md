@@ -15,10 +15,12 @@
 - Independently reviewed the station prototype, split runtime responsibilities and cancelled outstanding requests when dialogue closes. The reviewer confirmed both fixes in a follow-up pass.
 - Verified Unity CLI 1.0.1 and the preview API. Unity exported the station to Web, and the local preview served the player page and WebAssembly. Interactive browser checks remain open after a browser automation startup failure. See [feasibility results](ARCHITECTURE.md#feasibility-results).
 - Published the reviewed Unity project, instructions and README to the public [Detective City repository](https://github.com/WaseemAdmin/detective-city).
+- Retried the station playthrough. The browser tool failed at startup. Confirmed HTTP delivery of the player and all four build files, then verified the caretaker's authored reply and blank-question validation. Recorded the remaining browser steps in [README.md](../README.md#station-playthrough-checklist).
+- Added two proposed neighborhood layouts and the next three-location milestone to [PLAN.md](PLAN.md#proposed-next-milestone).
 
 ## Open items
 
 - Review the signed-in event hub and submission form for additional instructions and field limits.
 - Confirm event scoring weights and any unpublished judging timeline if the organizer provides them.
 - Confirm sponsor credit amount, availability and expiry only if the team decides to pursue the offer.
-- Use the first case draft in [GAME_DESIGN.md](GAME_DESIGN.md#first-case-draft) to run both investigation routes in a paper playtest before the engine evaluation.
+- Run the interactive station checklist and approve a neighborhood layout before building it. A first-time player still needs to test both investigation routes.

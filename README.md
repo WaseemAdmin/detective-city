@@ -9,8 +9,20 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 | First case design | The missing pocket watch case has two routes through evidence and witness statements. Both routes were checked in a paper walkthrough. |
 | Station prototype | Source includes one room, a passage, the Spill 07 clue and a dialogue panel. The preview uses authored answers over HTTP and an authored fallback. |
 | Code review | A second model reviewed the station code. The runtime now separates scene construction, player interactions, UI and dialogue requests. Closing dialogue cancels its outstanding request. |
-| Web feasibility | Unity successfully exported the station. The local preview returned the player page and served WebAssembly with the expected content type. An interactive browser playthrough is pending. |
-| Next milestone | Play through the exported station in a desktop browser and verify movement, clue inspection, dialogue input and fallback. The first complete neighborhood case follows that check. |
+| Web feasibility | Unity exported the station successfully. The local page, JavaScript loader, framework, data and WebAssembly all returned HTTP 200. The caretaker endpoint returned its authored reply and rejected a blank question with HTTP 400. |
+| Interactive station playthrough | Pending. The browser tool failed before opening the page, including after a reset. The successful HTTP checks verify delivery and the dialogue endpoint. |
+| Next milestone | Complete the station playthrough and choose a three-location neighborhood layout. See the [proposed next milestone](docs/PLAN.md#proposed-next-milestone). |
+
+## Station playthrough checklist
+
+Open the [local demo](http://localhost:5180/) after starting the preview host and click the game canvas once.
+
+| Try | Expected result | Result |
+| --- | --- | --- |
+| Walk from the exhibition room into the passage with **W**, then return to the room. | The player moves along the passage and can return to the exhibit. | Pending in the browser. |
+| Approach the yellow tag and press **E**. | The inspection panel shows **Spill 07** and its time. Close it to continue. | Pending in the browser. |
+| Walk to the caretaker, press **E**, type `Where is the watch?` and press **Enter** or **Ask**. | The dialogue shows the caretaker's reply pointing to the yellow spill tag. While typing, movement stays paused. | HTTP reply verified. Dialogue display and movement pause are pending in the browser. |
+| Close the dialogue with **Close** or **Esc**, then hold **S** to walk back. | The panel closes and the player moves immediately. | Pending in the browser. |
 
 ## Project layout
 

@@ -1,6 +1,6 @@
 # Detective City Project Plan
 
-**Concept approved** 20 December 2026. Detective City is the working title for an original investigation game set in a living city. The current work is designing the first case.
+**Concept approved** 20 December 2026. Detective City is the working title for an original investigation game set in a living city. The station prototype has a Web export and the interactive playthrough is pending.
 
 **Official submission cutoff** 31 January 2027 at 22:59 UTC, 23:59 Warsaw time, or 1 February 2027 at 00:59 Jerusalem time. The dates below are proposed project milestones. [Official dates](HACKATHON.md#5-official-dates)
 
@@ -19,6 +19,19 @@ Build one compact, walkable neighborhood with three distinct locations and one c
 **Release scope** Include movement and interaction, readable notes and evidence, two discoverable routes to the solution, free-text questioning with character-specific AI replies, and a fallback that preserves case-critical clues. The official event permits AI-assisted development without runtime AI. Live dialogue is a project design target because it lets players express their own suspicions. [AI use in the event](HACKATHON.md#10-ai-assisted-development-versus-ai-in-gameplay)
 
 **Expansion after the demo is stable** Consider additional characters and routines, linked cases, a larger neighborhood and longer-term relationships. A second district, vehicles, multiplayer, accounts and an open-ended city simulation belong to later versions.
+
+## Proposed next milestone
+
+Finish the [station playthrough](../README.md#station-playthrough-checklist) before building the neighborhood. Use the **exhibition hall**, **café** and **station office** from the revised watch case in either layout. The choice to approve is how they connect. [First case design](GAME_DESIGN.md#first-case-draft)
+
+| Layout option | Player experience | Trade-off |
+| --- | --- | --- |
+| **Short loop** | Start at the exhibition hall. A street segment leads to the café, and a clearly signed passage connects back through the station office. The player can decide which lead to follow first and revisit people without retracing the entire route. | Stronger feeling of a walkable neighborhood. It needs an extra connection and clear sightlines so the player stays oriented. |
+| **Station hub** | The exhibition hall is the landmark. One short branch leads to the café doorway, and another leads to the station office. Both are accessible from the start. | Fastest to build and easiest to navigate. Returning through the hall more often makes the map feel smaller. |
+
+**Recommendation.** Choose the short loop if it fits on one blockout and each connection clarifies a route. The station hub is a workable option if the extra connection slows the first complete case. The layout is pending the user's choice.
+
+After the choice, sketch and label the three locations and trace both solution routes. Build the approved map in Unity with placeholder geometry. Reuse the station's movement, clue inspection and dialogue panel. Place the existing case clues and authored witness facts at their intended locations, then verify that a player can visit the office early, backtrack and finish the case through either route. Use that playthrough to decide where visual detail and live AI add value.
 
 ## Milestones
 

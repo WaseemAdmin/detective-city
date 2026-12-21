@@ -1,6 +1,6 @@
 # Architecture
 
-**Status** Unity 6.7 LTS (`6000.7.1f1`) and Web Build Support are installed. The licensed Editor has imported the station prototype and reached Web player compilation. Engine adoption remains pending the browser test. Hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
+**Status** Unity 6.7 LTS (`6000.7.1f1`) successfully exported the station prototype to Web. The local preview serves the build. Engine adoption remains pending interactive browser checks. Hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
 
 ## Engine recommendation
 
@@ -48,11 +48,12 @@ Unity CLI **1.0.1** is installed locally and reported an active sign-in. On Wind
 | Unity installation | Verified Unity Technologies signatures for the Windows installers. Confirmed Editor `6000.7.1f1` and its `WebGLSupport` module at the install location. Unity Hub 4.0.3 is installed. [Unity 6000.7.1f1 release notes] |
 | Prototype source | Added the generated station scene workflow, character movement, an inspectable clue, keyboard-driven dialogue and an authored fallback. Both Unity scripts passed a C# syntax check. Unity import and execution still need verification. |
 | Preview API | Built with the installed .NET 10 SDK with zero warnings or errors. A valid question returned HTTP 200 with the expected authored reply. A blank question returned 400 and a forced outage returned 503. |
-| Web export | The first batch run stopped at license activation. A later run after sign-in imported the project, saved the station scene and reached Web player compilation. [Unity license activation] |
-| Browser play and performance | Movement, clue inspection, dialogue focus and fallback inside the Web player, cold-load size and time, and frame rate still require a browser check. |
+| Web export | The first batch run stopped at license activation. After sign-in, Unity compiled and exported the station successfully with exit code 0 and reported a 30,934,858-byte build. [Unity license activation] |
+| HTTP delivery | The local preview returned HTTP 200 for the Unity player page. The build contains `Web.wasm` (23,976,364 bytes), served as `application/wasm`. These sizes describe build output, before transfer compression. |
+| Browser play and performance | Browser automation failed at startup after a reset and retry. Movement, clue inspection, dialogue focus and fallback inside the Web player, cold-load transfer size and time, and frame rate still require an interactive check. |
 | Independent code review | A different model reviewed the source and checked the fixes. The station runtime now has four focused classes. Closing dialogue or disabling the component stops its coroutine and cancels the HTTP request. The preview API checks still return the expected 200, 400 and 503 statuses. |
 
-**Resume point** Run the browser checks above after Web export and record the result before adopting the engine for production scenes.
+**Resume point** Open the local Web player and run the interactive browser checks above before adopting the engine for production scenes.
 
 [Unity 6.7 LTS release]: https://unity.com/blog/unity-6.7-lts-is-now-available
 [Unity 6000.7.1f1 release notes]: https://unity.com/releases/editor/whats-new/6000.7.1f1

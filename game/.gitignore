@@ -5,6 +5,7 @@
 [Uu]ser[Ss]ettings/
 [Bb]uilds/
 [Bb]in/
+/Data/Plugins/lib_burst_generated.*
 *.csproj.user
 *.slnx
 /*.sln

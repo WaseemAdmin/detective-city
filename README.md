@@ -9,8 +9,8 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 | First case design | The missing pocket watch case has two routes through evidence and witness statements. Both routes were checked in a paper walkthrough. |
 | Station prototype | Source includes one room, a passage, the Spill 07 clue and a dialogue panel. The preview uses authored answers over HTTP and an authored fallback. |
 | Code review | A second model reviewed the station code. The runtime now separates scene construction, player interactions, UI and dialogue requests. Closing dialogue cancels its outstanding request. |
-| Web feasibility | Unity and Web Build Support are installed locally. The licensed Editor imports the project and starts compiling the Web player. The browser playthrough is tracked in the architecture notes. |
-| Next milestone | Export and test the station prototype. The first complete neighborhood case follows the feasibility test. |
+| Web feasibility | Unity successfully exported the station. The local preview returned the player page and served WebAssembly with the expected content type. An interactive browser playthrough is pending. |
+| Next milestone | Play through the exported station in a desktop browser and verify movement, clue inspection, dialogue input and fallback. The first complete neighborhood case follows that check. |
 
 ## Project layout
 

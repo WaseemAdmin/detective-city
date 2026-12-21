@@ -13,7 +13,8 @@
 
 - Recorded the project instructions and development skill, including the requirement for review by a different model after code changes.
 - Independently reviewed the station prototype, split runtime responsibilities and cancelled outstanding requests when dialogue closes. The reviewer confirmed both fixes in a follow-up pass.
-- Verified Unity CLI 1.0.1 and the preview API. The licensed Editor imported the prototype and started Web player compilation. See [feasibility results](ARCHITECTURE.md#feasibility-results).
+- Verified Unity CLI 1.0.1 and the preview API. Unity exported the station to Web, and the local preview served the player page and WebAssembly. Interactive browser checks remain open after a browser automation startup failure. See [feasibility results](ARCHITECTURE.md#feasibility-results).
+- Published the reviewed Unity project, instructions and README to the public [Detective City repository](https://github.com/WaseemAdmin/detective-city).
 
 ## Open items
 

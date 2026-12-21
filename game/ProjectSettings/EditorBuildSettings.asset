@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Station/Station.unity
     guid: 23940c9d38beb764098be3c5a884aec4
+  - enabled: 1
+    path: Assets/Station/Neighborhood.unity
+    guid: 44ba5cd6215cf7841b7562378cf98ea2
   m_configObjects: {}

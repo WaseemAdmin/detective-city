@@ -10,8 +10,10 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 | Station prototype | Source includes one room, a passage, the Spill 07 clue and a dialogue panel. The preview uses authored answers over HTTP and an authored fallback. |
 | Code review | A second model reviewed the station code. The runtime now separates scene construction, player interactions, UI and dialogue requests. Closing dialogue cancels its outstanding request. |
 | Web feasibility | Unity exported the station successfully. The local page, JavaScript loader, framework, data and WebAssembly all returned HTTP 200. The caretaker endpoint returned its authored reply and rejected a blank question with HTTP 400. |
-| Interactive station playthrough | Pending. The browser tool failed before opening the page, including after a reset. The successful HTTP checks verify delivery and the dialogue endpoint. |
-| Next milestone | Complete the station playthrough and choose a three-location neighborhood layout. See the [proposed next milestone](docs/PLAN.md#proposed-next-milestone). |
+| Interactive station playthrough | The developer confirmed the station works in their browser. The automated browser attempt stopped before opening the page. |
+| First neighborhood | The exhibition hall is the hub. The blockout has a north passage to the café and an east passage to the office, three witnesses, a notebook and a deduction panel. Unity exported it to Web and the local preview served the player and its assets successfully. |
+| Watch case | Both routes solved in HTTP tests. Office-first recovery, repeat inspection, incorrect deductions, session isolation and restart also passed. |
+| Next milestone | Play both routes in the neighborhood Web player and tune the signs and evidence prompts using the results. The automated browser tool stopped before loading the new player. [Blockout sketch and route checks](docs/PLAN.md#blockout-sketch) |
 
 ## Station playthrough checklist
 
@@ -19,10 +21,10 @@ Open the [local demo](http://localhost:5180/) after starting the preview host an
 
 | Try | Expected result | Result |
 | --- | --- | --- |
-| Walk from the exhibition room into the passage with **W**, then return to the room. | The player moves along the passage and can return to the exhibit. | Pending in the browser. |
-| Approach the yellow tag and press **E**. | The inspection panel shows **Spill 07** and its time. Close it to continue. | Pending in the browser. |
-| Walk to the caretaker, press **E**, type `Where is the watch?` and press **Enter** or **Ask**. | The dialogue shows the caretaker's reply pointing to the yellow spill tag. While typing, movement stays paused. | HTTP reply verified. Dialogue display and movement pause are pending in the browser. |
-| Close the dialogue with **Close** or **Esc**, then hold **S** to walk back. | The panel closes and the player moves immediately. | Pending in the browser. |
+| Walk from the exhibition room into the passage with **W**, then return to the room. | The player moves along the passage and can return to the exhibit. | General user confirmation for the demo. |
+| Approach the yellow tag and press **E**. | The inspection panel shows **Spill 07** and its time. Close it to continue. | General user confirmation for the demo. |
+| Walk to the caretaker, press **E**, type `Where is the watch?` and press **Enter** or **Ask**. | The dialogue shows the caretaker's reply pointing to the yellow spill tag. While typing, movement stays paused. | The HTTP reply was verified separately. |
+| Close the dialogue with **Close** or **Esc**, then hold **S** to walk back. | The panel closes and the player moves immediately. | General user confirmation for the demo. |
 
 ## Project layout
 
@@ -34,6 +36,23 @@ Open the [local demo](http://localhost:5180/) after starting the preview host an
 | [docs](docs) | Official hackathon research, case design, architecture, plan and progress. |
 
 ## Run locally
+
+### Neighborhood case
+
+1. Open `game` in Unity **6.7 LTS, 6000.7.1f1** with Web Build Support. Choose **Detective City → Open Neighborhood Blockout** for the Editor scene or **Detective City → Build Neighborhood Web** to export it.
+2. Start the neighborhood preview from the repository root. This runs on port 5181. To run it while the original station host is open, use a separate build output.
+
+   ```powershell
+   dotnet build game/Preview/DetectiveCity.Preview.csproj -o game/Preview/bin/Neighborhood
+   Push-Location game/Preview
+   dotnet bin/Neighborhood/DetectiveCity.Preview.dll --neighborhood true
+   Pop-Location
+   ```
+
+3. After exporting, open the [neighborhood demo](http://localhost:5181/). Use **WASD** to move, **E** to inspect or speak, and **N** to open the notebook. Choose **Deduction** to submit or restart the case. Editor Play Mode also uses the neighborhood service on port 5181.
+4. To playtest, take the east passage and follow the physical records on one run. Restart, take the north passage and follow the witness accounts on another. Recover the matching watch on both runs. The [route checklist](docs/PLAN.md#blockout-sketch) gives the exact evidence and expected result.
+
+### Original station prototype
 
 1. Use Unity **6.7 LTS, 6000.7.1f1** with Web Build Support and an active Editor license. Open `game` as the Unity project.
 2. Choose **Detective City → Open Station Prototype** and press **Play**, or choose **Detective City → Build Station Web** to export a browser build.

@@ -1,6 +1,6 @@
 # Detective City Project Plan
 
-**Concept approved** 20 December 2026. Detective City is the working title for an original investigation game set in a living city. The station prototype has a Web export and the interactive playthrough is pending.
+**Concept approved** 20 December 2026. Detective City is the working title for an original investigation game set in a living city. The user reported that the local station demo works and approved the station hub for the first neighborhood.
 
 **Official submission cutoff** 31 January 2027 at 22:59 UTC, 23:59 Warsaw time, or 1 February 2027 at 00:59 Jerusalem time. The dates below are proposed project milestones. [Official dates](HACKATHON.md#5-official-dates)
 
@@ -20,18 +20,32 @@ Build one compact, walkable neighborhood with three distinct locations and one c
 
 **Expansion after the demo is stable** Consider additional characters and routines, linked cases, a larger neighborhood and longer-term relationships. A second district, vehicles, multiplayer, accounts and an open-ended city simulation belong to later versions.
 
-## Proposed next milestone
+## First neighborhood milestone
 
-Finish the [station playthrough](../README.md#station-playthrough-checklist) before building the neighborhood. Use the **exhibition hall**, **café** and **station office** from the revised watch case in either layout. The choice to approve is how they connect. [First case design](GAME_DESIGN.md#first-case-draft)
+Use the **exhibition hall**, **café** and **station office** from the revised watch case. The user chose the station hub, with a separate passage from the hall to each destination. [First case design](GAME_DESIGN.md#first-case-draft)
 
 | Layout option | Player experience | Trade-off |
 | --- | --- | --- |
 | **Short loop** | Start at the exhibition hall. A street segment leads to the café, and a clearly signed passage connects back through the station office. The player can decide which lead to follow first and revisit people without retracing the entire route. | Stronger feeling of a walkable neighborhood. It needs an extra connection and clear sightlines so the player stays oriented. |
 | **Station hub** | The exhibition hall is the landmark. One short branch leads to the café doorway, and another leads to the station office. Both are accessible from the start. | Fastest to build and easiest to navigate. Returning through the hall more often makes the map feel smaller. |
 
-**Recommendation.** Choose the short loop if it fits on one blockout and each connection clarifies a route. The station hub is a workable option if the extra connection slows the first complete case. The layout is pending the user's choice.
+### Blockout sketch
 
-After the choice, sketch and label the three locations and trace both solution routes. Build the approved map in Unity with placeholder geometry. Reuse the station's movement, clue inspection and dialogue panel. Place the existing case clues and authored witness facts at their intended locations, then verify that a player can visit the office early, backtrack and finish the case through either route. Use that playthrough to decide where visual detail and live AI add value.
+```text
+           [Café / owner]
+                  |
+           North passage
+                  |
+  [Exhibition hall / start] -- East passage -- [Station office]
+     tag · attendant                        slip · watch · caretaker
+```
+
+| Route | First playable sequence | Completion check |
+| --- | --- | --- |
+| Physical evidence | Start at the exhibit, inspect Spill 07, then use the east passage to find the transfer slip and match the watch. | Submit the caretaker, the leak and the station office with all three cards. Starting in the office must still allow the player to return for the spill tag. |
+| Witness accounts | Ask the attendant, take the north passage to the café, then return through the hall and show the sighting to the caretaker. Identify the watch in the office. | Submit the same conclusion with both statements and the watch. The spill tag and transfer slip are optional on this route. |
+
+Build this map with placeholder geometry, the existing movement controls, a notebook, authored witness topics and the deduction panel. Check the two routes in fresh sessions, turn back from both locations through the hall, submit a guess with missing evidence, and confirm that restart clears the notebook. A subsequent browser playthrough will guide map readability and the choice of a first live AI feature.
 
 ## Milestones
 

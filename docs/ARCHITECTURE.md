@@ -1,6 +1,6 @@
 # Architecture
 
-**Status** Unity 6.7 LTS (`6000.7.1f1`) successfully exported the station prototype to Web. The local preview serves the build. Engine adoption remains pending interactive browser checks. Hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
+**Status** The developer reported that the local Unity Web station prototype works and proceeded with the exhibition hall hub. The first neighborhood uses authored interaction topics and a server-owned case session. Public hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
 
 ## Engine recommendation
 
@@ -53,7 +53,16 @@ Unity CLI **1.0.1** is installed locally and reported an active sign-in. On Wind
 | Browser play and performance | The browser tool failed before opening the local page on the playthrough attempt and the retry. Player movement, inspection, typing, closing dialogue, fallback in the player, cold-load time and frame rate remain open. Use the [README checklist](../README.md#station-playthrough-checklist) to distinguish these checks from HTTP delivery. |
 | Independent code review | A different model reviewed the source and checked the fixes. The station runtime now has four focused classes. Closing dialogue or disabling the component stops its coroutine and cancels the HTTP request. The preview API checks still return the expected 200, 400 and 503 statuses. |
 
-**Resume point** Open the local Web player and run the interactive browser checks above before adopting the engine for production scenes.
+The developer subsequently confirmed that the station works in their browser. This is a user-reported playthrough. Frame rate and cold-load transfer measurements remain open.
+
+## First neighborhood prototype
+
+- The Unity scene shares the station's blockout primitives and player controls. The layout creates the exhibition hub, two walkable passages and interaction points. The view draws navigation signs, authored witness topics, the notebook and the deduction screen.
+- The preview host serves the neighborhood Web build on port 5181 when started with `--neighborhood true`. The separate build directory keeps the earlier station demo available on port 5180. [Run instructions](../README.md#neighborhood-case)
+- The watch case service validates each authored interaction and submission. It keeps each player's notebook and solved state in a separate in-memory session. Repeating an interaction awards each evidence card once. Restart clears only the active session.
+- HTTP checks exercised both complete proof routes, an office-first partial route, an unsupported interaction, an incorrect deduction, duplicate evidence prevention, session isolation and restart. The original station dialogue endpoint also responded as expected.
+- Independent source review found mismatched preview configuration, missing projected navigation labels and stale client state after replacing an expired session. The fixes use a consistent preview port, scene signs and an initial/replacement session reset. Follow-up source review confirmed all three changes.
+- Unity exported the neighborhood successfully. The local player page and all four assets returned HTTP 200, including the 24,039,264-byte WebAssembly file with the correct media type. The same local host opened a new case session. Browser automation failed at startup, so the new layout, player controls and panel rendering still need an interactive walkthrough.
 
 [Unity 6.7 LTS release]: https://unity.com/blog/unity-6.7-lts-is-now-available
 [Unity 6000.7.1f1 release notes]: https://unity.com/releases/editor/whats-new/6000.7.1f1

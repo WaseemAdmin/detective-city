@@ -34,7 +34,7 @@ namespace DetectiveCity
                 return;
             }
 
-            MovePlayer();
+            BlockoutScene.MoveDetective(station.Player);
             if (Input.GetKeyDown(KeyCode.E))
                 Interact();
         }
@@ -52,21 +52,6 @@ namespace DetectiveCity
                 Interact();
             if (action == StationPanelAction.Close)
                 ClosePanel();
-        }
-
-        private void MovePlayer()
-        {
-            float horizontal = Direction(KeyCode.D, KeyCode.RightArrow, KeyCode.A, KeyCode.LeftArrow);
-            float vertical = Direction(KeyCode.W, KeyCode.UpArrow, KeyCode.S, KeyCode.DownArrow);
-            Vector3 move = Vector3.ClampMagnitude(new Vector3(horizontal, 0, vertical), 1f);
-            station.Player.SimpleMove(move * 3f);
-        }
-
-        private static float Direction(KeyCode forward, KeyCode alternateForward, KeyCode back, KeyCode alternateBack)
-        {
-            float positive = Input.GetKey(forward) || Input.GetKey(alternateForward) ? 1f : 0f;
-            float negative = Input.GetKey(back) || Input.GetKey(alternateBack) ? 1f : 0f;
-            return positive - negative;
         }
 
         private StationPanel NearbyInteraction()

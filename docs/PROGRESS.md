@@ -16,11 +16,14 @@
 - Verified Unity CLI 1.0.1 and the preview API. Unity exported the station to Web, and the local preview served the player page and WebAssembly. Interactive browser checks remain open after a browser automation startup failure. See [feasibility results](ARCHITECTURE.md#feasibility-results).
 - Published the reviewed Unity project, instructions and README to the public [Detective City repository](https://github.com/WaseemAdmin/detective-city).
 - Retried the station playthrough. The browser tool failed at startup. Confirmed HTTP delivery of the player and all four build files, then verified the caretaker's authored reply and blank-question validation. Recorded the remaining browser steps in [README.md](../README.md#station-playthrough-checklist).
-- Added two proposed neighborhood layouts and the next three-location milestone to [PLAN.md](PLAN.md#proposed-next-milestone).
+- Added two proposed neighborhood layouts and the next three-location milestone to [PLAN.md](PLAN.md#first-neighborhood-milestone).
+- The developer confirmed the station demo works and chose the exhibition hall as the neighborhood hub. Recorded the decision and sketched both investigation routes. [Blockout sketch](PLAN.md#blockout-sketch)
+- Implemented the hub scene, authored witness interactions, notebook and deduction. Both evidence routes, office-first recovery, duplicate prevention and session reset passed HTTP tests. Independent source review checked the preview port, signs and session reset fixes.
+- Exported and served the neighborhood Web player on port 5181. Its page, assets and new-case response passed the local checks. The browser tool failed before opening the new build.
 
 ## Open items
 
 - Review the signed-in event hub and submission form for additional instructions and field limits.
 - Confirm event scoring weights and any unpublished judging timeline if the organizer provides them.
 - Confirm sponsor credit amount, availability and expiry only if the team decides to pursue the offer.
-- Run the interactive station checklist and approve a neighborhood layout before building it. A first-time player still needs to test both investigation routes.
+- Run both investigation routes in the neighborhood Web player and check whether a first-time player can follow the signs and evidence prompts.

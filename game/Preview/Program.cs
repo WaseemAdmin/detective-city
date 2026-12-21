@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://localhost:5180");
+bool neighborhood = builder.Configuration.GetValue<bool>("neighborhood");
+builder.WebHost.UseUrls(builder.Configuration["urls"] ?? (neighborhood ? "http://localhost:5181" : "http://localhost:5180"));
+builder.Services.AddMemoryCache();
 builder.Services.AddResponseCompression(options =>
 {
     options.Providers.Add<BrotliCompressionProvider>();
@@ -14,7 +16,8 @@ builder.Services.AddResponseCompression(options =>
 builder.Services.Configure<BrotliCompressionProviderOptions>(options => options.Level = CompressionLevel.Fastest);
 
 var app = builder.Build();
-string webRoot = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "../Builds/Web"));
+string buildFolder = neighborhood ? "NeighborhoodWeb" : "Web";
+string webRoot = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "../Builds", buildFolder));
 bool hasBuild = File.Exists(Path.Combine(webRoot, "index.html"));
 if (hasBuild)
 {
@@ -28,7 +31,7 @@ if (hasBuild)
 }
 else
 {
-    app.MapGet("/", () => Results.Text("Build the Unity Web player to game/Builds/Web first.", statusCode: 503));
+    app.MapGet("/", () => Results.Text($"Build the Unity Web player to game/Builds/{buildFolder} first.", statusCode: 503));
 }
 
 app.MapPost("/api/prototype/dialogue", (DialogueQuestion request) =>
@@ -44,6 +47,7 @@ app.MapPost("/api/prototype/dialogue", (DialogueQuestion request) =>
     return Results.Ok(new { line });
 });
 
+app.MapWatchCase();
 app.Run();
 
 internal sealed record DialogueQuestion(string? Question);

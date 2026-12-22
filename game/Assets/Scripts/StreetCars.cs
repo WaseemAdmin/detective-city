@@ -19,25 +19,25 @@ namespace DetectiveCity
             var car = new StreetCars(saloon ? (x < -7 ? "Enamel" : "Claret") : z < 0 ? "Ochre" : "GalleryGreen");
             car.Build(saloon);
             car.body.Fit(street, root);
+            var rail = new GameObject("Window beltline").transform;
+            rail.SetParent(root, false);
+            rail.localPosition = new Vector3(0, 1.207f, saloon ? -.56f : -.26f);
+            PeriodCabin.Mount(rail, street.CabinFittings, street.Finish(car.paint),
+                street.Finish(Metal), street.Finish(Rubber), 1.4f, saloon ? 2.32f : 1.72f);
             street.Barrier(origin + Vector3.up * .9f, new(1.99f, 1.87f, 4.22f));
-            Contact(street, origin);
+            Contact(street, origin, new(3.3f,6,1), .83f);
+            foreach (int side in new[] { -1, 1 })
+            foreach (int end in new[] { -1, 1 })
+                Contact(street, origin + new Vector3(side*.798f,0,end*1.34f),new(.66f,1.03f,1),.77f);
         }
 
         void Build(bool saloon)
         {
             body.Panel(Dark, new(0,.42f,0), new(1.22f,.2f,3.88f), .08f);
             body.Panel(paint, new(0,.79f,-.57f), new(1.49f,.81f,2.48f), .16f);
-            body.Panel(paint, new(0,.845f,1.16f), new(.99f,.76f,1.34f), .145f);
+            body.Panel(paint, new(0,.845f,1.16f), new(.99f,.76f,1.34f), .195f);
             body.Panel(Metal, new(0,1.23f,1.16f), new(.022f,.024f,1.33f));
-            float rear = saloon ? -1.75f : -1.12f;
-            float length = .54f - rear;
-            float mid = rear + length * .5f;
-            body.Panel(Dark, new(0,1.46f,mid), new(1.43f,.69f,length), .12f);
-            body.Panel(Dark, new(0,1.79f,mid), new(1.53f,.155f,length+.1f), .075f);
-            body.Panel("Window", new(0,1.45f,rear), new(.95f,.33f,.05f));
-            body.Panel(Metal, new(0,1.45f,.583f), new(1.28f,.5f,.044f),.012f,-7);
-            body.Panel("Window", new(0,1.45f,.611f), new(1.23f,.452f,.032f),.012f,-7);
-            body.Panel(Dark, new(0,1.45f,.635f), new(.027f,.46f,.025f),.01f,-7);
+            StreetCabin.Build(body, saloon);
             foreach (int side in new[] { -1, 1 }) Side(side, saloon);
             body.Panel(Metal,new(0,1.14f,1.72f),new(.88f,.026f,.028f));
             body.Panel(Dark,new(0,.434f,2.084f),new(.49f,.146f,.035f));
@@ -58,8 +58,6 @@ namespace DetectiveCity
                 float width = saloon ? .92f : 1.28f;
                 body.Panel(paint, new(.734f*s,.79f,z), new(.044f,.58f,width), .02f);
                 body.Panel(Metal, new(.768f*s,1.018f,z-width*.33f), new(.042f,.029f,.145f));
-                body.Panel(Metal, new(.715f*s,1.45f,z), new(.025f,.49f,width));
-                body.Panel("Window", new(.732f*s,1.45f,z), new(.018f,.448f,width-.047f));
             }
             for (int i=0;i<11;i++)
                 body.Panel(Dark, new(.496f*s,.93f,.78f+i*.065f), new(.023f,.25f,.024f), .01f, -8);
@@ -67,11 +65,18 @@ namespace DetectiveCity
             {
                 Vector3 hub = new(.798f*s,.389f,axle);
                 Wheel(hub, Vector3.right*s);
-                body.Ring(Dark, hub, Vector3.right, .467f,.035f,.19f,true);
+                body.Ring(Dark, hub, Vector3.right, .467f,.042f,.19f,true);
+                body.Ring(Dark, hub + s*.172f*Vector3.right,Vector3.right,.453f,.024f,.019f,true);
             }
             var lamp = new Vector3(.605f*s,.91f,1.646f);
             body.Rod(Metal, lamp-Vector3.forward*.15f, lamp,.15f,28);
-            body.Rod("Ivory", lamp, lamp+Vector3.forward*.024f,.13f,28);
+            body.Rod("Nickel", lamp, lamp+Vector3.forward*.024f,.13f,28);
+            for (int i=-5; i<=5; i++)
+            {
+                float x = i*.021f;
+                float y = Mathf.Sqrt(.0156f-x*x);
+                body.Rod("Ivory",lamp+new Vector3(x,-y,.025f), lamp+new Vector3(x,y,.025f),.005f,5);
+            }
             body.Ring(Metal, lamp+Vector3.forward*.015f,Vector3.forward,.14f,.016f,.019f);
             body.Rod(Metal, lamp, lamp-Vector3.up*.39f,.022f);
         }
@@ -105,18 +110,18 @@ namespace DetectiveCity
             }
         }
 
-        static void Contact(StreetScene street, Vector3 ground)
+        static void Contact(StreetScene street, Vector3 ground, Vector3 size, float opacity)
         {
             var quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
             quad.GetComponent<Collider>().enabled = false;
             quad.transform.SetParent(street.transform,false);
             quad.transform.SetPositionAndRotation(ground+Vector3.up*.006f, Quaternion.Euler(90,0,0));
-            quad.transform.localScale = new(3.25f,6,1);
+            quad.transform.localScale = size;
             var shadow = quad.GetComponent<MeshRenderer>();
             shadow.sharedMaterial = street.Finish("FootContact");
             shadow.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var tint = new MaterialPropertyBlock();
-            tint.SetColor("_BaseColor",new Color(.018f,.014f,.011f,.96f));
+            tint.SetColor("_BaseColor",new Color(.018f,.014f,.011f,opacity));
             shadow.SetPropertyBlock(tint);
         }
     }

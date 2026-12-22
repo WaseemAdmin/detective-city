@@ -190,3 +190,22 @@ The original Windows project exported successfully. Both scripted offscreen rout
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 1920 × 1080 | 1,475 | 178.69 | 5.60 | 6.57 | 7.24 |
 | 1280 × 720 | 1,725 | 209.23 | 4.78 | 6.58 | 9.53 |
+
+## Weathered harbour · DC-006
+
+The camera selects HarbourRenderer in slot 1 of StationURP. Slot 0 remains the default. Soft-shadow support is enabled in the shared pipeline. The street renderer runs downsampled screen-space ambient occlusion, high-quality SMAA, neutral tone mapping and subtle colour correction. StreetPhotography registers its runtime profile and components with StreetScene for cleanup. The two main-lighting and post-processing changes should be rechecked if changing renderers or targets.
+
+StreetBuild links the 12 [texture maps](StreetAssets.md#photographic-materials--dc-006) directly in the scene. StreetMasonry binds colour, normal and ARM data for the road, pavement, walls and plaster. HarbourMasonry uses world-space projections and varies surface response near the ground. HarbourPaint adds wear and dust. HarbourGlass uses the existing panorama for approximate reflections. StreetCabin replaces opaque panels with an open interior. StreetCoachwork now supports tilted steering rings.
+
+BAND Unity authored PeriodCabin, which generates shared frame, visor and wiper geometry. BAND Technical Art authored StreetAge, which generates a cask, crates, a wall ring and three gutter grates. Integration fits these to both vehicle lengths, places the shop delivery against the pier and assigns generated resources to the scene. The independent BAND reviewer identified a profile lifetime risk and passed the cleanup and final fit changes.
+
+### Windows performance
+
+Same offscreen GTX 1050 route and readback protocol. One final run per target. The extra geometry, textures, shadow filtering, ambient occlusion and post processing add cost together. No per-effect timings were collected.
+
+| Target | Timed frames | Mean FPS | Mean ms | P95 ms | P99 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1920 × 1080 | 779 | 94.36 | 10.60 | 12.86 | 15.18 |
+| 1280 × 720 | 1,043 | 126.41 | 7.91 | 9.37 | 10.95 |
+
+Both passed stance, stride, stopping and café entry. An isolated Editor test loaded the street twice, switching to Station and Neighborhood respectively. All four camera renders succeeded and the previous street profile was released on both exits. The existing UnityEditor.Search.SearchDatabase startup exception still appeared. This was a rendering and lifetime check, not a browser or complete gameplay test. The [motion clip](StationStreet-Weathered.mp4) has 300 scripted Unity Editor frames at 30 fps. The [Windows capture](StationStreet-Player.png) is from the tested player.

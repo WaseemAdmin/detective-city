@@ -12,6 +12,14 @@ namespace DetectiveCity
         public AnimationClip Walk, Run;
         public Material[] Surfaces;
         public Material Sky;
+        public Texture2D[] HarbourMaps;
+
+        internal Texture2D Scan(string id)
+        {
+            var scan = System.Array.Find(HarbourMaps, item => item && item.name == id);
+            if (!scan) throw new System.InvalidOperationException("Missing street texture " + id);
+            return scan;
+        }
         public Camera View { get; private set; }
         public StreetWalker Walker { get; private set; }
         readonly Dictionary<string, Material> finishes = new();
@@ -29,6 +37,8 @@ namespace DetectiveCity
             foreach (Material m in Surfaces) finishes.Add(m.name, m);
             foreach (GameObject model in Models) templates.Add(model.name, model);
             PeriodFinishes();
+            CabinFittings = PeriodCabin.CreateMesh();
+            Own(CabinFittings);
             LightStreet();
             new StreetDistrict(this).Build();
             gameObject.AddComponent<StreetBatches>().Combine(transform);
@@ -43,6 +53,8 @@ namespace DetectiveCity
 
         readonly List<Object> generated = new();
 
+        internal Mesh CabinFittings { get; private set; }
+
         internal void Own(Object asset) => generated.Add(asset);
 
         void OnDestroy()
@@ -52,19 +64,39 @@ namespace DetectiveCity
 
         void PeriodFinishes()
         {
-            Paint("OchrePlaster", new Color32(192, 143, 98, 255), .15f);
-            Paint("Claret", new Color32(119, 32, 23, 255), .66f, .18f);
-            Paint("Enamel", new Color32(29, 31, 32, 255), .69f, .2f);
+            finishes["OchrePlaster"] = StreetMasonry.Surface(this, "damaged_plaster", 6.8f, new Color(1, .87f, .72f));
+            finishes["Quay"] = StreetMasonry.Surface(this, "cobblestone_floor_02", 2.32f, new Color(.91f, .9f, .87f));
+            finishes["Cobbles"] = StreetMasonry.Surface(this, "stone_floor", 2.75f, new Color(.82f, .83f, .85f), true);
+            finishes["Masonry"] = StreetMasonry.Surface(this, "old_stone_wall_02", 3.45f, new Color(.96f, .88f, .78f));
+            Paint("Upholstery", new Color32(78, 49, 36, 255), .23f);
+            Glazing("Windscreen", .44f);
+            Glazing("Window", .94f);
+            Paint("Claret", new Color32(98, 34, 26, 255), .56f, .14f);
+            Paint("Enamel", new Color32(35, 34, 32, 255), .58f, .2f);
             Paint("Tyre", new Color32(36, 33, 32, 255), .15f);
-            Paint("Nickel", new Color32(202, 199, 184, 255), .73f, .7f);
+            Paint("Nickel", new Color32(170, 166, 154, 255), .61f, .58f);
             Paint("Ochre", new Color32(179, 117, 52, 255), .56f);
             Paint("GalleryGreen", new Color32(40, 86, 75, 255), .35f);
             Paint("GalleryRed", new Color32(116, 43, 27, 255), .32f);
         }
 
+        void Glazing(string name, float opacity)
+        {
+            var glass = new Material(Resources.Load<Shader>("HarbourGlass")) { name = name };
+            glass.SetTexture("_Panorama", Sky.GetTexture("_MainTex"));
+            glass.SetTexture("_Patina", Scan("damaged_plaster_arm_2k"));
+            glass.SetFloat("_Opacity", opacity);
+            finishes[name] = glass;
+            Own(glass);
+        }
+
         void Paint(string key, Color tint, float gloss, float metal = 0)
         {
-            var material = new Material(Finish("Iron")) { name = key };
+            bool timber = key.StartsWith("Gallery");
+            var material = new Material(Resources.Load<Shader>("HarbourPaint")) { name = key };
+            material.SetTexture("_BaseMap", Finish("weathered_brown_planks").GetTexture("_BaseMap"));
+            material.SetTexture("_OcclusionMap", Scan("damaged_plaster_arm_2k"));
+            material.SetFloat("_Joinery", timber ? 1 : 0);
             material.SetColor("_BaseColor", tint);
             material.SetFloat("_Smoothness", gloss);
             material.SetFloat("_Metallic", metal);
@@ -100,9 +132,9 @@ namespace DetectiveCity
         {
             RenderSettings.skybox = Sky;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color32(186, 199, 218, 255);
-            RenderSettings.ambientEquatorColor = new Color32(148, 144, 149, 255);
-            RenderSettings.ambientGroundColor = new Color32(117, 98, 82, 255);
+            RenderSettings.ambientSkyColor = new Color32(202, 218, 231, 255);
+            RenderSettings.ambientEquatorColor = new Color32(172, 165, 159, 255);
+            RenderSettings.ambientGroundColor = new Color32(130, 111, 95, 255);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogStartDistance = 18;
@@ -110,12 +142,12 @@ namespace DetectiveCity
             RenderSettings.fogColor = new Color(.92f, .79f, .68f);
             var sun = new GameObject("Late afternoon").AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.transform.rotation = Quaternion.LookRotation(new Vector3(-.19f, -.56f, -1f));
+            sun.transform.rotation = Quaternion.LookRotation(new Vector3(.22f, -.58f, -1f));
             sun.useColorTemperature = false;
             sun.color = new Color32(255, 207, 159, 255);
-            sun.intensity = 1.12f;
+            sun.intensity = 1.34f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .82f;
+            sun.shadowStrength = .74f;
             sun.shadowBias = .23f;
             sun.shadowNormalBias = .18f;
             RenderSettings.sun = sun;
@@ -138,6 +170,7 @@ namespace DetectiveCity
             hero.transform.localPosition = Vector3.down * .005f;
             player.AddComponent<StreetGait>().Bind(hero, Walk, Run, this);
             View = new GameObject("Over shoulder").AddComponent<Camera>();
+            StreetPhotography.Configure(View, this);
             View.fieldOfView = 56;
             View.farClipPlane = 180;
             View.clearFlags = CameraClearFlags.Skybox;

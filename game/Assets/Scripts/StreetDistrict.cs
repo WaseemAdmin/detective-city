@@ -5,7 +5,7 @@ namespace DetectiveCity
     internal sealed class StreetDistrict
     {
         readonly StreetScene s;
-        const string Paving = "concrete_pavement_02";
+        const string Paving = "Quay";
         const string Stone = "sandstone_blocks_05";
         const string Timber = "weathered_brown_planks";
 
@@ -17,13 +17,28 @@ namespace DetectiveCity
             Frontage();
             Landmarks();
             CityBlocks();
+            DressShop();
+        }
+
+        void DressShop()
+        {
+            Transform Socket(string name, float x, float y, float z)
+            {
+                var anchor = new GameObject(name).transform;
+                anchor.SetParent(s.transform, false);
+                anchor.SetPositionAndRotation(new Vector3(x,y,z), Quaternion.Euler(0,-90,0));
+                return anchor;
+            }
+            new StreetAge(s).Dress(Socket("Delivery", 3.895f, 0, -8.39f), s.Finish(Timber),
+                s.Finish("Iron"), s.Finish(Stone), Socket("Drain", -2.37f, -.14f, -7),
+                Socket("Drain", -2.37f, -.14f, 1.55f), Socket("Drain", -2.37f, -.14f, 16));
         }
 
         void Boulevard()
         {
-            s.Box(Paving, new(1, -.1f, 4), new(6, .2f, 50), true, 3.5f);
+            s.Box(Paving, new(1, -.1f, 4), new(6, .2f, 50), true);
             Road(new(-7.5f, -.24f, 4), new(11, .2f, 50), true);
-            s.Box(Paving, new(-15, -.1f, 4), new(4, .2f, 50), true, 3.5f);
+            s.Box(Paving, new(-15, -.1f, 4), new(4, .2f, 50), true);
             for (int i = -20; i < 29; i++)
             {
                 foreach (float x in new[] { -2.01f, -12.99f })
@@ -36,12 +51,7 @@ namespace DetectiveCity
 
         void Road(Vector3 center, Vector3 size, bool solid)
         {
-            var paving = s.Box(Stone, center, size, solid, 1.65f).GetComponent<Renderer>();
-            var setts = new MaterialPropertyBlock();
-            paving.GetPropertyBlock(setts);
-            setts.SetColor("_BaseColor", new Color(.44f, .47f, .51f));
-            setts.SetFloat("_Smoothness", .38f);
-            paving.SetPropertyBlock(setts);
+            s.Box("Cobbles", center, size, solid);
         }
 
         void Frontage()

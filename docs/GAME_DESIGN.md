@@ -10,6 +10,10 @@ This AI-generated image establishes the art direction. The Web case retains the 
 
 Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a historic coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
 
+### Material and vehicle study · DC-006
+
+Keep the interwar setting and street boundaries. Give the road, pavement, worn stone and damaged plaster distinct surfaces. The parked cars have seats, steering, glass, frames, visors, mirrors and tyre contacts. A delivery of crates and a cask sits beside a shop, with a tether ring mounted on the masonry. The props provide scale and remain decorative. The delivery blocks movement while drains stay flush with the road. Compare the [current street](StationStreet-Weathered.png) with [DC-005](StationStreet-Harbour.png) using the same Editor viewpoint.
+
 ### Harbour quarter · DC-005
 
 The current street study imagines an interwar Mediterranean port around 1930. The visual reference is the limestone architecture and painted wooden galleries of Valletta. This is a fictional district with a station clock, a café and a bell tower. Keep the same traversable street and investigation scope. The two distant gates are scenery. The earlier contemporary street study remains below for comparison. Existing pedestrians, wardrobe and shop lettering still need period review.

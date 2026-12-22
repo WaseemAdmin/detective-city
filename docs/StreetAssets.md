@@ -48,3 +48,16 @@ The scene is a rendering and movement test. The clock, people and vehicles are s
 DC-005 uses original geometry built in Unity for the parked cars, enclosed galleries, limestone tenements, gates, overhead lights and bell tower. The sedan, hatchback, office tower and palm source assets remain available in the project for older scenes but the street no longer instantiates those models. The setting is fictional. The date is an art direction estimate. The far buildings, character clothing, stationary pedestrians, shop signs and bicycle remain a mix of periods.
 
 The visual reference for stone walls and painted wooden galleries is [Malta's illustrated planning guidance, page 187](https://parlament.mt/media/80420/06651.pdf#page=187). The [Frist Art Museum photograph of a 1930 automobile](https://fristartmuseum.org/wp-content/uploads/Art-Deco-Educator-Guide-Images.pdf#page=4) informed the proportions of the upright grille, fenders, wire wheels, running boards and spare. The project includes no images or geometry from those references.
+
+## Photographic materials · DC-006
+
+Four [CC0 Poly Haven scans](https://polyhaven.com/license) supply colour, OpenGL normal and packed occlusion/roughness/metalness (ARM) maps in 2K JPEG. The sky remains the existing Venice Sunset HDR panorama. The scene references the scans directly. The station investigation does not need to load them.
+
+| Source | Use |
+| --- | --- |
+| [Cobblestone Floor 02](https://polyhaven.com/a/cobblestone_floor_02) | Worn paving around the clock and café |
+| [Stone Floor](https://polyhaven.com/a/stone_floor) | Road and approaches through both gates |
+| [Old Stone Wall 02](https://polyhaven.com/a/old_stone_wall_02) | Limestone walls, belfry and city gate |
+| [Damaged Plaster](https://polyhaven.com/a/damaged_plaster) | Exposed masonry, worn paint and variation in glazing |
+
+The scans are project textures. The bodywork, cabin structure and street furnishings are generated locally. Window reflections approximate the sky with the panorama and change with viewing angle. They do not reproduce the view of each opposite façade.

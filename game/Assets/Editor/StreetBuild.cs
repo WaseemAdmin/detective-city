@@ -40,6 +40,8 @@ namespace DetectiveCity
             stage.Run = motion.Single(c => c.name == "run");
             stage.Surfaces = StreetMaterials.Prepare(stage.Models);
             stage.Sky = StreetMaterials.Sky();
+            stage.HarbourMaps = Directory.GetFiles(Root + "Harbour", "*.jpg")
+                .OrderBy(path => path).Select(path => Load<Texture2D>("Harbour/" + Path.GetFileName(path))).ToArray();
             if (!EditorSceneManager.SaveScene(scene, ScenePath))
                 throw new IOException("Could not save the prepared street.");
             AssetDatabase.SaveAssets();

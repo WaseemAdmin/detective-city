@@ -42,11 +42,12 @@ namespace DetectiveCity
             float radial, float depth, bool guard = false)
         {
             var along = Vector3.Cross(Vector3.up, axis).normalized;
+            var vertical = Vector3.Cross(axis, along).normalized;
             Patch(finish, 36, 12, (i, j) =>
             {
                 float a = guard ? Mathf.Lerp(-1.89f, 1.89f, i / 36f) : i * Mathf.PI / 18;
                 float t = j * Mathf.PI / 6;
-                Vector3 outward = Vector3.up * Mathf.Cos(a) + along * Mathf.Sin(a);
+                Vector3 outward = vertical * Mathf.Cos(a) + along * Mathf.Sin(a);
                 Vector3 point = center + outward * (radius + radial * Mathf.Cos(t)) + axis * (depth * Mathf.Sin(t));
                 Vector3 n = (outward * (Mathf.Cos(t) / radial) + axis * (Mathf.Sin(t) / depth)).normalized;
                 return (point, n);

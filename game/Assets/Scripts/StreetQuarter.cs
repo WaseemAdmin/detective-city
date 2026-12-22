@@ -26,7 +26,7 @@ namespace DetectiveCity
         {
             int floors = row % 3 == 0 ? 4 : row == 1 ? 2 : 3;
             float height = 4.1f + 3.05f * floors;
-            s.Box(Stone, new(-20, height * .5f, z), new(6, height, 10), false, 3.4f);
+            s.Box("Masonry", new(-20, height * .5f, z), new(6, height, 10), false, 3.4f);
             if (row == 1 || row == 3)
                 s.Box("OchrePlaster", new(-16.988f, (height + 4) * .5f, z), new(.05f, height - 4, 9.99f));
             foreach (float y in new[] { .33f, 3.83f, 4.1f, height-.26f, height })
@@ -103,7 +103,7 @@ namespace DetectiveCity
             }
             foreach(int side in new[]{-1,1})
             {
-                s.Box(Stone,new(center+side*10,4.65f,z),new(12,9.3f,3),false,3);
+                s.Box("Masonry",new(center+side*10,4.65f,z),new(12,9.3f,3),false,3);
                 for (int j=0;j<10;j++)
                     s.Box(Stone,new(center+side*4.49f,.21f+j*.41f,z),new(1.22f,.39f,3.48f));
                 foreach(float x in new[]{6.2f,9.3f,12.4f})
@@ -117,7 +117,7 @@ namespace DetectiveCity
 
         void Belfry(Vector3 foot)
         {
-            s.Box(Stone,foot+Vector3.up*7,new(5,14,5),false,3.7f);
+            s.Box("Masonry",foot+Vector3.up*7,new(5,14,5),false,3.7f);
             foreach (float h in new[] { 11.6f, 14, 14.35f, 18.4f, 18.8f })
                 s.Box(Stone,foot+Vector3.up*h,new(5.52f,.33f,5.52f));
             foreach (int x in new[] { -2,2 })

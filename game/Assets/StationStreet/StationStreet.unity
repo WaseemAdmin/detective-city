@@ -200,6 +200,19 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 06328046ec34b6e44ac6e87001f19762, type: 2}
   - {fileID: 2100000, guid: d74bc4a84e048bd49811632e6172e016, type: 2}
   Sky: {fileID: 2100000, guid: cd9652ec56b93c74ba51336dbbefcb1a, type: 2}
+  HarbourMaps:
+  - {fileID: 2800000, guid: 0d9780d4af20493c9db9fe60d7496dce, type: 3}
+  - {fileID: 2800000, guid: f531d576b6994fa9aa1ad862faa9093a, type: 3}
+  - {fileID: 2800000, guid: 731bc24db715421bbc5baa0eef85964f, type: 3}
+  - {fileID: 2800000, guid: f19c3e76a6a84c7cb2677b9bad1c2da9, type: 3}
+  - {fileID: 2800000, guid: c2853e68cc9147e1845547b110d1711d, type: 3}
+  - {fileID: 2800000, guid: aa1a795a15ee4b55a156d20e243a6daf, type: 3}
+  - {fileID: 2800000, guid: ce8b2546a30d4b4a80d27e8c00dde39c, type: 3}
+  - {fileID: 2800000, guid: 81e6ce9d599945b398d49ce1e9b22981, type: 3}
+  - {fileID: 2800000, guid: 0af4b32433ec4a56ba66787ffb9851d8, type: 3}
+  - {fileID: 2800000, guid: 27ad2dc20f074b63927d7b04584a062c, type: 3}
+  - {fileID: 2800000, guid: 920332cdfbce4cbc8f03cac2c9647a21, type: 3}
+  - {fileID: 2800000, guid: adae9e7560844203b586b1279b0b1a5d, type: 3}
 --- !u!4 &1537800420
 Transform:
   m_ObjectHideFlags: 0

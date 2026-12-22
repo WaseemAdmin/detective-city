@@ -15,32 +15,60 @@ namespace DetectiveCity
         private static readonly Color Passage = new Color(0.35f, 0.40f, 0.44f);
 
         private readonly BlockoutScene world;
+        private readonly NeighborhoodScenery scenery;
+        private InvestigationPoint cafeOwner;
+        private Transform attendant, caretaker;
+        private float routineTime;
+        private float cafeTime;
         private readonly List<InvestigationPoint> points = new();
 
         public CharacterController Player { get; }
         public Camera ViewCamera { get; }
         public IReadOnlyList<(string Label, Vector3 Position)> Signs { get; } = new[]
         {
-            ("Exhibition Hall", new Vector3(0, 0.5f, -2.25f)),
+            ("Exhibition Hall", new Vector3(0, 0.3f, -3.35f)),
             ("Café", new Vector3(0, 0.6f, 5)),
-            ("Café owner", new Vector3(1.2f, 1.7f, 9.2f)),
             ("Station Office", new Vector3(6, 0.6f, 0))
         };
 
         public NeighborhoodLayout(Transform root, Material material)
         {
             world = new BlockoutScene(root, material);
+            scenery = new NeighborhoodScenery(world, root);
             BuildLocations();
+            scenery.Furnish();
             PlaceInteractions();
             Player = world.CreateDetective(Spawn);
-            ViewCamera = BlockoutScene.SetUpView(new Vector3(5, 17, -8), new Vector3(5, 0, 4), 9.2f);
+            scenery.DressDetective(Player);
+            UpdateRoutines(0);
+            ViewCamera = BlockoutScene.SetUpView(new Vector3(4, 17, -8), new Vector3(4, 0, 4), 8.9f);
+            ViewCamera.backgroundColor = new Color(0.045f, 0.095f, 0.12f);
         }
+
+        public Vector3 CafeOwnerPosition => cafeOwner.Position;
 
         public void ReturnToExhibit()
         {
+            routineTime = 0;
+            cafeTime = 0;
+            UpdateRoutines(0);
             Player.enabled = false;
             Player.transform.position = Spawn;
             Player.enabled = true;
+        }
+
+        public void UpdateRoutines(float delta)
+        {
+            routineTime += delta;
+            if (Nearby() != cafeOwner)
+                cafeTime += delta;
+            // Rest at both ends of the shift so players can approach either position.
+            float progress = Mathf.SmoothStep(0, 1, Mathf.PingPong(cafeTime / 3f, 2) - 0.5f);
+            cafeOwner.Actor.position = Vector3.Lerp(new Vector3(0.85f, 0, 7.65f),
+                new Vector3(1.2f, 0, 10.35f), progress);
+            attendant.localRotation = Quaternion.Euler(0, 15 + Mathf.Sin(routineTime * 1.5f) * 24, 0);
+            caretaker.localRotation = Quaternion.Euler(0, -40 + Mathf.Cos(routineTime) * 22, 0);
+            scenery.UpdateDrip(routineTime);
         }
 
         public string Location
@@ -69,6 +97,10 @@ namespace DetectiveCity
                 offset.y = 0;
                 if (offset.sqrMagnitude >= best)
                     continue;
+                // Trace below the wall tops from inside the detective's own capsule.
+                Vector3 eye = Player.transform.position + Vector3.up * 0.55f;
+                if (Physics.Linecast(eye, eye + offset, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                    continue;
                 best = offset.sqrMagnitude;
                 closest = point;
             }
@@ -91,25 +123,22 @@ namespace DetectiveCity
 
         private void PlaceInteractions()
         {
-            AddPoint("spill", "Spill tag", "", new Vector3(2.25f, 0.86f, -1.1f), new Color(1, 0.76f, 0.18f));
-            AddPoint("attendant", "Exhibit attendant", "watch", new Vector3(-2.1f, 0.7f, 1.5f), new Color(0.3f, 0.72f, 0.57f));
-            AddPoint("cafe-owner", "Café owner", "sighting", new Vector3(1.2f, 0.7f, 9.2f), new Color(0.77f, 0.48f, 0.24f));
+            AddPoint("spill", "empty stand", "", new Vector3(2.25f, 0.86f, -1.1f), new Color(1, 0.76f, 0.18f));
+            attendant = AddPoint("attendant", "Exhibit attendant", "watch", new Vector3(-2.1f, 0.7f, 1.5f), new Color(0.3f, 0.72f, 0.57f)).Actor;
+            cafeOwner = AddPoint("cafe-owner", "Café owner", "sighting", new Vector3(1.2f, 0.7f, 9.2f), new Color(0.77f, 0.48f, 0.24f));
             AddPoint("transfer", "Transfer slip", "", new Vector3(11.1f, 0.86f, -1.2f), new Color(0.9f, 0.88f, 0.59f));
             AddPoint("watch", "Watch in gray tray", "", new Vector3(12.6f, 0.86f, 1.2f), new Color(0.78f, 0.65f, 0.36f));
-            AddPoint("caretaker", "Station caretaker", "watch", new Vector3(10.2f, 0.7f, 1.3f), new Color(0.86f, 0.49f, 0.24f));
+            caretaker = AddPoint("caretaker", "Station caretaker", "watch", new Vector3(10.2f, 0.7f, 1.3f), new Color(0.86f, 0.49f, 0.24f)).Actor;
         }
 
-        private void AddPoint(string id, string title, string topic, Vector3 position, Color color)
+        private InvestigationPoint AddPoint(string id, string title, string topic, Vector3 position, Color color)
         {
-            Vector3 size = new Vector3(0.62f, 1.4f, 0.62f);
-            if (topic.Length == 0)
-            {
-                world.Block(title + " stand", new Vector3(position.x, 0.4f, position.z), new Vector3(0.85f, 0.8f, 0.85f),
-                    new Color(0.41f, 0.33f, 0.26f));
-                size = new Vector3(0.53f, 0.1f, 0.45f);
-            }
-            world.Block(title, position, size, color);
-            points.Add(new InvestigationPoint(id, title, topic, position));
+            Transform actor = topic.Length == 0
+                ? scenery.Evidence(id, position, color)
+                : scenery.Witness(id, position, color);
+            var point = new InvestigationPoint(id, title, topic, actor);
+            points.Add(point);
+            return point;
         }
 
         private void Room(string name, Rect bounds, Color color, Exit exits)
@@ -153,15 +182,16 @@ namespace DetectiveCity
         public readonly string Id;
         public readonly string Title;
         public readonly string Topic;
-        public readonly Vector3 Position;
+        public readonly Transform Actor;
+        public Vector3 Position => Actor.position;
         public bool IsWitness => Topic.Length != 0;
 
-        public InvestigationPoint(string id, string title, string topic, Vector3 position)
+        public InvestigationPoint(string id, string title, string topic, Transform actor)
         {
             Id = id;
             Title = title;
             Topic = topic;
-            Position = position;
+            Actor = actor;
         }
     }
 }

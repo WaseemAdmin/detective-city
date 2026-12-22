@@ -11,9 +11,11 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 | Code review | A second model reviewed the station code. The runtime now separates scene construction, player interactions, UI and dialogue requests. Closing dialogue cancels its outstanding request. |
 | Web feasibility | Unity exported the station successfully. The local page, JavaScript loader, framework, data and WebAssembly all returned HTTP 200. The caretaker endpoint returned its authored reply and rejected a blank question with HTTP 400. |
 | Interactive station playthrough | The developer confirmed the station works in their browser. The automated browser attempt stopped before opening the page. |
-| First neighborhood | The exhibition hall is the hub. The blockout has a north passage to the café and an east passage to the office, three witnesses, a notebook and a deduction panel. Unity exported it to Web and the local preview served the player and its assets successfully. |
-| Watch case | Both routes solved in HTTP tests. Office-first recovery, repeat inspection, incorrect deductions, session isolation and restart also passed. |
-| Next milestone | Play both routes in the neighborhood Web player and tune the signs and evidence prompts using the results. The automated browser tool stopped before loading the new player. [Blockout sketch and route checks](docs/PLAN.md#blockout-sketch) |
+| First playable · DC-001 r1.1 | The exhibition hall connects the café and station office. An empty watch stand, an engraved swallow, the café owner's two stops and the attendant's promise guide the investigation. Witnesses answer authored topics. Live free-text AI is a later milestone. |
+| Watch case | All 19 local API checks passed on port 5181, covering both independent routes, office-first discovery, the caretaker's reveal, a wrong theory, mixed evidence, duplicates, isolation, restart and recovery after discarding a successful submission response. |
+| Independent review | A different model reviewed the integrated source and verified the fixes. Closing a panel retires its dialogue while confirmed evidence can still refresh the active notebook. The server keeps the accepted ending separate from later interaction messages. |
+| Unity Web delivery | Unity 6000.7.1f1 exported the reviewed client successfully. The HTML, stylesheet, loader, framework, data and WebAssembly returned HTTP 200 on port 5181. With Brotli, those six responses totaled 13,334,323 bytes, up 0.21% from 13,306,285 bytes. The original station page also returned 200 on port 5180. |
+| Browser acceptance | Pending. The browser automation helper failed to start. Verify the first minute without coaching, both routes in fresh sessions, both café stops, interrupted dialogue, keyboard focus, muted play at 960 × 600, and frame timing. [Route checklist](docs/PLAN.md#blockout-sketch) |
 
 ## Station playthrough checklist
 
@@ -30,7 +32,7 @@ Open the [local demo](http://localhost:5180/) after starting the preview host an
 
 | Path | What it contains |
 | --- | --- |
-| [game/Assets/Scripts](game/Assets/Scripts) | Station layout, movement and interactions, panel UI and the dialogue client. |
+| [game/Assets/Scripts](game/Assets/Scripts) | Station and neighborhood layout, prop construction, witness routines, input, case UI and API clients. |
 | [game/Assets/Editor](game/Assets/Editor) | Unity menu and batch commands that prepare the station scene and export the Web build. |
 | [game/Preview](game/Preview) | A small ASP.NET Core host for the local Web player and authored test replies. |
 | [docs](docs) | Official hackathon research, case design, architecture, plan and progress. |
@@ -50,7 +52,16 @@ Open the [local demo](http://localhost:5180/) after starting the preview host an
    ```
 
 3. After exporting, open the [neighborhood demo](http://localhost:5181/). Use **WASD** to move, **E** to inspect or speak, and **N** to open the notebook. Choose **Deduction** to submit or restart the case. Editor Play Mode also uses the neighborhood service on port 5181.
-4. To playtest, take the east passage and follow the physical records on one run. Restart, take the north passage and follow the witness accounts on another. Recover the matching watch on both runs. The [route checklist](docs/PLAN.md#blockout-sketch) gives the exact evidence and expected result.
+4. Close a conversation with **Esc** or **Close**. Use the sound toggle to mute the browser's new-evidence cue. The notebook shows new evidence visually.
+
+<details>
+<summary>Playtest routes and spoilers</summary>
+
+- **Records** — Inspect the empty stand and choose **Read Spill 07 tag**. Follow the east passage, inspect the transfer slip and match the watch. Solve without questioning witnesses.
+- **Witnesses** — Restart the case. Take the north passage and ask the café owner what went past. Return through the exhibition hall, take the east passage and choose **Show the café sighting** with the caretaker. Recover the watch. Solve without inspecting the spill tag or slip.
+- **Recovery** — Find the watch first and submit a theory. The location alone should leave the case open. Complete either route, then check that another investigation action preserves the accepted ending in **Deduction**.
+
+</details>
 
 ### Original station prototype
 

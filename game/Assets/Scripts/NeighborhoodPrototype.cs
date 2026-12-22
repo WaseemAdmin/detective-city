@@ -11,7 +11,17 @@ namespace DetectiveCity
         private NeighborhoodPanelView view;
         private NeighborhoodPanel panel;
         private InvestigationPoint point;
-        private bool askedWitness;
+        private string feedback;
+        private bool muted;
+        private string newCard;
+        private float noticeUntil;
+        private bool starting;
+        private int panelRevision;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void NeighborhoodPaperTap();
+#endif
 
         public void SetBlockoutMaterial(Material material) => blockoutMaterial = material;
 
@@ -20,24 +30,42 @@ namespace DetectiveCity
             layout = new NeighborhoodLayout(transform, blockoutMaterial);
             client = new NeighborhoodCaseClient(this);
             view = new NeighborhoodPanelView();
-            client.Start(Restart);
-            Debug.Log("Detective City neighborhood ready.");
+            StartCase();
+        }
+
+        private void StartCase()
+        {
+            starting = true;
+            feedback = null;
+            client.Start(() =>
+            {
+                starting = false;
+                newCard = null;
+                view.Reset();
+                layout.ReturnToExhibit();
+                Close();
+            });
         }
 
         private void Update()
         {
+            if (!client.IsWaiting)
+                starting = false;
             if (panel != NeighborhoodPanel.None)
             {
                 if (Input.GetKeyDown(KeyCode.Escape))
                     Close();
                 return;
             }
+            if (client.State == null || starting)
+                return;
 
+            layout.UpdateRoutines(Time.deltaTime);
             BlockoutScene.MoveDetective(layout.Player);
             if (Input.GetKeyDown(KeyCode.E))
                 Interact(layout.Nearby());
             else if (Input.GetKeyDown(KeyCode.N))
-                panel = NeighborhoodPanel.Notebook;
+                Open(NeighborhoodPanel.Notebook);
         }
 
         private void OnDisable() => client?.Cancel();
@@ -45,20 +73,28 @@ namespace DetectiveCity
         private void OnGUI()
         {
             InvestigationPoint nearby = panel == NeighborhoodPanel.None ? layout.Nearby() : null;
-            var command = view.Draw(panel, layout, nearby, point, client, askedWitness);
+            string notice = Time.unscaledTime < noticeUntil ? newCard : null;
+            var command = view.Draw(panel, layout, nearby, point, client, feedback, notice, muted);
             switch (command)
             {
                 case NeighborhoodCommand.Interact: Interact(nearby); break;
-                case NeighborhoodCommand.Notebook: panel = NeighborhoodPanel.Notebook; break;
-                case NeighborhoodCommand.Deduction: panel = NeighborhoodPanel.Deduction; break;
+                case NeighborhoodCommand.Notebook: Open(NeighborhoodPanel.Notebook); break;
+                case NeighborhoodCommand.Deduction: Open(NeighborhoodPanel.Deduction); break;
                 case NeighborhoodCommand.Close: Close(); break;
                 case NeighborhoodCommand.RetryClue: InspectPoint(); break;
                 case NeighborhoodCommand.Ask: Ask(point.Topic); break;
                 case NeighborhoodCommand.ShowSighting: Ask("show-sighting"); break;
-                case NeighborhoodCommand.Submit: client.Act(view.Deduction()); break;
-                case NeighborhoodCommand.Start: client.Start(Restart); break;
-                case NeighborhoodCommand.Reset: client.Act(new CaseAction { kind = "reset" }, Restart); break;
+                case NeighborhoodCommand.Submit: Send(view.Deduction()); break;
+                case NeighborhoodCommand.Start: StartCase(); break;
+                case NeighborhoodCommand.Mute: muted = !muted; break;
             }
+        }
+
+        private void Open(NeighborhoodPanel next)
+        {
+            panelRevision++;
+            panel = next;
+            feedback = null;
         }
 
         private void Interact(InvestigationPoint candidate)
@@ -66,30 +102,45 @@ namespace DetectiveCity
             if (candidate == null || client.State == null || client.IsWaiting)
                 return;
             point = candidate;
-            if (point.IsWitness)
-            {
-                askedWitness = false;
-                panel = NeighborhoodPanel.Witness;
-            }
-            else
-            {
-                panel = NeighborhoodPanel.Inspect;
+            Open(point.IsWitness ? NeighborhoodPanel.Witness : NeighborhoodPanel.Inspect);
+            if (!point.IsWitness && point.Id != "spill")
                 InspectPoint();
-            }
         }
 
-        private void InspectPoint() => client.Act(new CaseAction { kind = "inspect", subject = point.Id });
+        private void InspectPoint() => Send(new CaseAction { kind = "inspect", subject = point.Id });
 
         private void Ask(string topic) =>
-            client.Act(new CaseAction { kind = "question", subject = point.Id, topic = topic }, () => askedWitness = true);
+            Send(new CaseAction { kind = "question", subject = point.Id, topic = topic });
 
-        private void Close() => panel = NeighborhoodPanel.None;
-
-        private void Restart()
+        private void Send(CaseAction action)
         {
-            Close();
-            view.ClearDeduction();
-            layout.ReturnToExhibit();
+            int before = client.State.notebook.Length;
+            int origin = panelRevision;
+            bool conversation = panel == NeighborhoodPanel.Witness;
+            client.Act(action, () =>
+            {
+                if (panelRevision == origin)
+                    feedback = client.State.message;
+                NotebookCard[] cards = client.State.notebook;
+                if (cards.Length <= before)
+                    return;
+
+                newCard = cards[cards.Length - 1].title;
+                noticeUntil = Time.unscaledTime + 3f;
+#if UNITY_WEBGL && !UNITY_EDITOR
+                if (!muted && !conversation)
+                    NeighborhoodPaperTap();
+#endif
+            });
+        }
+
+        private void Close()
+        {
+            if (starting)
+                return;
+            // Let committed actions refresh the case, but retire this panel's presentation.
+            point = null;
+            Open(NeighborhoodPanel.None);
         }
     }
 }

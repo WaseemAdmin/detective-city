@@ -12,6 +12,7 @@ namespace DetectiveCity
         private Coroutine activeCoroutine;
 
         public CaseView State { get; private set; }
+        public string Resolution => State?.resolution;
         public string Error { get; private set; }
         public bool IsWaiting => activeRequest != null;
 
@@ -20,7 +21,11 @@ namespace DetectiveCity
             this.owner = owner;
         }
 
-        public void Start(Action onSuccess) => Send("start", "{}", onSuccess);
+        public void Start(Action onSuccess)
+        {
+            Cancel();
+            Send("start", "{}", onSuccess);
+        }
 
         public void Act(CaseAction action, Action onSuccess = null)
         {
@@ -30,6 +35,7 @@ namespace DetectiveCity
 
         public void Cancel()
         {
+            Error = null;
             if (activeRequest == null)
                 return;
             owner.StopCoroutine(activeCoroutine);
@@ -102,7 +108,7 @@ namespace DetectiveCity
     [Serializable]
     internal sealed class CaseView
     {
-        public string id = "", title = "", message = "";
+        public string id = "", title = "", message = "", resolution = "";
         public bool solved = false;
         public NotebookCard[] notebook = Array.Empty<NotebookCard>();
     }

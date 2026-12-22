@@ -16,7 +16,11 @@ namespace DetectiveCity
         float phase, effort, running, breath;
         StreetFootContact left, right;
 
-        public void Bind(GameObject model, AnimationClip stroll, AnimationClip sprint, StreetScene stage)
+        public void Bind(GameObject model, AnimationClip stroll, AnimationClip sprint, StreetScene stage) =>
+            Bind(model, stroll, sprint, stage.Finish);
+
+        internal void Bind(GameObject model, AnimationClip stroll, AnimationClip sprint,
+            System.Func<string, Material> finish)
         {
             actor = model;
             walk = stroll;
@@ -30,7 +34,7 @@ namespace DetectiveCity
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
             var skin = model.GetComponentInChildren<SkinnedMeshRenderer>();
             skin.updateWhenOffscreen = true;
-            skin.sharedMaterial = stage.Finish("Investigator");
+            skin.sharedMaterial = finish("Investigator");
             bones = skin.bones;
             hips = Joint("Hips");
             spine = Joint("Spine");
@@ -38,8 +42,8 @@ namespace DetectiveCity
             bag.SetParent(actor.transform, false);
             leftSide = new StreetPosture("Left", -1, Joint);
             rightSide = new StreetPosture("Right", 1, Joint);
-            satchel = new StreetSatchel(bag, Joint("RightArm"), spine, stage.Finish("Leather"), stage.Finish("Brass"));
-            Material contact = stage.Finish("FootContact");
+            satchel = new StreetSatchel(bag, Joint("RightArm"), spine, finish("Leather"), finish("Brass"));
+            Material contact = finish("FootContact");
             left = new StreetFootContact(Joint("LeftFoot"), Joint("LeftToeBase"), contact);
             right = new StreetFootContact(Joint("RightFoot"), Joint("RightToeBase"), contact);
             PrepareRest();
@@ -74,12 +78,14 @@ namespace DetectiveCity
             idleHips = (idleHips + hips.localPosition) * .5f;
         }
 
-        void LateUpdate()
+        void LateUpdate() => SampleTravel(Time.deltaTime);
+
+        internal void SampleTravel(float seconds)
         {
             Vector3 travel = transform.position - lastPosition;
             lastPosition = transform.position;
             travel.y = 0;
-            Pose(travel.magnitude, Time.deltaTime);
+            Pose(travel.magnitude, seconds);
         }
 
         void Pose(float distance, float dt)

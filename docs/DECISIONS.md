@@ -9,6 +9,7 @@
 | 20 Dec 2026 | Leave scoring weights and the ElevenLabs grant amount open. | The weights are unpublished in the reviewed event rubric, and two organizer-linked sources give different grant amounts. See [the research record](HACKATHON.md). |
 | 20 Dec 2026 | The user approved the Detective City concept. | Exploration and character routines are part of solving the case. Witness confrontation fits as one investigation technique in the wider city. |
 | 21 Dec 2026 | The user chose the exhibition hall as the hub for the first neighborhood. | Separate passages to the café and office give the first player a clear landmark and preserve both investigation routes. [Blockout sketch](PLAN.md#blockout-sketch) |
+| 22 Dec 2026 | DC-007 adopts all three [Edinburgh studies](Edinburgh/README.md) for The Last Bell. Start on Clockmaker Street with horse-drawn transport. Preserve the existing Web case and harbour separately. | The player can follow the clock tower, market and closes through one fictional city. Test the first street on the 4 GiB GTX 1050 before expanding. |
 
 ## Decisions for later phases
 

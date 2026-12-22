@@ -209,3 +209,48 @@ Same offscreen GTX 1050 route and readback protocol. One final run per target. T
 | 1280 × 720 | 1,043 | 126.41 | 7.91 | 9.37 | 10.95 |
 
 Both passed stance, stride, stopping and café entry. An isolated Editor test loaded the street twice, switching to Station and Neighborhood respectively. All four camera renders succeeded and the previous street profile was released on both exits. The existing UnityEditor.Search.SearchDatabase startup exception still appeared. This was a rendering and lifetime check, not a browser or complete gameplay test. The [motion clip](StationStreet-Weathered.mp4) has 300 scripted Unity Editor frames at 30 fps. The [Windows capture](StationStreet-Player.png) is from the tested player.
+
+## Clockmaker Street · DC-007
+
+On 22 December 2026 the team added a separate navigation study for [The Last Bell](Edinburgh/README.md). Unity 6000.7.1f1 opens an unsaved scene from **Detective City → Play Clockmaker Street**. The original harbour scene and the Web investigation are separate entry points.
+
+| Source | Responsibility |
+| --- | --- |
+| `BellStudy.cs` | Load the existing detective, clips, four materials and nine texture maps. Prepare the scene and exercise the route. |
+| `BellStreet.cs` | Own the player, camera, dawn sky, fog and generated assets. Capture and restore the previous lighting when the study is removed. |
+| `StreetGait.cs` | Accept a material lookup so the two streets can share the same rig. Sample distance travelled for the scripted walk. |
+| `BellBlock.cs` | Place the incline, kerbs, bookshop, clock tower, gate and side routes. |
+| `BellGeometry.cs` | Group geometry by material and street section. Keep collision independent and distance-cull fine window bars. |
+| `BellShop.cs` | Assemble the closed shop, case ticket, projecting dial, window displays, gaslight and trim. |
+| `BellWalk.cs` | Sample skinning, move the camera, encode the optional walk and release temporary capture resources. |
+
+### Reproduce the route
+
+Close the Editor for the copy under test. Run from the repository root using a licensed Windows session with graphics enabled. Omit `-bellWalk` for stills only. Use a fresh log and check the exit code before trusting existing output files.
+
+```powershell
+$project = (Resolve-Path game).Path
+$editor = 'C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe'
+$log = Join-Path $project 'Logs\BellStreet.log'
+& $editor -batchmode -quit -force-d3d11 -projectPath $project -executeMethod DetectiveCity.BellStudy.Capture -bellWalk -logFile $log | Out-Host
+if ($LASTEXITCODE -ne 0) { throw 'Review the Unity log' }
+Select-String -Path $log -Pattern '^BELL'
+```
+
+### What the test established
+
+A separate copy of Assets, Packages and ProjectSettings ran in the Unity Editor on the NVIDIA GeForce GTX 1050, Direct3D 11, Ultra quality, 1920 × 1080. The tower sightline check passed. The scripted character crossed the kerb, reached the right-hand shop, climbed to z = 12 m, returned to spawn and reached the left and right study boundaries. Exit code was zero. The [street](Edinburgh/BellStreet.png) and [window](Edinburgh/BellShop.png) are direct captures. The [nine-second walk](Edinburgh/BellWalk.mp4) uses 270 scripted frames at 30 fps. The encoding rate does not measure interactive performance.
+
+| Check | Evidence in this study |
+| --- | --- |
+| LOD | Eight groups, bias 2, 3,564 fine triangles eligible for distance culling. Actual savings and popping still need a comparison. |
+| Occlusion Culling | Visibility data and hidden draw reduction remain unverified. |
+| Baked Lighting | Zero loaded lightmaps. The study currently constructs geometry when it starts. An authored static scene is needed for the planned bake. |
+| Texture Streaming | Disabled in the test. Zero of nine scan maps were marked for streaming. |
+| GPU Instancing | The generator grouped 2,243 street pieces into 55 spatial batches. This counts generated mesh groups. It does not establish instanced draws or draw calls. |
+
+No Windows player benchmark or browser run was conducted for DC-007. The 60 FPS goal and 45 FPS floor remain unverified. The test does not simulate physical mouse input. Use the single-scene entry only. Removing the study while its scene remains loaded but inactive can leave the saved lighting unrestored on return. The street still uses temporary character art and simplified façades. The market, the full alleys, horse, residents and investigation are outside the navigation test.
+
+The final Editor run sampled a peak of 893 MiB of adapter-wide memory via NVIDIA telemetry at roughly one-second intervals. This includes other processes and can miss brief peaks. NVIDIA reported 4096 MiB total and Unity exposed 4021 MiB. The single-scene source passed independent BAND review by GPT-6.1-Terra after assembly by GPT-6.3-Astra. The test used an isolated project copy and verified identical source and metadata for all changed Unity files.
+
+DC-007 also entered Play Mode in the original project on the GTX 1050. The Editor log reported the existing UnityEditor.Search.SearchDatabase index exception after the street was created. The isolated batch capture exited successfully. Manual control and camera feel still need a playtest.

@@ -2,11 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
+## The Last Bell · Edinburgh 1890 · DC-007
+
+![Unity Editor capture of Clockmaker Street, with the bookshop on the left and a closed clock shop on the right](docs/Edinburgh/BellStreet.png)
+
+[Watch the nine-second scripted Unity walk](docs/Edinburgh/BellWalk.mp4) · [Inspect the shop and ticket 17](docs/Edinburgh/BellShop.png) · [Compare the three AI concept references](docs/Edinburgh/README.md)
+
+The first street is a **navigation prototype**. A scripted Unity Editor check on a GTX 1050 reached the shop, climbed the hill, returned and reached both route boundaries. Castle Market and the Old Town Alleys remain planned connections. The borrowed detective, repeated buildings and lighting are temporary. Period characters, horses, weather, audio and [investigation mechanics](docs/Edinburgh/Case.md) are pending. The previous Windows study and Web investigation remain separate.
+
+Open `game` in Unity 6000.7.1f1. Choose **Detective City → Play Clockmaker Street**. Save any work you want to keep when prompted. This opens a temporary scene. Click the Game view, move with **WASD**, hold **Shift** to jog, use the **mouse** to look, press **Esc** to release the cursor and hold **H** for help. Stop Play Mode to exit. Run the menu command again to recreate the study.
+
 ## Play Station Street · DC-006
 
 ![Interwar harbour street in the Windows player](docs/StationStreet-Player.png)
 
-[Watch the 10-second Unity motion study](docs/StationStreet-Weathered.mp4). The still is from the Windows player. The clip comes from a scripted Editor render using the street geometry, animation takes and follow camera. The video samples the skinned mesh for each frame and uses simulated mouse input. Compare it with the [AI-generated visual target](docs/GAME_DESIGN.md#approved-visual-direction). Station Street is a separate movement and rendering study. It does not replace the Web investigation.
+[Watch the 10-second Unity motion study](docs/StationStreet-Weathered.mp4). The still is from the Windows player. The clip comes from a scripted Editor render using the street geometry, animation takes and follow camera. The video samples the skinned mesh for each frame and uses simulated mouse input. Compare it with the [earlier AI-generated visual target](docs/GAME_DESIGN.md#earlier-station-and-harbour-studies). Station Street is a separate movement and rendering study. It does not replace the Web investigation.
 
 1. Open `game` with Unity 6000.7.1f1. Use **Detective City → Play Station Street**. Alternatively open [StationStreet.unity](game/Assets/StationStreet/StationStreet.unity) and press **Play**. The scene constructs its geometry at runtime. Click the Game view to give it focus.
 2. Walk with **WASD**, hold **Shift** to jog and click the Game view once to capture the mouse. Move the mouse to look around without holding a button. Press **Esc** to release. Click again after switching windows. Arrow keys no longer control the street camera. Follow the pavement past the clock and turn right under the striped awning. Walk between the tables to enter. Hold **H** to redisplay controls, resolution and a rolling one-second FPS estimate.

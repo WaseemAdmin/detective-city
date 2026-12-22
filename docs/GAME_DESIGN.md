@@ -4,9 +4,13 @@
 
 ## Approved visual direction
 
+**DC-007 · The Last Bell.** The new district draws on Edinburgh in 1890. A detective follows the sound of a supposedly silent bell through Clockmaker Street, Castle Market and the Old Town Alleys. The [three approved concept studies and acceptance criteria](Edinburgh/README.md) govern new visual work. Keep the existing Web investigation available independently.
+
+## Earlier station and harbour studies
+
 ![AI concept art of a detective walking toward the station and café at sunset](StationStreet-Concept.png)
 
-This AI-generated image establishes the art direction. The Web case retains the earlier prototype. The independent Station Street study is playable from behind the detective. [Unity movement study](StationStreet-Motion.mp4)
+This AI-generated image guided the earlier street study. The independent Station Street study is playable from behind the detective. [Unity movement study](StationStreet-Motion.mp4)
 
 Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a historic coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
 

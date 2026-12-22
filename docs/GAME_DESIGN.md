@@ -6,15 +6,15 @@
 
 ![AI concept art of a detective walking toward the station and café at sunset](StationStreet-Concept.png)
 
-This AI-generated image establishes the art direction. The Web case retains the earlier prototype. The independent Station Street study is playable from behind the detective. [Actual Windows player frame](StationStreet-Player.png)
+This AI-generated image establishes the art direction. The Web case retains the earlier prototype. The independent Station Street study is playable from behind the detective. [Unity movement study](StationStreet-Motion.mp4)
 
 Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a contemporary coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
 
 ### Station Street study
 
-DC-002 includes one walkable street, a detective with a procedural lower-body rig and an accessible café. Compare real gameplay frames with the reference at the same camera height. Verify close-ups, turns near walls, contact between shoes and pavement, and readable clues. Record resolution, frame times and graphics memory on the development GPU before extending the street.
+DC-003 keeps the same street and accessible café. Click once to capture the mouse. Use free mouse movement to orbit the detective. Escape releases the cursor. Compare real gameplay frames with the reference at the same camera height. Verify close-ups, turns near walls, contact between shoes and pavement, and readable clues. Record resolution, frame times and graphics memory on the development GPU before extending the street.
 
-The first street uses URP Lit with physically based materials. The main character uses a clothed mesh, procedural leg movement and a separate satchel. A realistic face, natural joint movement and convincing ground contact need additional polish. The earlier cube mockup was set aside. See [hardware measurements](ARCHITECTURE.md#station-street-rendering-test).
+The first street uses URP Lit with physically based materials. The lead uses a rigged bearded character with a brown jacket, walk and run clips, a blended standing pose and a satchel attached to the moving shoulder. A warm directional sun and cooler ambient fill separate the silhouette from the pavement. The character remains stylized. Inspect hand clearance, strap clipping and foot sliding at different speeds. The earlier cube mockup was set aside. See [hardware measurements](ARCHITECTURE.md#station-street-rendering-test).
 
 Modular apartment windows, trim, street furniture, people, vehicles, textures and the sky are documented in the [asset register](StreetAssets.md).
 

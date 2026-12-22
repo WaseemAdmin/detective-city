@@ -1,88 +1,123 @@
+using System.Linq;
 using UnityEngine;
 
 namespace DetectiveCity
 {
-    // This mesh has a relaxed hands-in-pockets pose. Give it a pelvis and two
-    // articulated legs in metres relative to the ground, independent of FBX units.
     public sealed class StreetGait : MonoBehaviour
     {
-        readonly Transform[] joints = new Transform[5];
-        Vector3 previous;
-        float phase, amount;
-        Mesh rig;
+        GameObject actor;
+        Transform[] bones;
+        Transform hips, spine, bag, leftArm;
+        StreetSatchel satchel;
+        AnimationClip walk, run;
+        Quaternion[] rest, walkingPose;
+        Vector3 lastPosition, idleHips;
+        float phase, effort, running, breath;
+        StreetFootContact left, right;
 
-        public void Bind(Transform model, Transform facing)
+        public void Bind(GameObject model, AnimationClip stroll, AnimationClip sprint, StreetScene stage)
         {
-            var source = model.GetComponentInChildren<MeshFilter>();
-            rig = Instantiate(source.sharedMesh);
-            var verts = rig.vertices;
-            var weights = new BoneWeight[verts.Length];
-            for (int i = 0; i < verts.Length; i++)
-            {
-                var at = facing.InverseTransformPoint(source.transform.TransformPoint(verts[i]));
-                int hip = at.x < 0 ? 1 : 3;
-                float thigh = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.99f, .72f, at.y));
-                float shin = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.58f, .38f, at.y));
-                weights[i] = new BoneWeight {
-                    boneIndex0 = 0, weight0 = 1 - thigh,
-                    boneIndex1 = hip, weight1 = thigh - shin,
-                    boneIndex2 = hip + 1, weight2 = shin
-                };
-            }
-            joints[0] = Bone("Pelvis", facing, Vector3.up * .92f);
-            for (int i = 1; i <= 3; i += 2)
-            {
-                joints[i] = Bone("Hip", joints[0], new Vector3(i == 1 ? -.11f : .11f, 0, 0));
-                joints[i + 1] = Bone("Knee", joints[i], Vector3.down * .45f);
-            }
-            var bind = new Matrix4x4[joints.Length];
-            for (int i = 0; i < bind.Length; i++)
-                bind[i] = joints[i].worldToLocalMatrix * source.transform.localToWorldMatrix;
-            rig.boneWeights = weights;
-            rig.bindposes = bind;
-            var old = source.GetComponent<MeshRenderer>();
-            old.enabled = false;
-            var skin = Bone("Coat and denim", source.transform, Vector3.zero).gameObject.AddComponent<SkinnedMeshRenderer>();
-            skin.sharedMaterials = old.sharedMaterials;
-            skin.bones = joints;
-            skin.rootBone = joints[0];
-            skin.sharedMesh = rig;
-            skin.localBounds = new Bounds(Vector3.zero, new Vector3(1.6f, 2.3f, 2));
-            previous = transform.position;
+            actor = model;
+            walk = stroll;
+            run = sprint;
+            lastPosition = transform.position;
+            // Standalone players need a live Animator for generic clip sampling.
+            if (!model.TryGetComponent<Animator>(out var animator))
+                animator = model.AddComponent<Animator>();
+            animator.enabled = true;
+            animator.applyRootMotion = false;
+            animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            var skin = model.GetComponentInChildren<SkinnedMeshRenderer>();
+            skin.updateWhenOffscreen = true;
+            skin.sharedMaterial = stage.Finish("Investigator");
+            bones = skin.bones;
+            hips = Joint("Hips");
+            spine = Joint("Spine");
+            bag = new GameObject("Bag harness").transform;
+            bag.SetParent(actor.transform, false);
+            leftArm = Joint("LeftArm");
+            satchel = new StreetSatchel(bag, Joint("RightArm"), spine, stage.Finish("Leather"), stage.Finish("Brass"));
+            Material contact = stage.Finish("FootContact");
+            left = new StreetFootContact(Joint("LeftFoot"), Joint("LeftToeBase"), contact);
+            right = new StreetFootContact(Joint("RightFoot"), Joint("RightToeBase"), contact);
+            PrepareRest();
+            Pose(0, 0);
         }
 
-        static Transform Bone(string name, Transform parent, Vector3 at)
+        internal float FootSeparation()
         {
-            var t = new GameObject(name).transform;
-            t.SetParent(parent, false);
-            t.localPosition = at;
-            return t;
+            return Vector3.Dot(left.AnklePosition - right.AnklePosition, actor.transform.forward);
+        }
+
+        Transform Joint(string id) => bones.First(t => t.name == id);
+
+        // The rig supplies two moving clips. Blend opposite heel strikes to make
+        // a symmetric standing pose, retaining the model's natural shoulder angle.
+        void PrepareRest()
+        {
+            walkingPose = new Quaternion[bones.Length];
+            walk.SampleAnimation(actor, walk.length * .25f);
+            rest = bones.Select(t => t.localRotation).ToArray();
+            idleHips = hips.localPosition;
+            walk.SampleAnimation(actor, walk.length * .75f);
+            for (int i = 0; i < bones.Length; i++)
+                rest[i] = Quaternion.Slerp(rest[i], bones[i].localRotation, .5f);
+            idleHips = (idleHips + hips.localPosition) * .5f;
         }
 
         void LateUpdate()
         {
-            Vector3 travel = transform.position - previous;
-            previous = transform.position;
+            Vector3 travel = transform.position - lastPosition;
+            lastPosition = transform.position;
             travel.y = 0;
-            float speed = travel.magnitude / Mathf.Max(Time.deltaTime, .001f);
-            float jog = Mathf.InverseLerp(2, 3.7f, speed);
-            amount = Mathf.MoveTowards(amount, Mathf.Clamp01(speed), 8 * Time.deltaTime);
-            phase += travel.magnitude * Mathf.Lerp(4.65f, 3.3f, jog);
-            float stride = Mathf.Sin(phase) * amount;
-            joints[0].localPosition = new Vector3(.018f * stride, .92f - .032f * stride * stride, 0);
-            joints[0].localRotation = Quaternion.Euler(5 * jog, 4 * stride, 1.6f * stride);
-            for (int i = 1; i <= 3; i += 2)
-            {
-                float side = i == 1 ? 1 : -1;
-                float lift = Mathf.Max(0, side * Mathf.Cos(phase)) * amount;
-                joints[i].localRotation = Quaternion.Euler(-side * stride * (20 + 10 * jog) - 14 * lift, 0, 0);
-                joints[i + 1].localRotation = Quaternion.Euler((34 + 22 * jog) * lift, 0, 0);
-            }
+            Pose(travel.magnitude, Time.deltaTime);
         }
 
-        void OnDestroy()
+        void Pose(float distance, float dt)
         {
-            if (rig != null) Destroy(rig);
+            float speed = distance / Mathf.Max(dt, .0001f);
+            effort = Mathf.MoveTowards(effort, Mathf.Clamp01(speed / 1.25f), dt * 6);
+            running = Mathf.MoveTowards(running, Mathf.InverseLerp(1.95f, 3.65f, speed), dt * 5);
+            // Advance in metres per full stride. Pushing into a wall no longer cycles the feet.
+            phase = Mathf.Repeat(phase + distance / Mathf.Lerp(1.63f, 2.42f, running), 1);
+            SampleStride();
+            if (effort < 1)
+            {
+                for (int i = 0; i < bones.Length; i++)
+                    bones[i].localRotation = Quaternion.Slerp(rest[i], bones[i].localRotation, effort);
+                hips.localPosition = Vector3.Lerp(idleHips, hips.localPosition, effort);
+            }
+            breath += dt;
+            spine.localRotation *= Quaternion.Euler(.85f * Mathf.Sin(2.3f * breath) * (1 - effort), 0, 0);
+            AlignBody();
+        }
+
+        void SampleStride()
+        {
+            if (running < 1) walk.SampleAnimation(actor, walk.length * phase);
+            if (running <= 0) return;
+            Vector3 walkingHips = hips.localPosition;
+            if (running < 1)
+                for (int i = 0; i < bones.Length; i++) walkingPose[i] = bones[i].localRotation;
+            run.SampleAnimation(actor, run.length * phase);
+            if (running >= 1) return;
+            hips.localPosition = Vector3.Lerp(walkingHips, hips.localPosition, running);
+            for (int i = 0; i < bones.Length; i++)
+                bones[i].localRotation = Quaternion.Slerp(walkingPose[i], bones[i].localRotation, running);
+        }
+
+        void AlignBody()
+        {
+            // Only compensate the rest pose. Preserve the run clip's flight phase.
+            float sole = Mathf.Min(left.SoleHeight, right.SoleHeight);
+            float offset = transform.position.y - .028f - sole;
+            hips.position += Vector3.up * Mathf.Clamp(offset, -.09f, .1f) * (1 - effort);
+            bag.position = hips.position;
+            bag.localRotation = Quaternion.Euler(4 * running, 4 * effort * Mathf.Sin(phase * Mathf.PI * 2), 0);
+            leftArm.rotation = Quaternion.AngleAxis(-6, actor.transform.forward) * leftArm.rotation;
+            satchel.Follow();
+            left.Place();
+            right.Place();
         }
     }
 }

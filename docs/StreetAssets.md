@@ -1,10 +1,14 @@
 # Station Street asset register
 
-DC-002 uses the original composition in [the approved concept](GAME_DESIGN.md#approved-visual-direction). The concept image is a visual reference. The playable view comes from geometry, materials, Unity lights and a moving camera.
+Station Street uses the original composition in [the approved concept](GAME_DESIGN.md#approved-visual-direction). The concept image is a visual reference. The playable view comes from geometry, materials, Unity lights and a moving camera.
 
-## Character and street models
+## DC-003 lead
 
-Mint marks the following downloadable models [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each link points to the individual listing. We imported the FBX files, extracted their embedded diffuse and normal JPEGs unchanged under unique names, and built URP Lit materials. The leather-jacket model is named `Detective.fbx` in Unity. The walking rig, strap and satchel were added in the project. The other people are stationary.
+[Grab3D Casual Man](https://grab3d.com/models/characters/man/) provides a [CC0](https://creativecommons.org/publicdomain/zero/1.0/) rigged character, including walk and run takes. The [rigged FBX](https://grab3d.com/dl/man-rigged/man-rigged.fbx) is stored as `Lead/Investigator.fbx`. The original base color and normal JPEGs are extracted unchanged. The URP shader adjusts the jacket and shoe palette in the game. Project code controls stride, rest pose, satchel and foot contact.
+
+## Earlier character and street models
+
+Mint marks the following downloadable models [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each link points to the individual listing. We imported the FBX files, extracted their embedded diffuse and normal JPEGs unchanged under unique names, and built URP Lit materials. The old hands-in-pockets model is still named `Detective.fbx` for the DC-002 study. DC-003 spawns the rigged lead instead. The other people are stationary.
 
 - [palm tree](https://mint.gg/free-3d-models/palm-tree)
 - [black sedan car](https://mint.gg/free-3d-models/black-sedan-car)

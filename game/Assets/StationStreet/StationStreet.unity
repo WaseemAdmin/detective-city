@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &1501358776
+--- !u!1 &1537800418
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1501358778}
-  - component: {fileID: 1501358777}
+  - component: {fileID: 1537800420}
+  - component: {fileID: 1537800419}
   m_Layer: 0
   m_Name: Station Street
   m_TagString: Untagged
@@ -136,13 +136,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1501358777
+--- !u!114 &1537800419
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1501358776}
+  m_GameObject: {fileID: 1537800418}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 33171674048d2bd408b7433632c0e894, type: 3}
@@ -164,7 +164,12 @@ MonoBehaviour:
   - {fileID: 919132149155446097, guid: 70a5cfc0c146f694cb9f0acf878743a6, type: 3}
   - {fileID: 919132149155446097, guid: fc67c177790314d41898652a28a78a09, type: 3}
   Facade: {fileID: 919132149155446097, guid: 213b703df80a14845b55ed093af0e83d, type: 3}
+  Lead: {fileID: 919132149155446097, guid: f87424f66d27bcf41837fcf512b2c446, type: 3}
+  Walk: {fileID: -3419257869308726280, guid: f87424f66d27bcf41837fcf512b2c446, type: 3}
+  Run: {fileID: 6200578666267062213, guid: f87424f66d27bcf41837fcf512b2c446, type: 3}
   Surfaces:
+  - {fileID: 2100000, guid: 3eda936901b14a848a1b4cf421b78137, type: 2}
+  - {fileID: 2100000, guid: 1d110edb56fc87f4da4252fe2616155c, type: 2}
   - {fileID: 2100000, guid: 8e0d3dbab65b6894aaa42152d2ed60b8, type: 2}
   - {fileID: 2100000, guid: 0d6c608f8b690f547b164ad5c37a9419, type: 2}
   - {fileID: 2100000, guid: a01fa09974c49ac42b2e7421133036f9, type: 2}
@@ -195,13 +200,13 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 06328046ec34b6e44ac6e87001f19762, type: 2}
   - {fileID: 2100000, guid: d74bc4a84e048bd49811632e6172e016, type: 2}
   Sky: {fileID: 2100000, guid: cd9652ec56b93c74ba51336dbbefcb1a, type: 2}
---- !u!4 &1501358778
+--- !u!4 &1537800420
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1501358776}
+  m_GameObject: {fileID: 1537800418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -214,4 +219,4 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1501358778}
+  - {fileID: 1537800420}

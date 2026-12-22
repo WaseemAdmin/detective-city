@@ -33,6 +33,11 @@ namespace DetectiveCity
             string[] paths = Directory.GetFiles(Root, "*.fbx").OrderBy(f => f).ToArray();
             stage.Models = paths.Select(path => Load<GameObject>(Path.GetFileName(path))).ToArray();
             stage.Facade = Load<GameObject>("Facade/" + Facade + "_1k.fbx");
+            stage.Lead = Load<GameObject>("Lead/Investigator.fbx");
+            var motion = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(stage.Lead))
+                .OfType<AnimationClip>().ToArray();
+            stage.Walk = motion.Single(c => c.name == "walk");
+            stage.Run = motion.Single(c => c.name == "run");
             stage.Surfaces = StreetMaterials.Prepare(stage.Models);
             stage.Sky = StreetMaterials.Sky();
             if (!EditorSceneManager.SaveScene(scene, ScenePath))

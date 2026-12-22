@@ -14,6 +14,11 @@ namespace DetectiveCity
             if (!AssetDatabase.IsValidFolder(Folder))
                 AssetDatabase.CreateFolder("Assets/StationStreet", "Materials");
             var surfaces = new List<Material>();
+            var jacket = Open("Investigator", "DetectiveCity/Investigator");
+            jacket.SetTexture("_BaseMap", StreetBuild.Load<Texture2D>("Lead/basecolor.jpg"));
+            jacket.SetTexture("_BumpMap", StreetBuild.Load<Texture2D>("Lead/normal.jpg"));
+            surfaces.Add(jacket);
+            surfaces.Add(Open("FootContact", "DetectiveCity/FootContact"));
             foreach (var model in models)
             {
                 string key = model.name;

@@ -2,16 +2,24 @@ using UnityEngine;
 
 namespace DetectiveCity
 {
-    internal static class StreetSatchel
+    internal sealed class StreetSatchel
     {
-        public static void Fit(Transform pelvis, Material leather, Material brass)
+        readonly Transform[] links = new Transform[9];
+        readonly Vector3[] path = new Vector3[10];
+        readonly Transform bag, root, shoulder, spine;
+
+        public StreetSatchel(Transform pelvis, Transform arm, Transform chest, Material leather, Material brass)
         {
-            var bag = new GameObject("Case satchel").transform;
+            root = pelvis;
+            shoulder = arm;
+            spine = chest;
+            bag = new GameObject("Case satchel").transform;
             bag.SetParent(pelvis, false);
-            bag.localPosition = new Vector3(-.136f, .015f, -.2f);
-            bag.localRotation = Quaternion.Euler(5, 19, -8);
-            Panel(bag, leather, Vector3.zero, new(.345f, .266f, .117f));
-            Panel(bag, leather, new(0, .053f, -.072f), new(.36f, .18f, .052f));
+            bag.localPosition = new Vector3(-.042f, -.015f, -.19f);
+            bag.localRotation = Quaternion.Euler(4, 9, -6);
+            bag.localScale = new Vector3(.87f, .92f, .88f);
+            Panel(bag, leather, Vector3.zero, new(.335f, .255f, .11f));
+            Panel(bag, leather, new(0, .053f, -.072f), new(.344f, .175f, .042f));
             foreach (float x in new[] { -.108f, .108f })
             {
                 Panel(bag, leather, new(x, -.024f, -.102f), new(.034f, .155f, .014f));
@@ -19,20 +27,34 @@ namespace DetectiveCity
                 Panel(bag, leather, new(x, -.047f, -.123f), new(.028f, .022f, .006f));
                 Panel(bag, brass, new(x, .033f, -.114f), new(.013f, .013f, .006f));
             }
-            Vector3[] strap = {
-                new(-.15f, .1f, -.22f), new(-.07f, .237f, -.21f), new(.05f, .435f, -.221f),
-                new(.146f, .555f, -.168f), new(.17f, .576f, -.075f), new(.17f, .572f, .020f),
-                new(.12f, .5f, .093f), new(-.10f, .20f, .135f), new(-.253f, .065f, .054f),
-                new(-.282f, .065f, -.14f)
-            };
-            for (int i = 1; i < strap.Length; i++)
+            for (int i = 0; i < links.Length; i++)
+                links[i] = Panel(pelvis, leather, Vector3.zero, Vector3.one);
+        }
+
+        public void Follow()
+        {
+            // Anchor the harness to the moving shoulder while the bag follows the pelvis.
+            var chest = root.InverseTransformPoint(spine.position);
+            var top = root.InverseTransformPoint(shoulder.position);
+            top.x = .137f;
+            path[0] = new Vector3(-.12f, .09f, -.20f);
+            path[1] = Vector3.Lerp(path[0], chest, .45f) + new Vector3(0, 0, -.092f);
+            path[2] = chest + new Vector3(.063f, -.04f, -.228f);
+            path[3] = top + new Vector3(0, .042f, -.174f);
+            path[4] = top + new Vector3(0, .097f, -.048f);
+            path[5] = top + new Vector3(0, .077f, .074f);
+            path[6] = chest + new Vector3(.088f, -.025f, .148f);
+            path[7] = new Vector3(-.085f, .19f, .19f);
+            path[8] = new Vector3(-.19f, .083f, .064f);
+            path[9] = new Vector3(-.17f, .062f, -.179f);
+            for (int i = 0; i < links.Length; i++)
             {
-                var a = strap[i - 1];
-                var b = strap[i];
-                Vector3 width = Vector3.Cross((b - a).normalized, Vector3.forward);
+                Vector3 span = path[i + 1] - path[i];
+                Vector3 width = Vector3.Cross(span.normalized, Vector3.forward);
                 if (width.sqrMagnitude < .1f) width = Vector3.right;
-                var section = Panel(pelvis, leather, (a + b) * .5f, new(.052f, Vector3.Distance(a,b) + .012f, .012f));
-                section.localRotation = Quaternion.LookRotation(Vector3.Cross(width, b - a), b - a);
+                links[i].localPosition = (path[i + 1] + path[i]) * .5f;
+                links[i].localScale = new Vector3(.049f, span.magnitude + .008f, .011f);
+                links[i].localRotation = Quaternion.LookRotation(Vector3.Cross(width, span), span);
             }
         }
 

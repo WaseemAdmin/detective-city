@@ -20,6 +20,9 @@ namespace DetectiveCity
         string output;
         bool measured;
         byte[] arrival;
+        StreetGait gait;
+        float front, back, restingSeparation;
+        bool capturedStride;
 
         public static void Attach(StreetScene scene)
         {
@@ -35,6 +38,7 @@ namespace DetectiveCity
             Application.targetFrameRate = -1;
             Application.runInBackground = true;
             stage.Walker.AutoDrive = true;
+            gait = stage.Walker.GetComponent<StreetGait>();
             int width = Array.Exists(Environment.GetCommandLineArgs(), a => a == "-full-hd") ? 1920 : 1280;
             target = new RenderTexture(width, width * 9 / 16, 24);
             stage.View.enabled = false;
@@ -72,19 +76,30 @@ namespace DetectiveCity
             ticks++;
             if (ticks == 60)
             {
+                restingSeparation = gait.FootSeparation();
                 arrival = Capture("Arrival");
                 stage.Walker.Step(Vector2.zero, 6, 0, false, 0);
             }
             if (ticks < 90) return;
             if (measured)
             {
+                if (!capturedStride && cafeTime > .5f && Mathf.Abs(gait.FootSeparation()) > .46f)
+                {
+                    Capture("Walking");
+                    capturedStride = true;
+                }
                 if (cafeTime >= 3.1f)
                 {
                     var position = stage.Walker.transform.position;
                     Debug.Log("STREET cafe entry " + position);
-                    Quit(position.x > 5 && position.y > -.1f && position.y < .2f);
+                    Quit(capturedStride && position.x > 5 && position.y > -.1f && position.y < .2f);
                 }
                 return;
+            }
+            if (elapsed < 5.55f)
+            {
+                front = Mathf.Max(front, gait.FootSeparation());
+                back = Mathf.Min(back, gait.FootSeparation());
             }
             double now = Time.realtimeSinceStartupAsDouble;
             if (ticks > 90) samples.Add((now - last) * 1000);
@@ -111,6 +126,13 @@ namespace DetectiveCity
             measured = true;
             byte[] turn = Capture("Turn");
             var position = stage.Walker.transform.position;
+            Debug.Log($"STREET ankles at rest {restingSeparation:F3}, stride {back:F3} to {front:F3}, stopped {gait.FootSeparation():F3}");
+            if (front < .4f || back > -.4f || Mathf.Abs(restingSeparation) > .18f || Mathf.Abs(gait.FootSeparation()) > .18f)
+            {
+                Debug.LogError("STREET missing alternating footsteps or failed rest pose");
+                Quit(false);
+                return;
+            }
             if (arrival.Length < 50000 || turn.Length < 50000 || Math.Abs(position.z - 1) > .3f ||
                 ((ReadOnlySpan<byte>)arrival).SequenceEqual(turn))
             {

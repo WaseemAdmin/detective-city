@@ -2,19 +2,19 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Play Station Street · DC-002
+## Play Station Street · DC-003
 
-![Street-level camera in the local Unity Windows player](docs/StationStreet-Player.png)
+![Detective walking in Unity](docs/StationStreet-Walk.png)
 
-This image is a frame from the standalone player. Compare it with the [AI-generated visual target](docs/GAME_DESIGN.md#approved-visual-direction). Station Street is a separate movement and rendering study. It does not replace the Web investigation.
+[Watch the 10-second Unity motion study](docs/StationStreet-Motion.mp4). This still and clip come from a scripted Editor render using the street geometry, animation takes and follow camera. The video samples the skinned mesh for each frame and uses simulated mouse input. Compare it with the [AI-generated visual target](docs/GAME_DESIGN.md#approved-visual-direction). Station Street is a separate movement and rendering study. It does not replace the Web investigation.
 
 1. Open `game` with Unity 6000.7.1f1. Use **Detective City → Play Station Street**. Alternatively open [StationStreet.unity](game/Assets/StationStreet/StationStreet.unity) and press **Play**. The scene constructs its geometry at runtime. Click the Game view to give it focus.
-2. Walk with **WASD**, hold **Shift** to jog and drag the left mouse button or use the arrows to look around. Follow the pavement past the clock and turn right under the striped awning. Walk between the tables to enter. Hold **H** to redisplay controls, resolution and a rolling one-second FPS estimate.
+2. Walk with **WASD**, hold **Shift** to jog and click the Game view once to capture the mouse. Move the mouse to look around without holding a button. Press **Esc** to release. Click again after switching windows. Arrow keys no longer control the street camera. Follow the pavement past the clock and turn right under the striped awning. Walk between the tables to enter. Hold **H** to redisplay controls, resolution and a rolling one-second FPS estimate.
 3. For a local executable, select Windows x86-64 in Build Profiles, then **Detective City → Build Station Street Windows**. Keep `game/Builds/Street/DetectiveCity.exe` alongside its data and runtime folders. Local builds are ignored by Git.
 
 The [performance test](docs/ARCHITECTURE.md#station-street-rendering-test) completed on a GTX 1050 at both 720p and 1080p. A separate model reviewed the code and verified the cancelled-save fix. [Asset register](docs/StreetAssets.md)
 
-The next review should focus on the walk cycle, foot contact, glazing, lighting and café interior before any expansion. The pedestrians and vehicles are stationary.
+DC-003 replaces the old five-joint gait with a 54-bone detective and separate walk and run cycles. The satchel follows the shoulder, and the lighting uses a lower sun and soft shoe contact. Check pointer capture, turning comfort, strap clearance and foot sliding during an interactive session before expanding the district. The pedestrians and vehicles are stationary.
 
 ## Development progress
 

@@ -8,14 +8,15 @@ namespace DetectiveCity
         public bool AutoDrive;
 
         private const float WalkSpeed = 1.8f, JogSpeed = 3.8f;
-        private const float Distance = 3.2f, Shoulder = 0.77f;
+        private const float Distance = 3.22f, Shoulder = 0.95f;
         private readonly RaycastHit[] hits = new RaycastHit[24];
         private CharacterController body;
         private Transform visual;
         private Camera cameraView;
         private float yaw, pitch, verticalSpeed, boom;
-        private Vector2 lastMouse;
-        private bool dragging;
+        private StreetMouseLook mouseLook;
+        private Vector2 drive;
+        private float pace;
 
         public void Initialize(Transform model, Camera view)
         {
@@ -27,9 +28,10 @@ namespace DetectiveCity
             cameraView.nearClipPlane = 0.06f;
             yaw = -6f;
             verticalSpeed = 0f;
-            pitch = 6.8f;
+            pitch = 7.4f;
             boom = Mathf.Sqrt(Distance * Distance + Shoulder * Shoulder);
-            dragging = false;
+            if (!TryGetComponent(out mouseLook))
+                mouseLook = gameObject.AddComponent<StreetMouseLook>();
             PlaceCamera(0f);
         }
 
@@ -40,28 +42,30 @@ namespace DetectiveCity
         {
             if (AutoDrive || !Application.isFocused || !body)
             {
-                dragging = false;
+                ReleaseInput();
                 return;
             }
 
             float dt = Time.deltaTime;
             Vector2 move = new Vector2(Axis(KeyCode.D, KeyCode.A), Axis(KeyCode.W, KeyCode.S));
-            Vector2 look = new Vector2(Axis(KeyCode.RightArrow, KeyCode.LeftArrow),
-                Axis(KeyCode.DownArrow, KeyCode.UpArrow)) * (105f * dt);
-            Vector2 mouse = Input.mousePosition;
-            if (Input.GetMouseButtonDown(0))
-            {
-                dragging = true;
-                lastMouse = mouse;
-            }
-            if (!Input.GetMouseButton(0)) dragging = false;
-            if (dragging) look += new Vector2(mouse.x - lastMouse.x, lastMouse.y - mouse.y) * 0.18f;
-            lastMouse = mouse;
-            Step(move, look.x, look.y, Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift), dt);
+            Vector2 look = mouseLook.Read();
+            drive = Vector2.MoveTowards(drive, Vector2.ClampMagnitude(move, 1), 7.5f * dt);
+            bool jog = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            pace = Mathf.MoveTowards(pace, jog ? 1 : 0, dt * 4);
+            // Ramp the speed here so the repeatable route can still issue exact steps.
+            float speed = Mathf.Lerp(WalkSpeed, JogSpeed, pace);
+            Step(drive * (speed / JogSpeed), look.x, look.y, true, dt);
         }
 
-        private void OnDisable() => dragging = false;
-        private void OnApplicationFocus(bool focused) => dragging = false;
+        private void ReleaseInput()
+        {
+            drive = Vector2.zero;
+            pace = 0;
+            if (mouseLook) mouseLook.Release();
+        }
+
+        private void OnDisable() => ReleaseInput();
+        private void OnApplicationFocus(bool focused) { if (!focused) ReleaseInput(); }
 
         // Input is right/forward, look deltas are degrees, delta is seconds.
         public void Step(Vector2 input, float yawDelta, float pitchDelta, bool jog, float delta)

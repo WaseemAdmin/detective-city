@@ -8,6 +8,8 @@ namespace DetectiveCity
     {
         public GameObject[] Models;
         public GameObject Facade;
+        public GameObject Lead;
+        public AnimationClip Walk, Run;
         public Material[] Surfaces;
         public Material Sky;
         public Camera View { get; private set; }
@@ -58,16 +60,16 @@ namespace DetectiveCity
                 GUI.Box(new Rect(10, 10, 204, 30), $"{Screen.width} x {Screen.height}    {fps:0} FPS");
             if (Time.timeSinceLevelLoad < 12 || Input.GetKey(KeyCode.H))
                 GUI.Box(new Rect((Screen.width - 590) / 2f, Screen.height - 44, 590, 30),
-                    "WASD   Walk      Shift   Jog      Drag or arrows   Look      Walk under the awning to enter      H   Help");
+                    "Click once   •   Mouse to look     Esc   Release     WASD   Walk     Shift   Jog     H   Help");
         }
 
         void LightStreet()
         {
             RenderSettings.skybox = Sky;
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(.76f, .78f, .84f);
-            RenderSettings.ambientEquatorColor = new Color(.55f, .56f, .62f);
-            RenderSettings.ambientGroundColor = new Color(.42f, .37f, .33f);
+            RenderSettings.ambientSkyColor = new Color32(186, 199, 218, 255);
+            RenderSettings.ambientEquatorColor = new Color32(148, 144, 149, 255);
+            RenderSettings.ambientGroundColor = new Color32(117, 98, 82, 255);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogStartDistance = 12;
@@ -75,11 +77,14 @@ namespace DetectiveCity
             RenderSettings.fogColor = new Color(.92f, .79f, .68f);
             var sun = new GameObject("Late afternoon").AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.color = new Color(1, .79f, .56f);
-            sun.intensity = 1.32f;
+            sun.transform.rotation = Quaternion.LookRotation(new Vector3(.35f, -.415f, -1f));
+            sun.useColorTemperature = false;
+            sun.color = new Color32(255, 207, 159, 255);
+            sun.intensity = 1.42f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .78f;
-            sun.transform.rotation = Quaternion.Euler(36, 137, 0);
+            sun.shadowStrength = .82f;
+            sun.shadowBias = .23f;
+            sun.shadowNormalBias = .18f;
             RenderSettings.sun = sun;
         }
 
@@ -95,14 +100,12 @@ namespace DetectiveCity
             controller.center = Vector3.up * .89f;
             var pivot = new GameObject("Facing").transform;
             pivot.SetParent(player.transform, false);
-            var hero = Prop("Detective", player.transform.position, 1.82f, 0);
-            hero.SetParent(pivot, true);
-            hero.localPosition += Vector3.down * .018f;
-            var gait = player.AddComponent<StreetGait>();
-            gait.Bind(hero, pivot);
-            StreetSatchel.Fit(pivot.Find("Pelvis"), Finish("Leather"), Finish("Brass"));
+            player.layer = Physics.IgnoreRaycastLayer;
+            var hero = Instantiate(Lead, pivot, false);
+            hero.transform.localPosition = Vector3.down * .005f;
+            player.AddComponent<StreetGait>().Bind(hero, Walk, Run, this);
             View = new GameObject("Over shoulder").AddComponent<Camera>();
-            View.fieldOfView = 54;
+            View.fieldOfView = 56;
             View.farClipPlane = 180;
             View.clearFlags = CameraClearFlags.Skybox;
             View.tag = "MainCamera";

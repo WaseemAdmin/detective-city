@@ -122,3 +122,22 @@ The measured build used Unity 6000.7.1f1 for Windows x86-64, Direct3D 11 and the
 Run the built player with `-batchmode -force-d3d11 -street-test` for 720p and add `-full-hd` for 1080p. The test explicitly renders the camera into the selected target and synchronizes by reading one pixel each frame. It excludes 90 warm-up frames and full-image exports. The approximately 8.25-second timed route walks 10 m and turns 90 degrees toward the café. A subsequent untimed walk ended inside at (5.96, 0.02, 0.99) in both runs. Check the player log for `STREET frames`, `STREET cafe entry` and exit code 0. Inspect the distinct arrival and turn PNGs under `Builds/Street/Measurements`. Earlier attempts without explicit camera rendering produced identical images and were discarded.
 
 These are offscreen rendering measurements. They exclude display presentation, interactive UI, moving traffic and live dialogue. They do not establish sustained performance for an expanded city, the Web player or the Unity Editor. Use **H** during interactive play to check the actual Game view.
+
+## DC-003 character, lighting and mouse orbit
+
+The Station Street lead uses the [Grab3D rig and clips](StreetAssets.md). Unity's built-in animation module supplies generic clip sampling. `StreetGait` keeps an active Animator, blends full-body clips by actual distance travelled and uses opposing walk poses to stand still. The controller owns translation. The satchel follows the shoulder and hips. `StreetFootContact` projects a soft shadow under each shoe. A directional light provides warm low-angle sunlight, with cooler ambient fill. The investigator shader changes the garment palette within URP.
+
+`StreetMouseLook` captures on one click, drops the initial recenter sample and filters mouse displacement with a 35 ms time constant. Escape, focus loss, pause or disable release the cursor and clear pending input. The same simulated 90° horizontal and −14° vertical motion settled to those angles at 30, 60, 120 and 144 Hz in the Editor. Physical mouse feel, Alt-Tab and refocus still need an interactive check.
+
+The [motion study](StationStreet-Motion.mp4) contains 300 frames at 30 fps from the Unity Editor. The scripted route applies filtered synthetic mouse input and samples the rig at each step. The mesh is baked per frame for capture during a single Editor tick. The video shows the animation and camera direction. It is independent of the real-time Windows measurements.
+
+### Final Windows player results
+
+An early build moved a static pose because generic clip sampling needed an active Animator outside the Editor. Those timings were rejected. The updated check requires the foot separation along the forward axis to alternate in both directions, return near neutral, and produce a walking capture during café entry. It logged +0.011 m at rest, −0.703 to +0.715 m during movement and +0.011 m after stopping at both resolutions. The standalone captures show different standing and walking poses. Both tests exited successfully after entering the café.
+
+| Offscreen resolution | Frames | Mean FPS | Mean ms | P95 ms | P99 ms | GPU memory before / sampled peak |
+|---|---:|---:|---:|---:|---:|---:|
+| 1280 × 720 | 485 | 58.74 | 17.02 | 19.33 | 20.95 | 775 / 946 MiB |
+| 1920 × 1080 | 464 | 56.17 | 17.80 | 21.03 | 24.27 | 768 / 962 MiB |
+
+The same offscreen route and GTX 1050 were used as in DC-002. These results are lower than DC-002. The change in frame time between resolutions alone cannot identify the bottleneck. Profile animation sampling, skinning, shadow passes and geometry before increasing street density. VRAM is measured across the entire adapter. The interactive Editor and Web player were not benchmarked.

@@ -9,55 +9,83 @@ namespace DetectiveCity
     public sealed class BellStreet : MonoBehaviour
     {
         public GameObject Lead;
+        public GameObject Horse;
+        public Material HorseCoat;
+        public AnimationClip HorseIdle;
         public AnimationClip Walk, Run;
         public Material[] Wardrobe;
         public Texture2D[] Scans;
+        public Texture2D Dawn;
+        public MeshFilter Cornice;
+        public Transform StaticRoot;
+        public Material TerraceIron;
+        [SerializeField] Light daylight;
+        public bool UseInstancing = true;
+        public int InstanceCount => railings?.Count ?? 0;
+        public int InstanceBatches => railings?.Batches ?? 0;
         public StreetWalker Walker { get; private set; }
         public Camera View { get; private set; }
         readonly List<Object> generated = new();
         StreetGait gait;
         PreviousLighting previousLighting;
+        BellWeather weather;
+        BellArchitectureInstances railings;
+
+        public void Own(Object asset) => generated.Add(asset);
 
         void Awake() => Create();
+
+        public Transform BuildStatic()
+        {
+            if (StaticRoot) return StaticRoot;
+            TerraceIron = BellArchitectureInstances.CreateIron();
+            Own(TerraceIron);
+            StaticRoot = new GameObject("Clockmaker Street - built fabric").transform;
+            StaticRoot.SetParent(transform, false);
+            var geometry = new BellGeometry(StaticRoot, generated);
+            var block = new BellBlock(geometry, Scans, generated);
+            block.Build(StaticRoot);
+            block.TerraceGable(StaticRoot, Cornice);
+            Cornice = null; // The finished scene only needs the trim mesh, not the whole kit.
+            geometry.Finish();
+            daylight = BellWeatherLights.Build(StaticRoot);
+            LightStreet(freshBuild: true);
+            return StaticRoot;
+        }
 
         public void Create()
         {
             if (Walker) return;
-            LightStreet();
-            var geometry = new BellGeometry(transform, generated);
-            var block = new BellBlock(geometry, Scans, generated);
-            block.Build(transform);
-            geometry.Finish();
+            if (!StaticRoot) BuildStatic();
+            else if (previousLighting == null) LightStreet(freshBuild: false);
             Physics.SyncTransforms();
             Spawn();
+            BellCarriage.Build(this);
+            BellResidents.Build(this);
+            railings = new BellArchitectureInstances(this);
+            weather = new BellWeather(this);
+            Physics.SyncTransforms();
         }
 
-        void LightStreet()
+        void LightStreet(bool freshBuild)
         {
             // RenderSettings addresses the active scene, even for an additively loaded root.
             if (gameObject.scene != SceneManager.GetActiveScene()) return;
             previousLighting ??= new PreviousLighting();
-            RenderSettings.skybox = DawnSky();
+            // A new scene can already have a default sky and select our directional light.
+            // Create the panorama before baking and reuse the persisted material on reload.
+            if (freshBuild || !RenderSettings.skybox)
+                RenderSettings.skybox = DawnSky();
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color32(193, 204, 233, 255);
-            RenderSettings.ambientEquatorColor = new Color32(151, 156, 172, 255);
-            RenderSettings.ambientGroundColor = new Color32(105, 94, 90, 255);
+            RenderSettings.ambientSkyColor = new Color32(178, 193, 228, 255);
+            RenderSettings.ambientEquatorColor = new Color32(132, 142, 166, 255);
+            RenderSettings.ambientGroundColor = new Color32(92, 83, 79, 255);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogStartDistance = 7;
-            RenderSettings.fogEndDistance = 86;
+            RenderSettings.fogStartDistance = 9;
+            RenderSettings.fogEndDistance = 101;
             RenderSettings.fogColor = new Color32(174, 185, 207, 255);
-            var sun = new GameObject("Cloud break").AddComponent<Light>();
-            sun.transform.SetParent(transform, false);
-            sun.type = LightType.Directional;
-            sun.transform.rotation = Quaternion.LookRotation(new Vector3(-.23f, -.87f, -.59f));
-            sun.color = new Color32(255, 226, 201, 255);
-            sun.intensity = 1.12f;
-            sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .6f;
-            sun.shadowBias = .23f;
-            sun.shadowNormalBias = .18f;
-            RenderSettings.sun = sun;
+            RenderSettings.sun = daylight;
         }
 
         Material DawnSky()
@@ -65,8 +93,14 @@ namespace DetectiveCity
             // Tile soft cloud bands around the horizon without importing a sky texture.
             const int width = 512, height = 256;
             var sky = new Material(Shader.Find("Skybox/Panoramic")) { name = "Edinburgh dawn" };
-            var panorama = new Texture2D(width, height, TextureFormat.RGB24, false);
             generated.Add(sky);
+            if (Dawn)
+            {
+                sky.SetTexture("_MainTex", Dawn);
+                sky.SetFloat("_Exposure", .82f);
+                return sky;
+            }
+            var panorama = new Texture2D(width, height, TextureFormat.RGB24, false);
             generated.Add(panorama);
             var pixels = new Color32[width * height];
             for (int y = 0; y < height; y++)
@@ -110,6 +144,7 @@ namespace DetectiveCity
             model.transform.localPosition = Vector3.down * .005f;
             gait = player.AddComponent<StreetGait>();
             gait.Bind(model, Walk, Run, id => System.Array.Find(Wardrobe, m => m.name == id));
+            BellTailor.Dress(this, model);
 
             View = new GameObject("Clockmaker Street camera").AddComponent<Camera>();
             View.transform.SetParent(transform, false);
@@ -133,8 +168,23 @@ namespace DetectiveCity
         public void Drive(Vector2 direction, float yaw, float dt)
         {
             Walker.Step(direction, yaw, 0, false, dt);
-            gait.SampleTravel(dt);
+            if (!Application.isPlaying) gait.SampleTravel(dt);
+            SampleWorld(dt);
         }
+
+        void Update()
+        {
+            if (Walker && !Walker.AutoDrive) SampleWorld(Time.deltaTime);
+        }
+
+        public void SampleWorld(float dt)
+        {
+            BellCarriage.Sample(this, dt);
+            BellResidents.Sample(this, dt);
+            weather?.Sample(dt);
+        }
+
+        void LateUpdate() => railings?.Submit();
 
         void OnGUI()
         {
@@ -154,6 +204,9 @@ namespace DetectiveCity
             previousLighting?.Restore();
             foreach (var asset in generated)
             {
+#if UNITY_EDITOR
+                if (UnityEditor.EditorUtility.IsPersistent(asset)) continue;
+#endif
                 if (Application.isPlaying) Destroy(asset);
                 else DestroyImmediate(asset);
             }

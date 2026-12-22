@@ -1,5 +1,22 @@
 # Station Street asset register
 
+## Clockmaker Street · DC-008
+
+| Asset | Provenance and rights | Local preparation |
+| --- | --- | --- |
+| [Clydesdale Horse](https://mint.gg/free-3d-models/clydesdale-horse) | Mint, CC0. [Static FBX](https://mint.gg/free-3d-models/download/clydesdale-horse.fbx) | Retained the source under `Assets/StationStreet/BellClyde` and extracted both embedded JPEGs without recompression. The readable mesh allows local animation. No skeleton or clips arrived with the model. |
+| [Arabian Horse](https://grab3d.com/models/animals/arabian-horse/) | Grab3D, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Rigged FBX](https://grab3d.com/dl/arabian-horse-rigged/arabian-horse-rigged.fbx) | Preserved the 24,507,164-byte file as `Assets/StationStreet/BellHorse/Horse.fbx`. Extracted its base colour and normal JPEGs byte for byte. The local `HorseCoat` material uses these maps. Both importers enable mip streaming. |
+| [Misty Dawn](https://polyhaven.com/a/misty_dawn) | Poly Haven, [CC0](https://polyhaven.com/license). [2K HDR](https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/misty_dawn_2k.hdr) | Preserved the original Radiance panorama at `Assets/StationStreet/misty_dawn_2k.hdr`. |
+
+The Arabian's source mesh spans 0.746 m across and 2.40 m along the body. Its highest point is 2.076 m above the hoof plane in the source pose. The five embedded takes are idle, walk, run, jump and canter. Reserve it for future riding. The Clydesdale stands at the freight cart. A ridden horse and moving carriage would require separate motion, traction, contact and clearance tests.
+
+Source integrity checks (SHA-256)
+
+- Clydesdale FBX `88f95688575a2233ab7f08f603e9c08e050a93390be314bf16485326206130ce`
+
+- Arabian FBX `A42E30FBE6F8FA054665E06298D7ECD7390887B9282B4238685747D5AE16D3EC`
+- Misty Dawn HDR `04C1514B2DD4C2E7DF65DD20C2AC37072D29E329D389BB2A5FE38C7D5CD32A5D`
+
 Station Street uses the original composition in [the approved concept](GAME_DESIGN.md#approved-visual-direction). The concept image is a visual reference. The playable view comes from geometry, materials, Unity lights and a moving camera.
 
 ## DC-003 lead

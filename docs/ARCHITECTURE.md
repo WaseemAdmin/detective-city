@@ -1,5 +1,25 @@
 # Architecture
 
+## Clockmaker Street · DC-008
+
+The Edinburgh study has two entry points. `BellStudy.Prepare` loads its assets and prepares an empty scene. **Play Clockmaker Street** builds the street in memory for rapid visual iteration. **Build Clockmaker Street Windows** serializes the static environment and generates lighting and visibility data before packaging a dedicated Windows player. The temporary Editor scene does not inherit that bake. The Web investigation and harbour study retain their own entry points.
+
+| Responsibility | Implementation | Reason |
+| --- | --- | --- |
+| Architecture | `BellBlock`, `BellArchitectureHouses`, `BellArchitectureShops`, `BellArchitectureIron` and `BellGeometry` compose stone walls, recessed sash windows, rooflines and shop interiors. | Keep a continuous collision boundary while allowing detailed visual relief and independent distance groups. |
+| Atmosphere | `BellWeatherLights` establishes the sky and lamps before baking. `BellWeather` drives rain and smoke, with a local reflection probe for the street. | A single probe update limits the cost of wet reflections. Moving reflections can lag or be absent. |
+| Clothing | `BellTailor.Dress` extracts the visible portrait and hands after gait binding. `BellTailorPattern` and `BellTailorCloth` supply fitted garments. | Keep locomotion and the bag on the existing skeleton, with no changes to the source FBX. |
+| Street activity | `BellResidents.Build` creates a bookseller, constable, clerk and courier. `BellResidents.Sample` advances work and a letter exchange using the same clock as the scripted capture. | Repeatable local animation makes visual comparisons practical. These are staged routines with a shared character base. |
+| Freight | `BellCarriage.Build` places the delivery and obstacles. `BellCarriageClyde` orients a private mesh, weights it to seven transforms and animates its breathing, ears, neck and tail. `BellCarriageHarness` fits the tack. `BellCarriageCart` constructs the wooden cart. | The source Clydesdale has no clips. Keep the hooves planted during the idle cycle. Hauling, wheel roll and riding remain separate work. |
+| Build | `BellBakeAssets` persists transient meshes and materials, creates missing lightmap UVs and copies eligible textures for streaming. `BellBake` saves and reopens the scene to validate the data. | Keep generated assets under the ignored `Assets/BellBakeGenerated` directory and avoid changing shared texture importers. |
+| Measurement | `BellPerformance` drives warmup and measurement through `BellPerformanceRoute`. `BellPerformanceReport` writes frame samples and landmark observations. | Compare a single feature at a time on the same street and separate setup time from traversal. |
+
+For automated tests, launch the generated Windows executable with `-batchmode -force-d3d11 -bellBenchmark -bellOffscreen -bellReport <fresh-folder>`. The offscreen camera draws to a 1920 × 1080 render texture. A one-pixel readback synchronizes each frame. The additional full-frame PNG capture occurs before the warmup route. The readback changes CPU/GPU overlap and excludes normal display presentation. Report offscreen timing separately from focused window measurements.
+
+Use `-bellLod0`, `-bellNoOcclusion`, `-bellNoStreaming` or `-bellNoInstancing` separately. Rebuild with `-bellRealtime` for the lighting comparison. Keep the same target and quality tier. Avoid concurrent Editor or player workloads while measuring. The current static occlusion APIs carry deprecation warnings in Unity 6000.7. Revisit the visibility path before upgrading Unity.
+
+## Web investigation
+
 **Status** The developer reported that the local Unity Web station prototype works and proceeded with the exhibition hall hub. The first neighborhood uses authored interaction topics and a server-owned case session. Public hosting and the AI provider remain open. See the [game concept](GAME_DESIGN.md) and [submission constraints](HACKATHON.md#4-submission-requirements).
 
 ## Engine recommendation

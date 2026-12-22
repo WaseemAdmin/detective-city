@@ -1,10 +1,16 @@
 # The Last Bell
 
-DC-007 · Approved visual direction · 22 December 2026
+DC-008 · Clockmaker Street · 22 December 2026
 
 The three images below are AI-generated concept references. They describe a single fictional city inspired by Edinburgh in 1890. Match them against gameplay at walking height. Keep the original render, build ID and camera position with every comparison.
 
-## First in-engine result
+## Current in-engine result
+
+[Street](Street008.png) · [Freight horse](Horse008.png) · [Scripted walk](Walk008.mp4) · [Measurement record](Performance008.md)
+
+Compare the coat silhouette, shop window, wet stone and horse placement at the opening camera. The repeated shop bays, shared character faces and simplified hair remain the most visible differences at close range. Preserve a clear central route while refining them.
+
+## First in-engine result · DC-007
 
 [Street capture](BellStreet.png) · [Clock shop](BellShop.png) · [Scripted walk](BellWalk.mp4) · [Verification record](../ARCHITECTURE.md#clockmaker-street--dc-007)
 
@@ -57,7 +63,9 @@ Record each result as observed, pending or blocked. A setting or a screenshot al
 
 ## Horse asset evaluation
 
-Two candidate sources merit a gait and licensing check. Neither asset has been acquired or included.
+DC-008 assigns the [Clydesdale](https://mint.gg/free-3d-models/clydesdale-horse) to freight and reserves the rigged [Grab3D Arabian Horse](https://grab3d.com/models/animals/arabian-horse/) for future riding. The [Clydesdale Horse Society](https://clydesdalehorsesociety.com/breed-history) documents the breed's Scottish origins and use in towns before 1890. This supports the historical choice. The specific delivery and the Arabian's role are fictional. See the [asset register](../StreetAssets.md#clockmaker-street--dc-008) for provenance. The two earlier candidates below remain alternatives. Neither was acquired.
+
+Unity measured 5.81 mm of poll movement over the first 0.183 s of the standing cycle. A separate check oriented the FBX control points as in `BellCarriageClyde.Orient`. All 1,613 points in the bottom 16 cm fall below the breathing weights and ahead of the tail weights, so only the stationary root influences them. The lowest point of each hoof was within 0.61 mm of the model's ground plane. This is a geometric check. It does not measure contact on uneven roads during travel.
 
 - [Horse Rigged All Gaits by fdoss001](https://blendswap.com/blend/28627) lists CC0 and four gaits. The 584 MB Blender source uses particle hair. Test a lightweight mane, a baked walk and an export of the rig before considering a runtime model.
 - [Draft Horse Walk by Bazsi1986](https://sketchfab.com/3d-models/draft-horse-walk-0541f4f11cb44383bf32b906aac5288e) lists CC Attribution and a single walk. Review its footfalls and drawbar clearance against the cart. Check the download's exact attribution terms and texture rights before use.

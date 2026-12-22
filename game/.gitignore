@@ -4,6 +4,8 @@
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
 [Bb]uilds/
+/Assets/BellBakeGenerated/
+/Assets/BellBakeGenerated.meta
 [Bb]in/
 /Data/Plugins/lib_burst_generated.*
 *.csproj.user

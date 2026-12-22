@@ -2,7 +2,24 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## The Last Bell · Edinburgh 1890 · DC-007
+## The Last Bell · Edinburgh 1890 · DC-008
+
+![The detective on Clockmaker Street in the Unity Editor](docs/Edinburgh/Street008.png)
+
+[Watch the scripted walk](docs/Edinburgh/Walk008.mp4) · [Inspect the Clydesdale and freight cart](docs/Edinburgh/Horse008.png) · [Read the rendering and performance checks](docs/Edinburgh/Performance008.md) · [Compare the reference art](docs/Edinburgh/README.md)
+
+Compare the same opening view in the Windows player with [live lighting](docs/Edinburgh/Live008.png) and the [preview lightmaps](docs/Edinburgh/Player008.png). The preview bake darkens the foreground. The next art pass should restore detail in the horse's coat and shop windows, break up the repeated storefronts and give the bell tower more depth before expanding the district.
+
+Six automated 1080p Ultra runs on a GTX 1050 tested LOD, occlusion, lightmaps, texture streaming and instancing. The live-lighting run averaged **117.36 FPS** and the preview bake averaged **110.29 FPS**. Both are offscreen measurements with a synchronized GPU readback. The focused player and Editor need separate timing. LOD reduced distant geometry and instancing reduced draw submissions. Occlusion and streaming showed no measurable workload or texture-memory reduction on this short route.
+
+The detective wears a fitted coat, bowler and boots. At street level, a bookseller tends a window, a constable keeps watch and a courier meets a clerk. A Clydesdale stands harnessed to a wooden cart. Its idle motion comes from a small skeleton built for this mesh. The separate Arabian is reserved for future riding. Rain, chimney smoke, gas lamps and wet setts frame the route to the clock shop.
+
+This is a playable movement and lighting study. The buildings use original modular geometry and scanned surface materials. Residents follow scripted routines and share a character base. The cart stays parked. The investigation, free-form conversation, riding and travel beyond this street remain outside this scene.
+
+Open `game` in Unity 6000.7.1f1. Choose **Detective City → Play Clockmaker Street**. Save work if prompted, then click the Game view. Use **WASD** to move, **Shift** to jog and the **mouse** to look around. Press **Esc** to release the cursor or hold **H** for help. Stop Play Mode to exit. [How the Editor and Windows player differ](docs/ARCHITECTURE.md#clockmaker-street--dc-008).
+
+<details>
+<summary>Previous street study · DC-007</summary>
 
 ![Unity Editor capture of Clockmaker Street, with the bookshop on the left and a closed clock shop on the right](docs/Edinburgh/BellStreet.png)
 
@@ -11,6 +28,8 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 The first street is a **navigation prototype**. A scripted Unity Editor check on a GTX 1050 reached the shop, climbed the hill, returned and reached both route boundaries. Castle Market and the Old Town Alleys remain planned connections. The borrowed detective, repeated buildings and lighting are temporary. Period characters, horses, weather, audio and [investigation mechanics](docs/Edinburgh/Case.md) are pending. The previous Windows study and Web investigation remain separate.
 
 Open `game` in Unity 6000.7.1f1. Choose **Detective City → Play Clockmaker Street**. Save any work you want to keep when prompted. This opens a temporary scene. Click the Game view, move with **WASD**, hold **Shift** to jog, use the **mouse** to look, press **Esc** to release the cursor and hold **H** for help. Stop Play Mode to exit. Run the menu command again to recreate the study.
+
+</details>
 
 ## Play Station Street · DC-006
 

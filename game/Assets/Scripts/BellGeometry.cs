@@ -17,16 +17,57 @@ namespace DetectiveCity
             owned = generated;
         }
 
-        public void Box(Material surface, Vector3 centre, Vector3 size, bool solid = false,
-            float pitch = 0, float roll = 0, bool detail = false)
+        Batch Group(Material surface, Vector3 centre, bool detail)
         {
-            Quaternion rotation = Quaternion.Euler(pitch, 0, roll);
             var key = (surface, Mathf.FloorToInt(centre.z / (detail ? 8 : 16)), detail);
             if (!groups.TryGetValue(key, out var batch)) groups[key] = batch = new Batch();
+            parts++;
+            return batch;
+        }
+
+        public void Box(Material surface, Vector3 centre, Vector3 size, bool solid = false,
+            float pitch = 0, float roll = 0, bool detail = false, float yaw = 0)
+        {
+            Quaternion rotation = Quaternion.Euler(pitch, yaw, roll);
+            var batch = Group(surface, centre, detail);
             batch.Add(centre, rotation * Vector3.right * (size.x / 2),
                 rotation * Vector3.up * (size.y / 2), rotation * Vector3.forward * (size.z / 2));
-            parts++;
+            if (detail)
+            {
+                // From the street the front silhouette survives long after the returns disappear.
+                Vector3 face = centre - Vector3.right * (Mathf.Sign(centre.x) * size.x * .5f);
+                batch.Silhouette(face, size.z * .5f, size.z * .5f, size.y);
+            }
             if (!solid) return;
+            Barrier(centre, size, rotation);
+        }
+
+        public void Rod(Material material, Vector3 a, Vector3 b, float radius, float topRadius = -1,
+            int sides = 8, bool detail = false)
+        {
+            var axis = (b - a).normalized;
+            var u = Vector3.Cross(axis, Mathf.Abs(axis.y) > .9f ? Vector3.forward : Vector3.up).normalized;
+            var v = Vector3.Cross(axis, u);
+            var batch = Group(material, (a + b) * .5f, detail);
+            if (topRadius < 0) topRadius = radius;
+            if (detail) batch.Silhouette((a + b) * .5f, radius, topRadius, b.y - a.y);
+            Vector3 Ray(int i)
+            {
+                float angle = 2 * Mathf.PI * i / sides;
+                return u * Mathf.Cos(angle) + v * Mathf.Sin(angle);
+            }
+            for (int i = 0; i < sides; i++)
+            {
+                var p = Ray(i);
+                var q = Ray(i + 1);
+                batch.Quad(a + p * radius, a + q * radius, b + q * topRadius, b + p * topRadius);
+                batch.Triangle(a, a + q * radius, a + p * radius);
+                batch.Triangle(b, b + p * topRadius, b + q * topRadius);
+            }
+        }
+
+        public void Barrier(Vector3 centre, Vector3 size, Quaternion rotation)
+        {
             var block = new GameObject("Street collision").transform;
             block.SetParent(root, false);
             block.localPosition = centre;
@@ -36,7 +77,7 @@ namespace DetectiveCity
 
         public void Finish()
         {
-            int detailTriangles = 0;
+            int detailTriangles = 0, distantTriangles = 0;
             foreach (var entry in groups)
             {
                 var mesh = entry.Value.Create();
@@ -46,16 +87,28 @@ namespace DetectiveCity
                 item.AddComponent<MeshFilter>().sharedMesh = mesh;
                 var renderer = item.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = entry.Key.surface;
+                if (entry.Key.surface.renderQueue >= 3000)
+                    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 if (!entry.Key.detail) continue;
-                // Cull fine glazing bars at distance. Keep surrounds, sills and glass at every range.
+                // Switch from solid profiles to thin silhouettes, then drop subpixel detailing.
+                var simplified = entry.Value.Distant.Create();
+                owned.Add(simplified);
+                var far = new GameObject(item.name + " / LOD1");
+                far.transform.SetParent(item.transform, false);
+                far.AddComponent<MeshFilter>().sharedMesh = simplified;
+                var reduced = far.AddComponent<MeshRenderer>();
+                reduced.sharedMaterial = renderer.sharedMaterial;
+                reduced.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 var lod = item.AddComponent<LODGroup>();
-                lod.SetLODs(new[] { new LOD(.09f, new Renderer[] { renderer }) });
+                lod.SetLODs(new[] { new LOD(.15f, new Renderer[] { renderer }),
+                    new LOD(.067f, new Renderer[] { reduced }) });
                 lod.localReferencePoint = mesh.bounds.center;
                 lod.size = 2;
                 detailTriangles += (int)mesh.GetIndexCount(0) / 3;
+                distantTriangles += (int)simplified.GetIndexCount(0) / 3;
             }
             Debug.Log($"BELL {root.name}: {parts} pieces in {groups.Count} spatial batches, " +
-                $"{detailTriangles} fine triangles under LOD control");
+                $"fine detail triangles LOD0={detailTriangles}, LOD1={distantTriangles}");
         }
 
         sealed class Batch
@@ -63,6 +116,16 @@ namespace DetectiveCity
             readonly List<Vector3> vertices = new();
             readonly List<Vector2> uv = new();
             readonly List<int> triangles = new();
+            public Batch Distant { get; private set; }
+
+            public void Silhouette(Vector3 centre, float bottom, float top, float height)
+            {
+                Distant ??= new Batch();
+                var right = Vector3.forward * Mathf.Sign(centre.x);
+                var rise = Vector3.up * (height * .5f);
+                Distant.Quad(centre - rise - right * bottom, centre - rise + right * bottom,
+                    centre + rise + right * top, centre + rise - right * top);
+            }
 
             public void Add(Vector3 p, Vector3 x, Vector3 y, Vector3 z)
             {
@@ -76,11 +139,21 @@ namespace DetectiveCity
 
             void Face(Vector3 p, Vector3 u, Vector3 v)
             {
+                Quad(p - u - v, p + u - v, p + u + v, p - u + v);
+            }
+
+            public void Triangle(Vector3 a, Vector3 b, Vector3 c)
+            {
                 int n = vertices.Count;
-                vertices.Add(p - u - v);
-                vertices.Add(p + u - v);
-                vertices.Add(p + u + v);
-                vertices.Add(p - u + v);
+                vertices.Add(a); vertices.Add(b); vertices.Add(c);
+                uv.Add(Vector2.zero); uv.Add(Vector2.right); uv.Add(Vector2.up);
+                triangles.Add(n); triangles.Add(n + 1); triangles.Add(n + 2);
+            }
+
+            public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+            {
+                int n = vertices.Count;
+                vertices.Add(a); vertices.Add(b); vertices.Add(c); vertices.Add(d);
                 uv.Add(Vector2.zero);
                 uv.Add(Vector2.right);
                 uv.Add(Vector2.one);

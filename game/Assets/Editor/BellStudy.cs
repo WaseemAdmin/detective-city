@@ -25,27 +25,42 @@ namespace DetectiveCity
         }
 
         // Both entry points construct an unsaved scene without opening a harbour or Web scene.
-        static BellStreet Prepare()
+        public static BellStreet Prepare()
         {
             var model = Load<GameObject>("Lead/Investigator.fbx");
             var clips = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(model))
                 .OfType<AnimationClip>().ToArray();
             var walk = clips.Single(c => c.name == "walk");
             var run = clips.Single(c => c.name == "run");
+            // Play, capture and newly baked Windows scenes all use the same delivery team.
+            bool freight = !Environment.GetCommandLineArgs().Contains("-bellArabian");
+            var horse = Load<GameObject>(freight ? "BellClyde/Clydesdale.fbx" : "BellHorse/Horse.fbx");
+            var idle = freight ? null : AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(horse))
+                .OfType<AnimationClip>().Single(c => c.name == "idle");
+            var coat = Load<Material>(freight ? "BellClyde/ClydeCoat.mat" : "BellHorse/HorseCoat.mat");
+            var facade = Load<GameObject>("Facade/modular_urban_apartments_facade_1k.fbx");
+            var cornice = facade.GetComponentsInChildren<MeshFilter>(true)
+                .FirstOrDefault(part => part.name == "cornice_standard_standard_01");
             string[] wardrobe = { "Investigator", "Brass", "Leather", "FootContact" };
             var materials = wardrobe.Select(id => Load<Material>("Materials/" + id + ".mat")).ToArray();
-            string[] surfaces = { "cobblestone_floor_02", "stone_floor", "old_stone_wall_02" };
+            string[] surfaces = { "cobblestone_floor_02", "stone_floor", "old_stone_wall_02", "damaged_plaster" };
             string[] channels = { "diff", "nor_gl", "arm" };
             var scans = surfaces.SelectMany(id => channels.Select(c =>
-                Load<Texture2D>($"Harbour/{id}_{c}_2k.jpg"))).ToArray();
+                Load<Texture2D>($"Harbour/{id}_{c}_2k.jpg")))
+                .Append(Load<Texture2D>("weathered_brown_planks_diff_1k.jpg")).ToArray();
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var street = new GameObject("The Last Bell - Clockmaker Street").AddComponent<BellStreet>();
             street.Lead = model;
+            street.Horse = horse;
+            street.HorseIdle = idle;
+            street.HorseCoat = coat;
+            street.Cornice = cornice;
             street.Walk = walk;
             street.Run = run;
             street.Wardrobe = materials;
             street.Scans = scans;
+            street.Dawn = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "misty_dawn_2k.hdr");
             return street;
         }
 
@@ -89,6 +104,7 @@ namespace DetectiveCity
                     Physics.Linecast(view.transform.position, tower, Physics.DefaultRaycastLayers,
                         QueryTriggerInteraction.Ignore))
                     throw new InvalidOperationException("Tower sightline obstructed at spawn.");
+                HorseFrame();
 
                 // The walker starts at -4 degrees. Cross the curb, turn uphill and return.
                 Turn(4);
@@ -124,6 +140,26 @@ namespace DetectiveCity
             if (Environment.GetCommandLineArgs().Contains("-bellWalk"))
                 BellWalk.Record(Prepare(), Path.Combine(output, "BellWalk.mp4"));
 
+            void HorseFrame()
+            {
+                var horse = BellCarriage.HorseRenderer(street);
+                if (!horse || !horse.enabled || !horse.gameObject.activeInHierarchy)
+                    throw new InvalidOperationException("No active delivery horse for portrait.");
+                var position = view.transform.position;
+                var rotation = view.transform.rotation;
+                try
+                {
+                    var focus = horse.bounds.center;
+                    focus.y = 1.05f + .075f * Mathf.Max(0, focus.z - 6);
+                    view.transform.position = focus + new Vector3(4.43f, .45f, -1.14f);
+                    view.transform.LookAt(focus + Vector3.forward * .94f);
+                    Debug.Log($"BELL horse portrait model={street.Horse.name} " +
+                        $"motion={(street.HorseIdle ? street.HorseIdle.name : "procedural")} centre={focus:F3}");
+                    Frame("BellHorse");
+                }
+                finally { view.transform.SetPositionAndRotation(position, rotation); }
+            }
+
             void Turn(float degrees)
             {
                 for (int i = 0; i < 60; i++) street.Drive(Vector2.zero, degrees / 60, Step);
@@ -149,6 +185,8 @@ namespace DetectiveCity
 
             void Frame(string name)
             {
+                using var poses = new BellWalk.Poses(street);
+                poses.Refresh();
                 view.Render();
                 RenderTexture.active = target;
                 image.ReadPixels(new Rect(0, 0, Width, Height), 0, 0, false);

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Media;
 using UnityEngine;
@@ -17,20 +18,12 @@ namespace DetectiveCity
             street.Create();
             street.Walker.AutoDrive = true;
             var camera = street.View;
-            var skin = street.Walker.GetComponentInChildren<SkinnedMeshRenderer>();
-            var pose = new GameObject("Sampled detective");
-            var mesh = new Mesh();
+            using var poses = new Poses(street);
             var target = new RenderTexture(Width, Height, 24);
             var image = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
             var previous = RenderTexture.active;
-            bool wasEnabled = skin.enabled;
             try
             {
-                // Edit-mode camera renders can share a single engine tick. Refresh skinning per sample.
-                pose.transform.SetParent(skin.transform, false);
-                pose.AddComponent<MeshFilter>().sharedMesh = mesh;
-                pose.AddComponent<MeshRenderer>().sharedMaterials = skin.sharedMaterials;
-                skin.enabled = false;
                 camera.targetTexture = target;
                 camera.aspect = (float)Width / Height;
                 var track = new VideoTrackAttributes
@@ -52,8 +45,7 @@ namespace DetectiveCity
                         var move = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * speed;
                         street.Drive(move, Mathf.DeltaAngle(yaw, look), 1f / Rate);
                         yaw = look;
-                        skin.BakeMesh(mesh);
-                        Physics.SyncTransforms();
+                        poses.Refresh();
                         camera.Render();
                         RenderTexture.active = target;
                         image.ReadPixels(new Rect(0, 0, Width, Height), 0, 0, false);
@@ -71,14 +63,51 @@ namespace DetectiveCity
             }
             finally
             {
-                skin.enabled = wasEnabled;
                 camera.targetTexture = null;
                 RenderTexture.active = previous;
                 target.Release();
-                Object.DestroyImmediate(pose);
-                Object.DestroyImmediate(mesh);
                 Object.DestroyImmediate(target);
                 Object.DestroyImmediate(image);
+            }
+        }
+
+        // Several hundred edit-mode frames can share one engine tick. Bake each active skin per sample.
+        internal sealed class Poses : IDisposable
+        {
+            readonly List<(SkinnedMeshRenderer source, MeshRenderer copy, Mesh mesh)> skins = new();
+
+            public Poses(BellStreet street)
+            {
+                foreach (var skin in street.GetComponentsInChildren<SkinnedMeshRenderer>())
+                {
+                    if (!skin.enabled || !skin.sharedMesh) continue;
+                    var pose = new GameObject("Editor sample") { layer = skin.gameObject.layer };
+                    pose.transform.SetParent(skin.transform, false);
+                    var mesh = new Mesh { indexFormat = skin.sharedMesh.indexFormat };
+                    pose.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var copy = pose.AddComponent<MeshRenderer>();
+                    copy.sharedMaterials = skin.sharedMaterials;
+                    copy.shadowCastingMode = skin.shadowCastingMode;
+                    copy.receiveShadows = skin.receiveShadows;
+                    skins.Add((skin, copy, mesh));
+                    skin.enabled = false;
+                }
+            }
+
+            public void Refresh()
+            {
+                foreach (var item in skins) item.source.BakeMesh(item.mesh);
+                Physics.SyncTransforms();
+            }
+
+            public void Dispose()
+            {
+                foreach (var item in skins)
+                {
+                    item.source.enabled = true;
+                    Object.DestroyImmediate(item.copy.gameObject);
+                    Object.DestroyImmediate(item.mesh);
+                }
             }
         }
 

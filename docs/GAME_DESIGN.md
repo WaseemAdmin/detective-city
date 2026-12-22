@@ -2,6 +2,22 @@
 
 **Status** The living-city detective concept is approved. The first case has been revised after a solo paper walkthrough. The demo scope and play time remain design targets. See the [verified event brief](HACKATHON.md#1-challenge).
 
+## Approved visual direction
+
+![AI concept art of a detective walking toward the station and café at sunset](StationStreet-Concept.png)
+
+This AI-generated image establishes the art direction. The current playable build still uses the earlier prototype assets and camera.
+
+Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a contemporary coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
+
+### Next visual test
+
+Build one short, walkable stretch of pavement with a rigged detective, a working entrance and a recognizable station or café frontage. Compare real gameplay frames with the reference at the same camera height. Verify close-ups, turns near walls, contact between shoes and pavement, and readable clues. Record resolution, frame times and graphics memory on the development GPU before extending the street.
+
+The previous cube character and street mockup were rejected. Only the camera and movement work are candidates for reuse. Unity identified a GeForce GTX 1050 with 4 GiB dedicated memory during the local camera test. Browser adapter selection and performance in a detailed scene are unverified. The current project uses URP. No HDRP migration has been approved.
+
+The [Poly Haven modular apartment façade](https://polyhaven.com/a/modular_urban_apartments_facade) is a [CC0](https://polyhaven.com/license) candidate. The 1K FBX and 14 accompanying texture files were verified against the publisher's manifest in a local staging folder. They have not been imported into the game.
+
 ## Concept brief
 
 | Design question | Current state |

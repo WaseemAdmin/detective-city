@@ -2,6 +2,8 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
+**[Approved visual direction](docs/GAME_DESIGN.md#approved-visual-direction)** — The goal is street-level third-person exploration with lifelike characters and physically based materials. The concept image is AI-generated. The playable neighborhood is still the earlier overhead prototype. Next, test one detailed street and a rigged detective on the development GPU before expanding the map.
+
 ## Development progress
 
 | Milestone | Status |

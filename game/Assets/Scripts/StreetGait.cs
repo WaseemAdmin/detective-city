@@ -134,6 +134,11 @@ namespace DetectiveCity
             bag.localRotation = Quaternion.Euler(4 * running, 4 * effort * Mathf.Sin(phase * Mathf.PI * 2), 0);
 
             satchel.Follow();
+            RefreshContacts();
+        }
+
+        internal void RefreshContacts()
+        {
             left.Place();
             right.Place();
         }

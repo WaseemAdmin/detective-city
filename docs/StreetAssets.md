@@ -1,5 +1,12 @@
 # Station Street asset register
 
+## Clockmaker Street · DC-010
+
+* The lead uses [Human Head by Grab3D](https://grab3d.com/models/anatomy/human-head/) under CC0. The publisher discloses AI assistance. The team reduced the head to 41,154 triangles, preserved the UV seams and fitted it to the existing Casual Man skeleton. The two embedded maps and reduced geometry live in `StationStreet/BellLead`.
+* The walk and run adapt **Open Motion Project by ACCAD/The Ohio State University**, [source recordings](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), [Creative Commons Attribution 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). Detective City selected cycles from Male1 B3 and C03, transformed the measured directions, blended the loop boundaries and retargeted them by distance. See [full credits, sample ranges and source hashes](../game/Assets/StationStreet/BellLead/Credits.txt). Include those credits with any distributed game or motion sample.
+* The [Poly Haven façade kit](https://polyhaven.com/a/modular_urban_apartments_facade) and the existing Mint Clydesdale are CC0. The team reused the imported architecture and built a custom leg rig for the horse.
+* The [audio register](Edinburgh/Audio010.md) records the CC0 rain and pavement recordings, their authors and the selected intervals. The distant street bed is synthetic.
+
 ## Clockmaker Street · DC-009
 
 The source files in `game/Assets/StationStreet/BellScans` are unmodified JPEGs. The Unity import settings mark colour as sRGB, normal maps as tangent-space normals and combined material maps as linear data. All ten importers enable mip streaming. The asset names and checksums are recorded in the [material manifest](Edinburgh/Scans009.md).

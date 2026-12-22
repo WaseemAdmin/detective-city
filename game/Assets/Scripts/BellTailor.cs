@@ -41,13 +41,14 @@ namespace DetectiveCity
             tailor.rest = Array.ConvertAll(bones, joint => joint.localRotation);
             tailor.offsets = Array.ConvertAll(bones, joint => joint.localPosition);
             tailor.skinFinish = skin.sharedMaterial;
-            tailor.exposed = CutPortrait(skin, model.transform, bones);
+            street.TryGetComponent<BellCasting>(out var casting);
+            tailor.exposed = CutPortrait(skin, model.transform, bones, casting, out var hands);
             street.Own(tailor.exposed);
             tailor.cloth = BellTailorCloth.Create(street);
             var originalBag = model.transform.Find("Bag harness");
             if (originalBag) originalBag.gameObject.SetActive(false);
-            tailor.motion = new BellTailorMotion(model.transform, bones);
-            tailor.Fit(model, skin, bones, BellOutfit.Detective);
+            tailor.motion = new BellTailorMotion(model.transform, bones, casting);
+            tailor.Fit(model, skin, bones, BellOutfit.Detective, hands);
         }
 
         internal Transform[] Outfit(GameObject actor, BellOutfit role)
@@ -64,13 +65,17 @@ namespace DetectiveCity
             return bones;
         }
 
-        void Fit(GameObject actor, SkinnedMeshRenderer skin, Transform[] bones, BellOutfit role)
+        void Fit(GameObject actor, SkinnedMeshRenderer skin, Transform[] bones, BellOutfit role,
+            BoneWeight[] hands = null)
         {
-            var portrait = Instantiate(exposed);
+            int head = Array.IndexOf(names, "Head");
+            bool replace = role == BellOutfit.Detective && owner.GetComponent<BellCasting>();
+            var portrait = replace ? BellTailorHead.Hands(exposed, hands, head) : Instantiate(exposed);
             owner.Own(portrait);
             portrait.name = role + " portrait";
-            int head = Array.IndexOf(names, "Head");
-            var face = new BellTailorPortrait(portrait, actor.transform.InverseTransformPoint(bones[head].position), head, role);
+            BellTailorPortrait face = null;
+            if (replace) BellTailorHead.Fit(owner, actor.transform, bones[head]);
+            else face = new BellTailorPortrait(portrait, actor.transform.InverseTransformPoint(bones[head].position), head, role);
             var rig = role == BellOutfit.Detective ? motion.Rig : bones;
             var pattern = new BellTailorPattern(actor.transform, rig, role);
             var garment = pattern.Cut(face);
@@ -99,7 +104,8 @@ namespace DetectiveCity
 
         // The source is not CPU-readable in a player. Take one snapshot for the
         // entire cast, retaining only the face, hair and already relaxed hands.
-        static Mesh CutPortrait(SkinnedMeshRenderer source, Transform root, Transform[] bones)
+        static Mesh CutPortrait(SkinnedMeshRenderer source, Transform root, Transform[] bones,
+            BellCasting casting, out BoneWeight[] hands)
         {
             var snapshot = new Mesh { indexFormat = IndexFormat.UInt32 };
             try
@@ -171,6 +177,7 @@ namespace DetectiveCity
                 result.boneWeights = weights.ToArray();
                 result.bindposes = Array.ConvertAll(bones, b => b.worldToLocalMatrix * root.localToWorldMatrix);
                 result.RecalculateTangents();
+                hands = casting ? casting.ReadHands(snapshot, keep, result) : null;
                 Debug.Log($"BELL shared portrait: {faces.Count / 3} of {indices.Length / 3} triangles per actor");
                 return result;
             }

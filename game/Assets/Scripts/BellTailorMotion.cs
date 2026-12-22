@@ -3,19 +3,26 @@ using UnityEngine;
 
 namespace DetectiveCity
 {
-    // Secondary motion only. Travel, collision and clip time belong to StreetGait.
+    // Retarget the detective after the shared gait, then settle the cloth and contacts.
     internal sealed class BellTailorMotion
     {
         readonly Transform actor, hips, waist, spine, head, bag;
         readonly Leg left, right;
         readonly Quaternion bagRest;
+        readonly BellRecordedStride recording;
+        readonly StreetGait gait;
         Vector3 previous;
         float walk, run, lastYaw, inertia;
         internal readonly Transform[] Rig;
 
-        internal BellTailorMotion(Transform model, Transform[] bones)
+        internal BellTailorMotion(Transform model, Transform[] bones, BellCasting casting)
         {
             actor = model;
+            if (casting && casting.Strides)
+            {
+                recording = new BellRecordedStride(actor,bones,casting.Strides);
+                gait = actor.GetComponentInParent<StreetGait>();
+            }
             previous = actor.position;
             lastYaw = actor.eulerAngles.y;
             Transform Joint(string id) => Array.Find(bones, b => b.name == id);
@@ -52,21 +59,24 @@ namespace DetectiveCity
             inertia = Mathf.Lerp(inertia,spin,1-Mathf.Exp(-7*dt));
             lastYaw = yaw;
 
-            // Use actual foot separation instead of advancing a second gait clock.
+            recording?.Sample(travel.magnitude,walk,run);
+            // Let the sampled soles drive the cloth rather than a second clock.
             var delta = left.Foot.position - right.Foot.position;
             float stride = Mathf.Clamp(Vector3.Dot(delta,actor.forward)/.52f,-1,1)*walk;
             float support = Mathf.Clamp(delta.y/.095f,-1,1)*walk;
-            hips.position += actor.right*(.014f*support);
-            var pitch = Quaternion.AngleAxis(walk*2.4f+run*6.2f,actor.right);
-            var roll = Quaternion.AngleAxis(1.7f*support-inertia*3.2f,actor.forward);
-            var twist = Quaternion.AngleAxis(-stride*4.3f,actor.up);
+            float extra = recording == null ? 1 : 0;
+            hips.position += actor.right*(.014f*support*extra);
+            var pitch = Quaternion.AngleAxis((walk*2.4f+run*6.2f)*extra,actor.right);
+            var roll = Quaternion.AngleAxis(1.7f*support*extra-inertia*3.2f,actor.forward);
+            var twist = Quaternion.AngleAxis(-stride*4.3f*extra,actor.up);
             waist.rotation = roll*pitch*waist.rotation;
             spine.rotation = twist*spine.rotation;
             head.rotation = Quaternion.Slerp(Quaternion.identity,
                 Quaternion.Inverse(twist*roll*pitch),.74f)*head.rotation;
 
-            left.Step(actor, stride, walk, run, inertia, dt);
-            right.Step(actor, -stride, walk, run, inertia, dt);
+            left.Step(actor, stride, walk, run, inertia, dt,extra);
+            right.Step(actor, -stride, walk, run, inertia, dt,extra);
+            if (gait && walk > .001f) gait.RefreshContacts();
             bag.localRotation = bagRest*Quaternion.Euler(-3*walk-4*run+3*stride, -6*inertia, 3*support);
         }
 
@@ -96,12 +106,12 @@ namespace DetectiveCity
                 rest = Tail.localRotation;
             }
 
-            internal void Step(Transform actor, float stride, float walk, float run, float turn, float dt)
+            internal void Step(Transform actor, float stride, float walk, float run, float turn, float dt,float extra)
             {
                 // Positive stride means this leg is leading. Swing its arm back.
                 arm.rotation = Quaternion.AngleAxis(sign*(2.2f+2*run),actor.forward) *
-                    Quaternion.AngleAxis(stride*(4+3*run),actor.right)*arm.rotation;
-                forearm.rotation = Quaternion.AngleAxis(-3*walk-10*run,actor.right)*forearm.rotation;
+                    Quaternion.AngleAxis(stride*(4+3*run)*extra,actor.right)*arm.rotation;
+                forearm.rotation = Quaternion.AngleAxis((-3*walk-10*run)*extra,actor.right)*forearm.rotation;
                 if (sign > 0)
                 {
                     var wrist = actor.InverseTransformPoint(hand.position);

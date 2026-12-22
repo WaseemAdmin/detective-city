@@ -1,5 +1,28 @@
 # Architecture
 
+## Clockmaker Street · DC-010
+
+The art pass keeps Unity 6000.7.1f1, URP, the existing mouse camera and the same street boundaries. The owner set the subsequent order to **story and world**, **gameplay design**, then **technical architecture**. Systems for a new investigation stay outside this pass.
+
+### How the detective moves
+
+1. `BellStudy.Prepare` assigns the original driving skeleton. `BellCastingAssets.Assign` reads the model's finger weights in the Editor and stores them with references to the lead's head, maps and motion samples. This keeps the full FBX readable only where required. `BellCasting.ReadHands` checks the vertex count and UV order before transferring weights.
+2. `BellTailor.Dress` separates the lead from the resident costume path. `BellTailorHead.Hands` drops the shared face from the visible skin. `Read` checks the packed head shape, fits its neck inside the collar and reconstructs tangents for skin shading. The new portrait follows the head joint. It has no facial performance or speech animation.
+3. `BellRecordedStride.Sample` advances by actual distance divided by the blended stride length. A blocked character stops advancing through the recording. Two cycles from the [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) feed the pelvis, torso, arms and legs. The walk spans 34 samples and the run 19 at 30 Hz. Each sample contains 13 segment directions, lateral sway and foot clearance. `Align` rotates the joints toward their measured directions. The controller still owns movement through the world.
+4. `BellTailorMotion.Sample` applies the recording, turn inertia, coat movement and bag swing after the shared gait. `StreetGait.RefreshContacts` updates the foot contacts after the pose changes. Wrist and finger curl, turning and idle movement remain authored. The Editor steps the same sequence explicitly for the [motion sample](Edinburgh/Walk010.mp4).
+
+### Delivery and sound
+
+`BellCarriagePull.Sample` advances to each touchdown within a frame before posing the remaining interval. `BellCarriageLeg.Pose` transfers load through five pivots per leg. `BellCarriageClyde` coordinates body sway and braking. `BellCarriageMuzzle` follows the skull. The original static Clydesdale remains the source. Its animation is procedural. `BellCarriageContactCheck` samples actual skinned sole vertices in the Editor. It excludes swing and resets the anchor for each new stance.
+
+`BellWeather` attaches `BellAudio` during interactive play. `Configure` places two rain sources, a distant street bed and a four-source pool for hoof strikes. `HoofLanded` places a one-shot at the foot contact and varies volume with load. `BellAudioClips.Street` synthesizes wind and wood sounds. The [recording register](Edinburgh/Audio010.md) identifies the rain and hoof edits. `Update` saves the street's mute preference and `BellStreet.OnGUI` shows its current value. The scripted movie and batch measurements omit this interactive sound path.
+
+### Street and lighting
+
+`BellArchitectureFacade` selects the bays and aligns their pivots with the grade. `BellArchitectureKit` pairs imported openings with their window or door inserts and binds three colour and normal atlas pairs. These six textures are separate from the 23 surface maps in the benchmark. `BellWeatherLights` controls shadow bias and softness on the street light. `BellWeather.Reflection` prioritizes the watch shop and captures two local HDR probes on startup. The wet stone shader blends reflections with rough stone at grazing angles. Moving subjects can diverge from these startup reflections.
+
+`BellArchitectureRows.Append` reads the imported submesh indices and applies the bay transform. It preserves the first UV set, transforms normals with the inverse transpose and groups vertices by material. `Flush` ends the section before the next building, gable or court level, so visibility can still change along the route. The Editor generates 50 renderers from 162 material slots across 11 sections. `Check` verifies that all 198,518 triangles survived. Saved Windows scenes use those meshes. Runtime construction from scratch outside the Editor retains the individual source meshes.
+
 ## Clockmaker Street · DC-009
 
 The [street plan](Edinburgh/Plan009.md) keeps the same playable area. The evidence for the new build lives in the [verification record](Edinburgh/Performance009.md). The implementation separates the street survey, static geometry and animated inhabitants so that changing a shopfront does not change the detective's controller.

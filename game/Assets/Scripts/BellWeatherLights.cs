@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace DetectiveCity
 {
@@ -28,9 +29,13 @@ namespace DetectiveCity
             sun.color = new Color32(247, 226, 214, 255);
             sun.intensity = .82f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .54f;
-            sun.shadowBias = .16f;
-            sun.shadowNormalBias = .16f;
+            sun.shadowStrength = .65f;
+            sun.shadowBias = .34f;
+            sun.shadowNormalBias = .48f;
+            // The shared URP asset otherwise replaces the light's bias and detaches close shadows.
+            var shadow = sun.GetUniversalAdditionalLightData();
+            shadow.usePipelineSettings = false;
+            shadow.softShadowQuality = SoftShadowQuality.Medium;
             // Broaden the forecourt pools by moving their centres toward the walking line.
             Spill(root, new Vector3(3.44f, 2.20f, -.45f), 3.8f, .60f);
             Spill(root, new Vector3(3.44f, 2.20f, 4.4f), 3.8f, .60f);

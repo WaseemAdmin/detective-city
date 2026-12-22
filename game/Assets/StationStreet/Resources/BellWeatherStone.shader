@@ -93,7 +93,7 @@ Shader "DetectiveCity/BellWeatherStone"
                     wet = _Street * smoothstep(.555,.69,pool+.095*rut+.084*damp);
                     stone.albedo *= 1 - .30*wet - .065*rut;
                     stone.normalTS.xy *= 1 - .80*wet;
-                    stone.smoothness = lerp(clamp(stone.smoothness,.30,.61),.89h,wet);
+                    stone.smoothness = lerp(clamp(stone.smoothness,.30,.61),.82h,wet);
                 }
             }
         ENDHLSL
@@ -141,7 +141,10 @@ Shader "DetectiveCity/BellWeatherStone"
                     half3 fire = Glint(p,ray,float3(-4.08,3.6,4.97))
                                + Glint(p,ray,float3(4,2.36,-.45)) + Glint(p,ray,float3(4,2.36,4.4))
                                + Glint(p,ray,float3(5,4.01,6));
-                    stone.emission += wet * ((.04 + fresnel*.44)*sky + .65*fire);
+                    // Local lamp sheen supplements the reflection probe without replacing its radiance.
+                    half glancing = smoothstep(.01h,.18h,ray.y);
+                    stone.emission += wet * glancing * ((.025h + fresnel*.28h)*sky
+                        + .32h*min(fire,half3(.78h,.37h,.12h)));
                 }
                 float3 detail = u*stone.normalTS.x + v*stone.normalTS.y;
                 float3 bitangent = cross(n,tangent.xyz)*tangent.w;

@@ -12,11 +12,14 @@ namespace DetectiveCity
         readonly Vector3 start;
         readonly BellCarriageCart cart;
         readonly BellCarriageClyde horse;
+        readonly BellStreet street;
+        int strikes;
         float clock, rate = 1;
         public bool Settled => clock >= Wait + Duration;
 
         public BellCarriagePull(BellStreet street, Transform hitch, BellCarriageCart cart, BellCarriageClyde horse)
         {
+            this.street = street;
             team = hitch;
             start = team.localPosition;
             detective = street.Walker.transform;
@@ -40,16 +43,43 @@ namespace DetectiveCity
             float clearance = Mathf.Max(lateral, Mathf.Max(forward, p.z - 4.55f));
             float limit = Mathf.SmoothStep(0, 1, clearance / .42f);
             rate = Mathf.Min(limit, Mathf.MoveTowards(rate, 1, dt * 3));
-            clock = Mathf.Min(Wait + Duration, clock + dt * rate);
-            float t = Mathf.Max(0, clock - Wait);
-            float distance = Distance(t);
-            team.localPosition = start + Vector3.back * distance;
-            cart.Roll(distance);
-            float load = Mathf.Clamp01(Mathf.Min(t, Duration - t) / Ramp);
-            horse.Step(dt, t, distance, load, 2 * Mathf.PI * t / Period);
+            float previous = clock;
+            clock = Mathf.Min(Wait + Duration, previous + dt * rate);
+            float remaining = dt;
+            // Split a long frame at each actual touchdown. The audio position comes from the
+            // same planted sole used for the shadow, before another stride can move that foot.
+            while (strikes < 12 && clock > previous)
+            {
+                int hoof = strikes % 4;
+                float touchdown = Touchdown(strikes);
+                if (clock < Wait + touchdown) break;
+                float slice = Mathf.Clamp((Wait + touchdown - previous) / rate, 0, remaining);
+                Pose(slice, touchdown);
+                horse.Contact(hoof, out var point, out _, out _);
+                float impact = (hoof % 2 == 0 ? .83f : .96f) * Mathf.Lerp(.62f, 1, Load(touchdown)) * rate;
+                BellAudio.HoofLanded(street, hoof, point, impact);
+                strikes++;
+                remaining -= slice;
+                previous = Wait + touchdown;
+            }
+            Pose(remaining, clock - Wait);
             if (Settled)
                 Debug.Log($"BELL delivery settled | travel={Vector3.Distance(start, team.localPosition):F3} m " +
-                    $"front={cart.FrontDegrees:F2} deg rear={cart.RearDegrees:F2} deg {horse.Evidence}");
+                    $"front={cart.FrontDegrees:F2} deg rear={cart.RearDegrees:F2} deg {horse.Evidence} " +
+                    $"hoof events={strikes}");
+        }
+
+        static float Touchdown(int beat) => beat == 11 ? Duration : beat * (.25f * Period) + Swing;
+
+        static float Load(float t) => Mathf.SmoothStep(0, 1, Mathf.Min(t, Duration - t) / Ramp);
+
+        void Pose(float dt, float t)
+        {
+            // Negative time is the stationary take-up of the traces before the first step.
+            float distance = Distance(Mathf.Max(0, t));
+            team.localPosition = start + Vector3.back * distance;
+            cart.Roll(distance);
+            horse.Step(dt, t, distance, Load(t), 2 * Mathf.PI * t / Period);
         }
 
         static float Distance(float t)
@@ -66,16 +96,21 @@ namespace DetectiveCity
             float first = index * Period * .25f;
             int cycle = Mathf.Clamp(Mathf.FloorToInt((t - first) / Period), 0, 2);
             float liftOff = first + cycle * Period;
-            float phase = Mathf.Clamp01((t - liftOff) / Swing);
+            float phase = t >= Touchdown(4 * cycle + index) ? 1 : Mathf.Clamp01((t - liftOff) / Swing);
             float halfStance = .5f * (Period - Swing);
             float from = cycle == 0 ? 0 : Distance(liftOff - halfStance);
             float to = cycle == 2 ? Distance(Duration) : Distance(liftOff + Swing + halfStance);
             float amplitude = Mathf.Clamp01((to - from) / .85f);
-            float arch = Mathf.Sin(phase * Mathf.PI);
+            // The toe trails a folding carpus, then extends and levels before taking weight.
+            float arch = phase <= 0 || phase >= 1 ? 0 : Mathf.Sin(phase * Mathf.PI);
             float height = arch * arch * amplitude;
-            pitch = height * Mathf.Lerp(-28, 18, phase);
-            return new Vector3(0, height * ((index & 1) == 0 ? .113f : .142f),
-                distance - Mathf.SmoothStep(from, to, phase));
+            float roll = Mathf.SmoothStep(0, 1, (phase - .19f) / .57f);
+            pitch = height * Mathf.Lerp(-37, 14, roll);
+            bool hind = (index & 1) == 0;
+            float lead = phase + (hind ? .026f : -.042f) * height;
+            float lift = height * (hind ? .108f : .138f) * (1.15f - .3f * phase);
+            return new Vector3((index < 2 ? 1 : -1) * .014f * height, lift,
+                distance - Mathf.SmoothStep(from, to, lead));
         }
     }
 }

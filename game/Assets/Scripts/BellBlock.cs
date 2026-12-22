@@ -84,20 +84,20 @@ namespace DetectiveCity
             owned.Add(lettering);
         }
 
-        public void Build(Transform root, MeshFilter[] facade)
+        public void Build(Transform root, MeshFilter[] facade, Texture2D[] maps, List<Object> owned)
         {
+            var kit = new BellArchitectureKit(root, facade, maps, owned);
             Street();
-            g.Box(stone, new(0, 2, -10.2f), new(10, 5, .4f), true);
+            LowerCourt(kit);
             UpperGate(root);
             for (int z = -6; z <= 42; z += 8)
             {
-                if (z != 18) Tenement(-1, z);
-                if (z != 10 && z != 18 && z != 34) Tenement(1, z);
+                if (z != 18) Tenement(kit, -1, z);
+                if (z != 10 && z != 18 && z != 34) Tenement(kit, 1, z);
             }
             Signs(root);
             Terrace();
-            TerraceGable();
-            CarvedFronts(root, facade);
+            kit.Report();
             ProduceStand();
             Passage(-1, 18);
             Passage(1, 34);

@@ -4,62 +4,110 @@ namespace DetectiveCity
 {
     internal sealed partial class BellBlock
     {
-        // Preserve the kit's window-to-opening proportions in a common three-metre bay.
-        // Use the imported meshes directly. The FBX doesn't need a readable runtime copy.
-        void CarvedFronts(Transform root, MeshFilter[] facade)
+        // Follow the same chord as the solid building, including the uphill corner.
+        int CarvedFronts(BellArchitectureKit kit, int side, int z, float sill, Material wall)
         {
-            const float span = 8f / 3;
-            foreach (int side in new[] { -1, 1 })
+            int rows = z switch
             {
-                // The kit's trim_01 is a 40 mm facing. Seat it on a projecting stone bed.
-                g.Box(sandstone, new(side*5.01f,4.287f,2), new(.33f,.298f,8));
-                g.Box(ashlar, new(side*4.879f,4.153f,2), new(.47f,.089f,8));
-                for (int i = -1; i <= 1; i++)
+                2 => 2,
+                -6 => 1,
+                26 when side < 0 => 1,
+                _ => 0
+            };
+            if (rows == 0) return 0;
+            Vector3 Edge(float at) => new(side * 5 + BellGeometry.Front(at), sill, at);
+            Vector3 a = Edge(z - 4), b = Edge(z + 4);
+            Vector3 outward = Vector3.Cross((b - a).normalized, Vector3.up) * side;
+            float width = (b - a).magnitude / 3;
+            for (int floor = 0; floor < rows; floor++)
+            {
+                float lift = floor * 2.9f;
+                if (floor == 0)
                 {
-                    float z = 2 + i * span;
-                    var bay = new GameObject("Carved upper bay").transform;
-                    bay.SetParent(root, false);
-                    bay.localPosition = new Vector3(side * 5.08f, 4.32f, z);
-                    bay.localRotation = Quaternion.Euler(0, -90 * side, 0);
-                    string cut = side > 0 ? "double_01" : "large_02";
-                    Module(bay, "wall_window_centered_" + cut, new(0, 1.5f, 0));
-                    Module(bay, "window_centered_" + cut, new(0, side > 0 ? 1.15f : 1.3f, .04f));
-                    Module(bay, "cornice_standard_standard_01", new(0, .014f, .249f));
-                    Module(bay, "crown_standard_standard_01", new(0, 3.02f, .17f));
-                    bay.localScale = new Vector3(span / 3, 2.9f / 3, 1);
+                    g.Box(sandstone, new(side * 5.01f, sill, z), new(.40f, .22f, 8));
+                    g.Box(ashlar, new(side * 4.92f, sill - .13f, z), new(.53f, .082f, 8));
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    var foot = Vector3.Lerp(a, b, (i + .5f) / 3) + Vector3.up * lift;
+                    bool watchShop = z == 2 && side > 0 && floor == 0;
+                    bool wide = floor == 1 || (side < 0 ? i == 1 : i != 1);
+                    string cut = watchShop && i == 1 ? "double_02" : wide ? "large_02" : "small_02";
+                    bool lit = floor == 1 && i == (side < 0 ? 0 : 2) || z == -6 && side < 0 && i == 1;
+                    kit.Bay(foot, outward, width, 2.9f, "window_centered_" + cut,
+                        floor == 0 ? wall : ashlar, lit ? warm : glass, cornice: floor == 0,
+                        crownBase: z == 2 && floor == 0 ? 2.34f : null);
                 }
             }
+            kit.EndSection();
+            return rows;
+        }
 
-            var end = new GameObject("Terrace stringcourse").transform;
-            g.Box(sandstone, new(8, Height(26)+10.12f, 22.01f), new(6,.26f,.19f));
-            end.SetParent(root, false);
-            end.localPosition = new Vector3(8 + BellGeometry.Front(22), Height(26) + 10.12f, 21.9f);
-            end.localRotation = Quaternion.Euler(0, 180, 0);
-            for (int s = -1; s <= 1; s += 2)
-                Module(end, "cornice_standard_standard_01", new(s * 1.5f, 0, 0));
-
-            void Module(Transform bay, string id, Vector3 centre)
+        // The closes and terrace hide the lower storeys. Return the masonry into the
+        // gable behind each reveal without intruding into the traversable passage.
+        void GableWindows(BellArchitectureKit kit, int side, int edge, int floors)
+        {
+            float sill = Height(edge + 4) + 4.32f;
+            float x = side * 8 + BellGeometry.Front(edge);
+            bool terrace = side > 0 && edge == 22;
+            for (int floor = terrace ? 0 : 1; floor < floors; floor++)
             {
-                var source = System.Array.Find(facade, part => part && part.name == id);
-                if (!source || !source.sharedMesh)
-                    throw new System.InvalidOperationException("Missing Bell facade module " + id);
-                var item = new GameObject(id);
-                var t = item.transform;
-                t.SetParent(bay, false);
-                t.localRotation = source.transform.rotation;
-                t.localScale = source.transform.lossyScale;
-                item.AddComponent<MeshFilter>().sharedMesh = source.sharedMesh;
-                var renderer = item.AddComponent<MeshRenderer>();
-                var slots = source.GetComponent<MeshRenderer>().sharedMaterials;
-                for (int j = 0; j < slots.Length; j++)
+                if (terrace && floor == 2) kit.EndSection();
+                int count = terrace && floor < 2 ? 1 : 2;
+                for (int bay = 0; bay < count; bay++)
                 {
-                    string key = slots[j] ? slots[j].name : "";
-                    slots[j] = key.EndsWith("glass") ? glass : key.EndsWith("plaster") ? ashlar :
-                        key.EndsWith("trim_02") ? stone : key.Contains("wood") ? pine :
-                        key.Contains("metal") ? iron : sandstone;
+                    float centre = x + side * (bay == 0 ? -1.5f : 1.5f);
+                    float y = sill + floor * 2.9f;
+                    var foot = new Vector3(centre, y, edge - .29f);
+                    string cut = bay == 0 && !terrace ? "large_02" : "small_02";
+                    kit.Bay(foot, Vector3.back, 3, 2.9f, "window_centered_" + cut,
+                        terrace ? ashlar : sandstone, floor == 1 && bay == 0 ? warm : glass);
+                    float localX = centre - BellGeometry.Front(edge - .19f);
+                    g.Box(ashlar, new(localX, y, edge - .19f), new(3, .16f, .52f));
+                    g.Box(sandstone, new(localX + (bay == 0 ? -side : side) * 1.32f, y + 1.45f, edge - .19f),
+                        new(.36f, 2.9f, .46f));
                 }
-                renderer.sharedMaterials = slots;
-                t.position += bay.TransformPoint(centre) - renderer.bounds.center;
+            }
+            kit.EndSection();
+            g.Box(ashlar, new(side * 8, sill + floors * 2.9f, edge - .12f), new(6.12f, .24f, .69f));
+        }
+
+        void LowerCourt(BellArchitectureKit kit)
+        {
+            // Preserve the old return limit. Recess the doorway behind the collision plane.
+            g.Barrier(new(0, 2, -10.2f), new(10, 5, .4f), Quaternion.identity);
+            g.Box(stone, new(0, 4.4f, -12.61f), new(10, 9.6f, 4.18f));
+            g.Box(ashlar, new(0, -.05f, -10.29f), new(10, .34f, .58f));
+            for (int floor = 0; floor < 3; floor++)
+            {
+                float y = .12f + floor * 3;
+                for (int bay = -1; bay <= 1; bay++)
+                {
+                    string opening = floor == 0 && bay == 0 ? "door_centered_large_01" :
+                        floor == 1 && bay == 0 ? "window_centered_double_02" : "window_centered_large_02";
+                    kit.Bay(new(bay * 3, y, -10.24f), Vector3.forward, 3, 3, opening,
+                        floor == 0 ? brick : sandstone, floor == 1 && bay < 0 ? warm : glass,
+                        cornice: floor > 0, crownBase: floor == 2 ? 2.95f : null);
+                }
+                if (floor > 0) g.Box(ashlar, new(0, y, -10.31f), new(10, .23f, .52f));
+                if (floor == 0 || floor == 2) kit.EndSection();
+            }
+            foreach (int side in new[] { -1, 1 })
+            {
+                g.Box(stone, new(side * 4.75f, 4.62f, -10.28f), new(.51f, 9, .56f));
+                for (int i = 0; i < 21; i++)
+                    g.Box(ashlar, new(side * 4.71f, .33f + i * .43f, -10.14f),
+                        new(i % 2 == 0 ? .57f : .49f, .414f, .27f));
+                g.Box(slate, new(0, 9.91f, -12.46f + side * 1.27f), new(10.3f, .16f, 3.05f), pitch: side * 31);
+            }
+            g.Box(stone, new(0, 9.40f, -10.59f), new(10, .63f, .62f));
+            g.Box(ashlar, new(0, 9.87f, -10.35f), new(10.13f, .17f, .94f));
+            g.Box(brick, new(-2.92f, 10.57f, -12.21f), new(1.65f, 2.28f, .82f));
+            g.Box(ashlar, new(-2.92f, 11.71f, -12.21f), new(1.86f, .18f, 1));
+            for (int i = -1; i <= 1; i++)
+            {
+                var basePoint = new Vector3(-2.92f + i * .51f, 11.8f, -12.21f);
+                g.Rod(wine, basePoint, basePoint + Vector3.up * (.58f + i * .09f), .17f, .13f);
             }
         }
 

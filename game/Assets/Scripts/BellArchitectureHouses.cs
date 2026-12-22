@@ -6,31 +6,7 @@ namespace DetectiveCity
     {
         readonly Material render, brass, warm;
 
-        // The end wall faces downhill, across the raised walk. Only its western bay
-        // is visible below the neighbouring roof. Keep the masonry clear of the rail.
-        void TerraceGable()
-        {
-            float baseY = Height(26) + .12f;
-            for (int bay = 0; bay < 2; bay++)
-            {
-                float x = 6.5f + bay * 3;
-                for (int floor = bay == 0 ? 0 : 2; floor < 4; floor++)
-                {
-                    float y = baseY + 5.65f + floor * 2.9f;
-                    g.Box(iron, new(x, y, 21.974f), new(1.29f, 1.98f, .095f));
-                    g.Box(floor == 1 ? warm : glass, new(x, y, 21.907f), new(1.14f, 1.82f, .055f));
-                    g.Box(iron, new(x, y, 21.865f), new(.042f, 1.88f, .07f));
-                    g.Box(iron, new(x, y, 21.86f), new(1.21f, .077f, .07f));
-                    for (int s = -1; s <= 1; s += 2)
-                    {
-                        g.Box(ashlar, new(x + s * .685f, y, 21.865f), new(.18f, 2, .34f));
-                        g.Box(ashlar, new(x, y + s * 1.025f, 21.836f), new(1.66f, .155f, .41f));
-                    }
-                }
-            }
-        }
-
-        void Tenement(int side, int z)
+        void Tenement(BellArchitectureKit kit, int side, int z)
         {
             float y = Height(z) + .12f;
             int seed = (z + 6) / 8 + (side > 0 ? 1 : 0);
@@ -58,8 +34,9 @@ namespace DetectiveCity
             }
             int count = seed % 3 == 0 ? 4 : 3;
             float pitch = 8f / count;
-            // The first storey over both shops is assembled from the imported masonry kit.
-            for (int floor = z == 2 ? 1 : 0; floor < floors; floor++)
+            if (z == 26 || z == 42 && side > 0) GableWindows(kit, side, z - 4, floors);
+            int fitted = CarvedFronts(kit, side, z, y + 4.2f, wall);
+            for (int floor = fitted; floor < floors; floor++)
             {
                 float mid = y + 5.65f + floor * 2.9f;
                 for (int index = 0; index < count; index++)
@@ -90,7 +67,7 @@ namespace DetectiveCity
                 }
             }
             Roof(side, z, y + h, seed);
-            if (z >= 2 && seed % 3 != 0) Quoins(side, z, y + 4.2f, floors);
+            if (z >= 2 && seed % 3 != 0) Quoins(side, z, y + 4.2f, floors, fitted);
             if (z == 10 || z == 26 && side == 1)
                 StairTurret(side, z + (side < 0 ? 3.22f : -3.16f), y + h + .61f);
             if (z == 2 || z == 26 || z == 42)
@@ -101,11 +78,12 @@ namespace DetectiveCity
             if (seed % 2 == 1 || z == 10) Lamp(side * 4.08f, y, z + 2.97f, side);
         }
 
-        void Quoins(int side, int z, float baseY, int floors)
+        void Quoins(int side, int z, float baseY, int floors, int fitted)
         {
             for (int course = 0; course < floors*8; course++)
             {
                 float w = course%2 == 0 ? .56f : .32f;
+                if (course < fitted * 8) w *= .62f; // Clear the wider FBX window surrounds.
                 float y = baseY + (course+.5f)*.3625f;
                 foreach (int end in new[] {-1, 1})
                 {

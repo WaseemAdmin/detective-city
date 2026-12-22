@@ -17,6 +17,7 @@ namespace DetectiveCity
         public Texture2D[] Scans;
         public Texture2D Dawn;
         public MeshFilter[] Facade;
+        public Texture2D[] FacadeMaps;
         public Transform StaticRoot;
         public Material TerraceIron;
         [SerializeField] Light daylight;
@@ -56,8 +57,9 @@ namespace DetectiveCity
             StaticRoot.SetParent(transform, false);
             var geometry = new BellGeometry(StaticRoot, generated, true);
             var block = new BellBlock(geometry, Scans, generated);
-            block.Build(StaticRoot, Facade);
+            block.Build(StaticRoot, Facade, FacadeMaps, generated);
             Facade = null; // The saved scene retains only the selected mesh assets.
+            FacadeMaps = null;
             geometry.Finish();
             daylight = BellWeatherLights.Build(StaticRoot);
             LightStreet(freshBuild: true);
@@ -162,8 +164,12 @@ namespace DetectiveCity
                 p.x > 2.5f && Mathf.Abs(p.z - 2) < 4 ? "The clockmaker's shop" : null;
             if (label != null) GUI.Box(new Rect((Screen.width - 340) / 2, 18, 340, 30), label);
             if (Time.timeSinceLevelLoad < 9 || Input.GetKey(KeyCode.H))
-                GUI.Box(new Rect((Screen.width - 540) / 2, Screen.height - 46, 540, 30),
-                    "Clockmaker Street    |    WASD walk    Shift jog    Click to look    Esc release    H help");
+            {
+                string help = "Clockmaker Street    |    WASD walk    Shift jog    H help\nClick to look    Esc release";
+                if (TryGetComponent(out BellAudio audio) && audio.isActiveAndEnabled)
+                    help += audio.Muted ? "    M sound: muted" : "    M sound: on";
+                GUI.Box(new Rect((Screen.width - 380) / 2, Screen.height - 62, 380, 46), help);
+            }
         }
 
         void OnDestroy()

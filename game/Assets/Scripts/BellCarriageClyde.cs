@@ -11,6 +11,9 @@ namespace DetectiveCity
         readonly Transform frame, body, ribs, neck, poll, tail, nearEar, farEar;
         readonly BellCarriageLeg[] legs = new BellCarriageLeg[4];
         readonly BellCarriageHarness harness;
+#if UNITY_EDITOR
+        readonly BellCarriageContactCheck contacts;
+#endif
         float phase;
         bool reported;
 
@@ -49,8 +52,12 @@ namespace DetectiveCity
             var bounds = mesh.bounds;
             bounds.Expand(new Vector3(.5f, .36f, .94f));
             Skin.localBounds = bounds;
+#if UNITY_EDITOR
+            if (!Application.isPlaying && Application.isBatchMode)
+                contacts = new BellCarriageContactCheck(street, points);
+#endif
             harness = new BellCarriageHarness(street, finish, frame, poll, body, body, true);
-            new BellCarriageEyes().Fit(street, frame, poll);
+            new BellCarriageEyes().Fit(street, frame, poll, new BellCarriageMuzzle(points, mesh.triangles));
             new BellCarriageHair().Fit(street, Skin, bones, bind);
         }
 
@@ -119,10 +126,15 @@ namespace DetectiveCity
                 float falloff = Mathf.Max(0, 1 - u * u - v * v);
                 return falloff * falloff;
             }
-            float shoulder = .032f * Mass(-.297f, 1.23f, .19f, .47f, .119f)
-                + .018f * Mass(-.215f, .86f, .12f, .29f, .032f);
-            float quarters = .036f * Mass(.798f, 1.355f, .265f, .39f, .094f)
-                + .025f * Mass(.813f, .98f, .166f, .36f, -.13f);
+            // Separate the sloping scapula from the triceps and the haunch from the gaskin.
+            float shoulder = .047f * Mass(-.326f, 1.31f, .196f, .43f, .137f)
+                - .011f * Mass(-.185f, 1.29f, .071f, .29f, .091f)
+                + .031f * Mass(-.116f, 1.172f, .14f, .30f, .005f)
+                + .023f * Mass(-.215f, .86f, .12f, .29f, .032f);
+            float quarters = .048f * Mass(.798f, 1.355f, .265f, .39f, .094f)
+                + .021f * Mass(1.047f, 1.29f, .129f, .344f, .048f)
+                - .01f * Mass(.94f, 1.21f, .049f, .24f, .068f)
+                + .029f * Mass(.813f, .98f, .166f, .36f, -.13f);
             return Mathf.Sign(p.x) * Ramp(.11f, .275f, Mathf.Abs(p.x)) * (shoulder + quarters);
         }
 
@@ -156,7 +168,7 @@ namespace DetectiveCity
         }
 
         // Unity expects descending influences, including vertices at blend boundaries.
-        static BoneWeight Ordered(BoneWeight w)
+        internal static BoneWeight Ordered(BoneWeight w)
         {
             var a = (w.weight0, w.boneIndex0);
             var b = (w.weight1, w.boneIndex1);
@@ -185,7 +197,11 @@ namespace DetectiveCity
                     lift = Mathf.Max(lift, leg.Lift);
                     landings += leg.Landings;
                 }
-                return $"landings={landings} peak sole lift={lift * 1000:F1} mm max stance drift={drift * 1000:F3} mm";
+                string result = $"landings={landings} peak sole lift={lift * 1000:F1} mm max stance drift={drift * 1000:F3} mm";
+#if UNITY_EDITOR
+                if (contacts != null) result += contacts.Result;
+#endif
+                return result;
             }
         }
 
@@ -200,24 +216,36 @@ namespace DetectiveCity
 
         public void Step(float dt, float t, float distance, float load, float angle)
         {
-            float sway = -.026f * Mathf.Sin(angle + .35f) * load;
-            float pulse = Mathf.Cos(2 * angle) * load;
-            body.localPosition = new(sway, .015f * pulse - .013f * load, -.022f * load);
+            float brace = Ramp(-.45f, .08f, t) * (1 - Ramp(.08f, .87f, t));
+            float sway = -.028f * Mathf.Sin(angle + .35f) * load;
+            float pulse = Mathf.Cos(2 * angle - .3f) * load;
+            float brake = Pulse(t, 3.46f, 4.375f);
+            body.localPosition = new(sway, .017f * pulse - .013f * load - .012f * brake - .014f * brace,
+                -.026f * load + .024f * brake - .03f * brace);
             for (int i = 0; i < legs.Length; i++)
-                legs[i].Pose(t, distance, body.localPosition);
-            Idle(dt, load, pulse);
+            {
+                float stride = angle - i * Mathf.PI * .5f;
+                float support = load * (.5f + .5f * Mathf.Cos(stride - 4.32f));
+                var shift = body.localPosition;
+                shift.y += load * .013f * Mathf.Sin(stride + .32f);
+                legs[i].Pose(t, distance, shift, support);
+            }
+            Idle(dt, Mathf.Clamp01(load + .84f * brace), pulse, brake);
+#if UNITY_EDITOR
+            contacts?.Sample(Skin, legs);
+#endif
         }
 
-        public void Idle(float dt, float load = 0, float pulse = 0)
+        public void Idle(float dt, float load = 0, float pulse = 0, float brake = 0)
         {
             phase = Mathf.Repeat(phase + Mathf.Max(0, dt), 12f);
             float breath = Mathf.Sin(phase * Mathf.PI * .5f);
             float dip = Pulse(phase, 0, 2.25f) + .62f * Pulse(phase, 6.25f, 9f);
             float turn = Mathf.Sin(phase * Mathf.PI / 3f);
             ribs.localScale = new(1 + .019f * breath, 1 + .009f * breath, 1);
-            neck.localRotation = Quaternion.Euler(-6.2f * dip + .7f * breath - 4 * load - 2.6f * pulse,
+            neck.localRotation = Quaternion.Euler(-6.2f * dip + .7f * breath - 5 * load - 3.2f * pulse + 3 * brake,
                 -3.1f * turn + body.localPosition.x * 72, 0);
-            poll.localRotation = Quaternion.Euler(-5f * dip + 1.7f * pulse, -2f * turn, 1.5f * turn);
+            poll.localRotation = Quaternion.Euler(-5f * dip + 1.7f * pulse - 4 * brake, -2f * turn, 1.5f * turn);
             nearEar.localRotation = Quaternion.Euler(0, 0, -17f * Pulse(phase, .75f, 1.36f));
             farEar.localRotation = Quaternion.Euler(11f * Pulse(phase, 5f, 5.7f), 0, 0);
             float swish = Pulse(phase, 2.4f, 3.6f) - .7f * Pulse(phase, 3.2f, 4.5f);

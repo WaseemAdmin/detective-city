@@ -10,11 +10,13 @@ namespace DetectiveCity
         readonly List<Vector3> vertices = new();
         readonly List<int> cornea = new(), lids = new(), sky = new();
 
-        public void Fit(BellStreet street, Transform frame, Transform skull)
+        public void Fit(BellStreet street, Transform frame, Transform skull, BellCarriageMuzzle muzzle)
         {
             Eye(-1);
             Eye(1);
-            var mesh = new Mesh { name = "Clydesdale eyes", subMeshCount = 3 };
+            Nose(-1, muzzle);
+            Nose(1, muzzle);
+            var mesh = new Mesh { name = "Clydesdale | eyes and muzzle", subMeshCount = 3 };
             street.Own(mesh);
             mesh.SetVertices(vertices);
             mesh.SetTriangles(cornea, 0);
@@ -46,6 +48,27 @@ namespace DetectiveCity
                 material.SetFloat("_Smoothness", smoothness);
                 return material;
             }
+        }
+
+        // Reuse the eye and lid finishes so the moist lining and lip need no extra draw.
+        void Nose(int side, BellCarriageMuzzle muzzle)
+        {
+            int centre = vertices.Count;
+            vertices.Add(muzzle.Nostril(side, 0, 0, .002f));
+            for (int ring = 1; ring <= 6; ring++)
+            {
+                int start = vertices.Count;
+                float radius = ring * .21f;
+                float height = ring switch { 4 => .004f, 5 => .006f, 6 => -.003f, _ => .0025f };
+                for (int i = 0; i < Sides; i++)
+                {
+                    float angle = -side * i * (2 * Mathf.PI / Sides);
+                    vertices.Add(muzzle.Nostril(side, radius * Mathf.Cos(angle), radius * Mathf.Sin(angle), height));
+                }
+                if (ring == 1) Fan(cornea, centre, start, Sides);
+                else Join(ring <= 4 ? cornea : lids, start);
+            }
+            muzzle.Lip(side, vertices, cornea);
         }
 
         void Eye(int side)

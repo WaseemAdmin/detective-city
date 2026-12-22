@@ -1,0 +1,22 @@
+Clockmaker Street | DC-010 | Lead asset sources
+
+Portrait.bytes, Complexion.jpg and SkinNormal.jpg
+Human Head by Grab3D, CC0 1.0
+https://grab3d.com/models/anatomy/human-head/
+https://creativecommons.org/publicdomain/zero/1.0/
+The AI-assisted head was reduced and fitted to the detective. Both embedded
+JPEGs were extracted unchanged from human-head.glb.
+
+Strides.bytes
+Open Motion Project by ACCAD/The Ohio State University, CC BY 3.0 Unported
+https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+https://creativecommons.org/licenses/by/3.0/
+Male1_bvh.zip supplied the following zero-based, end-exclusive ranges at 30 Hz.
+  Male1_B3_Walk.bvh   [48, 82)   34 samples
+  Male1_C03_Run.bvh   [17, 36)   19 samples
+Detective City corrected the loop seams, removed forward root motion and
+converted the recordings to compact stride samples for retargeting. Distance
+travelled by the controller drives playback.
+
+See Credits.txt beside this file for source hashes, download links, the
+underlying hand and skeleton credits, and the attribution for distribution.

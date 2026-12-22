@@ -83,15 +83,16 @@ namespace DetectiveCity
                 float angle = i * 2.4f + Pick(-.045f, .045f);
                 Vector3 dir = new(Mathf.Sin(angle), 0, Mathf.Cos(angle));
                 Vector3 across = Vector3.Cross(dir, Vector3.up);
-                float fall = Pick(.056f, .127f);
-                float spread = front ? .14f : .126f;
+                float heel = .5f + .5f * dir.z;
+                float fall = Pick(.066f, .127f) + .045f * (1 - heel);
+                float spread = (front ? .117f : .105f) + .026f * heel;
                 Vector3 a = axis + dir * .056f + Vector3.up * Pick(.294f, .389f);
                 Vector3 b = axis + dir * .106f + new Vector3(0, .252f, -.009f);
                 Vector3 c = axis + dir * (spread + .017f) + new Vector3(0, .151f, -.049f)
                     + across * Pick(-.017f, .017f);
                 Vector3 d = axis + dir * (spread + Pick(-.009f, .011f))
                     + new Vector3(0, fall, -.107f + .59f * (fall - .07f)) + across * Pick(-.019f, .019f);
-                Lock(a, b, c, d, across, Pick(.008f, .014f), BellCarriageLeg.Start + index * BellCarriageLeg.Count + 2);
+                Lock(a, b, c, d, across, Pick(.005f, .01f), BellCarriageLeg.Start + index * BellCarriageLeg.Count);
             }
         }
 
@@ -116,7 +117,8 @@ namespace DetectiveCity
                     Vector3 offset = k == 1 ? .105f * outward : (k - 1) * across;
                     points.Add(p + r * offset);
                     weights.Add(weight);
-                    uv.Add(new Vector2(u + .046f * k, t));
+                    float row = bone >= BellCarriageLeg.Start ? .515f : .015f;
+                    uv.Add(new Vector2(u + .046f * k, row + .47f * t));
                     if (j == 0 || k == 0) continue;
                     int x = start + k - 1, y = x + 1;
                     triangles.Add(x - 3); triangles.Add(y - 3); triangles.Add(y);
@@ -130,20 +132,17 @@ namespace DetectiveCity
             if (bone < 0) return BellCarriageClyde.Weight(p);
             if (bone == 4) return new BoneWeight { boneIndex0 = bone, weight0 = 1 };
             // Roots follow the lower leg. The tips sweep with the hoof below the fetlock.
-            float shin = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.18f, .33f, p.y));
-            return shin > .5f
-                ? new BoneWeight { boneIndex0 = bone - 1, weight0 = shin, boneIndex1 = bone, weight1 = 1 - shin }
-                : new BoneWeight { boneIndex0 = bone, weight0 = 1 - shin, boneIndex1 = bone - 1, weight1 = shin };
+            return BellCarriageClyde.Ordered(BellCarriageLeg.Lower(bone, p.y));
         }
 
         static Material Fibre(BellStreet street)
         {
             const int size = 128;
-            var map = new Texture2D(size, size, TextureFormat.RGB24, true) { name = "Flaxen fibres" };
+            var map = new Texture2D(size, 2 * size, TextureFormat.RGB24, true) { name = "Flaxen fibres" };
             street.Own(map);
             map.wrapModeV = TextureWrapMode.Clamp;
-            var pixels = new Color32[size * size];
-            for (int i = 0; i < pixels.Length; i++)
+            var pixels = new Color32[2 * size * size];
+            for (int i = 0; i < size * size; i++)
             {
                 float t = (i / size) / (size - 1f);
                 float x = i % size + 1.4f * Mathf.Sin(t * 6f);
@@ -153,6 +152,9 @@ namespace DetectiveCity
                 float value = 130 + 49 * strand + 9 * Mathf.Sin(x * 2.75f) + 28 * root - 32 * tip;
                 byte light = (byte)Mathf.Clamp(value, 0, 255);
                 pixels[i] = new Color32(light, (byte)(light * .966f), (byte)(light * .893f), 255);
+                // Keep the fine lower hair close to the pale socks, with a stained distal edge.
+                byte sock = (byte)(219 + 19 * strand + 5 * root - 19 * tip);
+                pixels[i + size * size] = new Color32(sock, (byte)(sock * .984f), (byte)(sock * .95f), 255);
             }
             map.SetPixels32(pixels);
             map.Apply(true, true);

@@ -1,0 +1,39 @@
+Clockmaker Street | Detective City | DC-010
+
+Strides.bytes
+Open Motion Project by ACCAD/The Ohio State University
+Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+https://accad.ohio-state.edu/research/motion-lab/mocap-system-and-data
+https://accad.ohio-state.edu/sites/accad.osu.edu/files/Male1_bvh.zip
+Archive SHA-256 1CD26AEAC2EE7F20E3C0FE5082E633201BB136A714AE8F684A4F34C4421F4627
+
+Detective City adapted Male1_B3_Walk.bvh and Male1_C03_Run.bvh.
+The walk uses zero-based samples 48 through 81 and the run uses 17 through 35.
+The following sample in each take supplies the end-of-cycle correction.
+Source channels were evaluated at 30 Hz in hierarchy order, reoriented to
+forward travel and reduced to directions, lateral sway and sole clearance.
+Forward root motion was removed after measuring each stride. The controller
+moves the detective, and distance travelled advances the recorded pose.
+Cycle boundaries are blended. The game retargets the measurements to the
+detective, scales time by distance, blends the two gaits and adjusts contact.
+Finger curl, cloth motion, satchel motion and idle are independent of ACCAD.
+
+Portrait.bytes, Complexion.jpg and SkinNormal.jpg
+Human Head by Grab3D, CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+https://grab3d.com/models/anatomy/human-head/
+https://grab3d.com/dl/human-head/human-head.glb
+Source SHA-256 B9EFFF5201185D38D7ECD9B525CC60535B3666AAF29661DF03BED78F07BFD2F4
+
+The source identifies Grab3D as creator. Grab3D discloses AI-assisted work.
+The two JPEGs are the embedded base colour and normal maps, extracted
+unchanged. Detective City reduced the mesh with 3.3 mm vertex clustering,
+retained UV seams, converted axes and winding and fitted it to the hat and
+collar. The head follows the neck rig and has no facial animation.
+
+The underlying skeleton and hands are from Grab3D's Casual Man, CC0 1.0.
+https://grab3d.com/models/characters/man/
+https://grab3d.com/dl/man-rigged/man-rigged.fbx
+The existing project copy is StationStreet/Lead/Investigator.fbx.
+Detective City created the skinned wardrobe and satchel for this street.

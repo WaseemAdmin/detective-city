@@ -2,6 +2,25 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
+## The Last Bell · Edinburgh 1890 · DC-010
+
+![Clockmaker Street in Unity with the detective, watch shop and horse-drawn delivery cart](docs/Edinburgh/Street010.png)
+
+[Watch the 15.5-second walk and jog](docs/Edinburgh/Walk010.mp4) · [Detective](docs/Edinburgh/Face010.png) · [Hand](docs/Edinburgh/Hand010.png) · [Clydesdale](docs/Edinburgh/Pull010.png) · [Bookshop façade](docs/Edinburgh/Facade010.png) · [Reference comparison](docs/Edinburgh/README.md)
+
+Open `game` in Unity 6000.7.1f1 and choose **Detective City → Play Clockmaker Street**. Click the Game view. Walk with **WASD**, hold **Shift** to jog and move the **mouse** to look around. **H** shows controls, **M** toggles street sound and **Esc** releases the pointer. The delivery begins shortly after Play. Listen for the shoes striking the wet road, then walk uphill toward the sound of the distant street.
+
+The lead has a new textured head, fitted period clothing and articulated hands on the existing skeleton. The walk and run use adapted recordings from the [Open Motion Project by ACCAD/The Ohio State University](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See [edits and credits](game/Assets/StationStreet/BellLead/Credits.txt). The Editor movie is silent. The interactive scene combines [recorded rain and hoof strikes](docs/Edinburgh/Audio010.md) with synthetic street ambience.
+
+The Clydesdale pulls the cart using a custom leg rig. The Arabian remains reserved for riding. The 44 architectural openings use imported mesh parts. The face has no expression animation, the coat is modeled, the horse gait is procedural and daily routines are scripted. This street is a visual study. The earlier investigation and dialogue prototype remains separate.
+
+The last Windows live-lighting pass averaged **100.82 FPS** on the GTX 1050 at 1080p Ultra, with no intervals slower than 45 FPS. The prior grouped pass averaged 81.27 FPS with 26 slow intervals. Both are offscreen measurements. See the [verification record](docs/Edinburgh/Performance010.md), [implementation walkthrough](docs/ARCHITECTURE.md#clockmaker-street--dc-010) and [phase plan](docs/Edinburgh/Plan010.md).
+
+**Next after visual review** — Story and world, followed by gameplay design and technical architecture. Keep the current street boundary until the case needs more space.
+
+<details>
+<summary>Previous street study · DC-009</summary>
+
 ## The Last Bell · Edinburgh 1890 · DC-009
 
 ![A detective follows the wet street past the Clydesdale, bookshop and clockmaker](docs/Edinburgh/Street009.png)
@@ -17,6 +36,8 @@ This playable visual study uses a mix of imported meshes, custom geometry and [s
 The final GTX 1050 offscreen runs averaged **108.38 FPS live** and **98.12 FPS with preview lightmaps** at 1080p Ultra. The live player preserved more foreground detail. Interactive frame rates remain unmeasured.
 
 [Windows measurements](docs/Edinburgh/Performance009.md) · [Implementation walkthrough](docs/ARCHITECTURE.md#clockmaker-street--dc-009)
+
+</details>
 
 <details>
 <summary>Previous street study · DC-008</summary>

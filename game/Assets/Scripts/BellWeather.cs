@@ -16,6 +16,7 @@ namespace DetectiveCity
         public BellWeather(BellStreet street)
         {
             ApplyGrade(street);
+            BellAudio.Attach(street);
             contacts = new BellWeatherContacts(street);
             veil = new Material(Resources.Load<Shader>("BellWeatherVeil")) { name = "Wind from the Forth" };
             street.Own(veil);
@@ -30,9 +31,9 @@ namespace DetectiveCity
             renderer.receiveShadows = false;
             renderer.lightProbeUsage = LightProbeUsage.Off;
 
-            Reflection(street, "Clock shop rain reflection", new Vector3(0, 1.46f, 2), new Vector3(10, 8, 18), 128);
+            Reflection(street, "Clock shop rain reflection", new Vector3(0, 1.46f, 2), new Vector3(10, 8, 18), 128, 2);
             Reflection(street, "Uphill rain reflection", new Vector3(.35f, 1.46f + .075f * 12, 18),
-                new Vector3(13, 9, 21), 64);
+                new Vector3(13, 9, 21), 64, 1);
         }
 
         static void ApplyGrade(BellStreet street)
@@ -70,7 +71,7 @@ namespace DetectiveCity
         }
 
         // Capture each area once. Rough materials can blend both probes around the bend.
-        static void Reflection(BellStreet street, string name, Vector3 anchor, Vector3 size, int resolution)
+        static void Reflection(BellStreet street, string name, Vector3 anchor, Vector3 size, int resolution, int priority)
         {
             var socket = new GameObject(name);
             socket.SetActive(false);
@@ -83,6 +84,10 @@ namespace DetectiveCity
             probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
             probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
             probe.resolution = resolution;
+            probe.importance = priority;
+            probe.hdr = true;
+            probe.cullingMask &= ~(1 << Physics.IgnoreRaycastLayer);
+            probe.shadowDistance = 16;
             probe.farClipPlane = 32;
             probe.intensity = .59f;
             socket.SetActive(true);

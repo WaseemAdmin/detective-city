@@ -59,9 +59,14 @@ namespace DetectiveCity
             street.HorseIdle = idle;
             street.HorseCoat = coat;
             street.Facade = facade.GetComponentsInChildren<MeshFilter>(true);
+            street.FacadeMaps = new[] { "objects", "trim_01", "trim_02" }
+                .SelectMany(part => new[] { "diff", "nor_gl" }.Select(channel =>
+                    Load<Texture2D>($"Facade/textures/modular_urban_apartments_facade_{part}_{channel}_1k.png")))
+                .ToArray();
             street.Walk = walk;
             street.Run = run;
             street.Wardrobe = materials;
+            BellCastingAssets.Assign(street);
             street.Scans = scans;
             street.Dawn = AssetDatabase.LoadAssetAtPath<Texture2D>(Root + "misty_dawn_2k.hdr");
             return street;
@@ -107,9 +112,15 @@ namespace DetectiveCity
                     Physics.Linecast(view.transform.position, tower, Physics.DefaultRaycastLayers,
                         QueryTriggerInteraction.Ignore))
                     throw new InvalidOperationException("Tower sightline obstructed at spawn.");
-                var head = street.Walker.GetComponentsInChildren<Transform>().First(t => t.name == "Head");
+                var joints = street.Walker.GetComponentsInChildren<Transform>();
+                var head = joints.First(t => t.name == "Head");
                 Portrait("BellFace", head.position + new Vector3(.38f,.06f,1.18f),
                     head.position + new Vector3(0,-.035f,.06f), 33);
+                var hand = joints.First(t => t.name == "LeftHand");
+                var palm = hand.position + Vector3.down * .068f;
+                float handSide = Mathf.Sign(hand.position.x - street.Walker.transform.position.x);
+                Portrait("BellHand", palm + new Vector3(handSide * .79f, .08f, .39f), palm, 28);
+                Portrait("BellFacade", new(1.25f, 2.45f, 5.55f), new(-5, 6.52f, 1.65f), 54);
                 var horse = BellCarriage.HorseRenderer(street);
                 if (!horse || !horse.enabled || !horse.gameObject.activeInHierarchy)
                     throw new InvalidOperationException("No active delivery horse for portrait.");
@@ -118,6 +129,7 @@ namespace DetectiveCity
                 Hold(141); // 2.55 s including the 12 settling steps. The apple is changing hands.
                 // From uphill, the two faces fall on opposite sides of the apple.
                 Portrait("BellStall",new(-.75f,1.88f,8.60f),new(-3.84f,1.22f,6.53f),42);
+                Portrait("BellExchange", new(-1.95f, 1.59f, 7.51f), new(-3.81f, 1.28f, 6.53f), 23);
                 Hold(51);
                 HorseFrame("BellPull");
                 Hold(186);
@@ -140,6 +152,9 @@ namespace DetectiveCity
                 Turn(180);
                 WalkTo(.35f, -3);
                 Frame("BellReturn");
+                // Face one repeated ground-floor opening at eye level, slightly off-axis for reveal depth.
+                Portrait("BellBay", new(-2.25f, 1.62f, -6.84f), new(-3, 1.62f, -10.24f), 58);
+                Portrait("BellCourt", new(1.18f, 1.69f, -3.97f), new(0, 4.08f, -10.24f), 68);
                 Turn(-180);
                 if (!street.HorseIdle) CheckParkedCart(horse);
                 WalkTo(.35f, 10);

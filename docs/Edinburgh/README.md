@@ -1,10 +1,16 @@
 # The Last Bell
 
-DC-009 · Clockmaker Street · 22 December 2026
+DC-010 · Clockmaker Street · 22 December 2026
 
 The three images below are AI-generated concept references. They describe a single fictional city inspired by Edinburgh in 1890. Match them against gameplay at walking height. Keep the original render, build ID and camera position with every comparison.
 
 ## Current in-engine result
+
+[Opening view](Street010.png) · [Detective](Face010.png) · [Cuff and fingers](Hand010.png) · [Façade](Facade010.png) · [Court](Court010.png) · [Window detail](Bay010.png) · [Bend](Bend010.png)
+
+[Watch the pull, walk and jog](Walk010.mp4) or compare the [standing horse](Horse010.png), [pull](Pull010.png) and [stop](Stop010.png). The silent Editor sample uses adapted motion capture from the [Open Motion Project by ACCAD/The Ohio State University](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). See [edits and credits](../../game/Assets/StationStreet/BellLead/Credits.txt), [sound sources](Audio010.md), [the plan](Plan010.md) and [measurements](Performance010.md).
+
+## Previous street · DC-009
 
 [Opening view](Street009.png) · [Walk and jog](Walk009.mp4) · [Bend](Bend009.png) · [Clockmaker](Shop009.png) · [Produce stall](Stall009.png) · [Detective](Face009.png)
 

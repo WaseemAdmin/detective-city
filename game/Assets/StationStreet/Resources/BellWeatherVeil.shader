@@ -35,20 +35,20 @@ Shader "DetectiveCity/BellWeatherVeil"
                     p += float3(.53*(t-.5), 8.5*(1-t), .27*t);
                     p += right * (.0045*v.corner.x) + float3(-.004,.068,-.002)*v.corner.y;
                     float fade = smoothstep(.85,3,distanceToEye)*(1-smoothstep(9,22,distanceToEye));
-                    o.tint = half4(.62,.72,.79,.21 * fade);
+                    o.tint = half4(.64,.72,.78,.16 * fade);
                 }
                 else if (v.kind.x < 1.5)
                 {
                     float t = frac(phase + _Seconds * .107);
                     p += float3(-6*t*t, 5.8*t, .67*sin(4*t+phase));
                     p += (right*v.corner.x + up*v.corner.y) * (.44 + t*2.34);
-                    o.tint = half4(.21,.225,.25,.21*(1-t)*smoothstep(0,.1,t));
+                    o.tint = half4(.26,.275,.31,.19*(1-t)*smoothstep(0,.1,t));
                 }
                 else
                 {
                     p += SafeNormalize(_WorldSpaceCameraPos - p) * .27;
-                    p += (right*v.corner.x + up*v.corner.y) * .91;
-                    o.tint = half4(1,.49,.13,.36*smoothstep(.65,2,distanceToEye));
+                    p += (right*v.corner.x + up*v.corner.y) * .70;
+                    o.tint = half4(1,.59,.27,.24*smoothstep(.65,2,distanceToEye));
                 }
                 o.phase = v.kind;
                 o.pos = TransformWorldToHClip(p);

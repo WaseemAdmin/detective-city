@@ -39,15 +39,18 @@ namespace DetectiveCity
                 .OfType<AnimationClip>().Single(c => c.name == "idle");
             var coat = Load<Material>(freight ? "BellClyde/ClydeCoat.mat" : "BellHorse/HorseCoat.mat");
             var facade = Load<GameObject>("Facade/modular_urban_apartments_facade_1k.fbx");
-            var cornice = facade.GetComponentsInChildren<MeshFilter>(true)
-                .FirstOrDefault(part => part.name == "cornice_standard_standard_01");
             string[] wardrobe = { "Investigator", "Brass", "Leather", "FootContact" };
             var materials = wardrobe.Select(id => Load<Material>("Materials/" + id + ".mat")).ToArray();
             string[] surfaces = { "cobblestone_floor_02", "stone_floor", "old_stone_wall_02", "damaged_plaster" };
             string[] channels = { "diff", "nor_gl", "arm" };
             var scans = surfaces.SelectMany(id => channels.Select(c =>
                 Load<Texture2D>($"Harbour/{id}_{c}_2k.jpg")))
-                .Append(Load<Texture2D>("weathered_brown_planks_diff_1k.jpg")).ToArray();
+                .Append(Load<Texture2D>("weathered_brown_planks_diff_1k.jpg"))
+                .Concat(new[] { "old_sandstone_02", "weathered_peeling_timber" }
+                    .SelectMany(id => channels.Select(c => Load<Texture2D>($"BellScans/{id}_{c}_2k.jpg"))))
+                .Concat(new[] { "Bricks096", "Wood080" }.SelectMany(id =>
+                    new[] { "Color", "NormalGL" }.Select(c => Load<Texture2D>($"BellScans/{id}_1K-JPG_{c}.jpg"))))
+                .ToArray();
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var street = new GameObject("The Last Bell - Clockmaker Street").AddComponent<BellStreet>();
@@ -55,7 +58,7 @@ namespace DetectiveCity
             street.Horse = horse;
             street.HorseIdle = idle;
             street.HorseCoat = coat;
-            street.Cornice = cornice;
+            street.Facade = facade.GetComponentsInChildren<MeshFilter>(true);
             street.Walk = walk;
             street.Run = run;
             street.Wardrobe = materials;
@@ -98,13 +101,29 @@ namespace DetectiveCity
                 for (int i = 0; i < 12; i++) street.Drive(Vector2.zero, 0, Step);
                 view.Render();
                 Frame("BellStreet");
-                Vector3 tower = new(3.7f, 12.4f, 46.3f);
+                Vector3 tower = new(3.7f + BellStreet.Offset(46), 12.4f, 46.3f);
                 var point = view.WorldToViewportPoint(tower);
                 if (point.z <= 0 || point.x <= 0 || point.x >= 1 || point.y <= 0 || point.y >= 1 ||
                     Physics.Linecast(view.transform.position, tower, Physics.DefaultRaycastLayers,
                         QueryTriggerInteraction.Ignore))
                     throw new InvalidOperationException("Tower sightline obstructed at spawn.");
-                HorseFrame();
+                var head = street.Walker.GetComponentsInChildren<Transform>().First(t => t.name == "Head");
+                Portrait("BellFace", head.position + new Vector3(.38f,.06f,1.18f),
+                    head.position + new Vector3(0,-.035f,.06f), 33);
+                var horse = BellCarriage.HorseRenderer(street);
+                if (!horse || !horse.enabled || !horse.gameObject.activeInHierarchy)
+                    throw new InvalidOperationException("No active delivery horse for portrait.");
+                float initialZ = horse.transform.position.z;
+                HorseFrame("BellHorse");
+                Hold(141); // 2.55 s including the 12 settling steps. The apple is changing hands.
+                // From uphill, the two faces fall on opposite sides of the apple.
+                Portrait("BellStall",new(-.75f,1.88f,8.60f),new(-3.84f,1.22f,6.53f),42);
+                Hold(51);
+                HorseFrame("BellPull");
+                Hold(186);
+                if (!BellCarriage.IsSettled(street) || (!street.HorseIdle && initialZ - horse.transform.position.z < 1))
+                    throw new InvalidOperationException("The delivery did not pull forward and settle.");
+                HorseFrame("BellStop");
 
                 // The walker starts at -4 degrees. Cross the curb, turn uphill and return.
                 Turn(4);
@@ -114,15 +133,20 @@ namespace DetectiveCity
                 Turn(-73);
                 WalkTo(.35f, 12);
                 Frame("BellUphill");
+                Portrait("BellBend", new(BellStreet.Offset(12)-1.28f,BellStreet.Height(12)+1.63f,12),
+                    new(BellStreet.Offset(26)+.24f,BellStreet.Height(26)+2.55f,26), 55);
                 if (street.Walker.transform.position.y < .32f)
                     throw new InvalidOperationException("No grade detected.");
                 Turn(180);
                 WalkTo(.35f, -3);
                 Frame("BellReturn");
                 Turn(-180);
+                if (!street.HorseIdle) CheckParkedCart(horse);
+                WalkTo(.35f, 10);
                 WalkTo(.35f, 18);
                 WalkTo(-8, 18);
                 WalkTo(.35f, 18);
+                WalkTo(.35f, 26);
                 WalkTo(.35f, 34);
                 WalkTo(8, 34);
                 Debug.Log("BELL smoke passed: shop, grade, return, C and B stubs. " +
@@ -140,24 +164,37 @@ namespace DetectiveCity
             if (Environment.GetCommandLineArgs().Contains("-bellWalk"))
                 BellWalk.Record(Prepare(), Path.Combine(output, "BellWalk.mp4"));
 
-            void HorseFrame()
+            void Hold(int steps)
+            {
+                for (int i = 0; i < steps; i++) street.Drive(Vector2.zero, 0, Step);
+            }
+
+            void HorseFrame(string name)
             {
                 var horse = BellCarriage.HorseRenderer(street);
-                if (!horse || !horse.enabled || !horse.gameObject.activeInHierarchy)
-                    throw new InvalidOperationException("No active delivery horse for portrait.");
+                var focus = horse.bounds.center;
+                focus.y = 1.05f + BellStreet.Height(focus.z);
+                Debug.Log($"BELL {name} model={street.Horse.name} centre={focus:F3} settled={BellCarriage.IsSettled(street)}");
+                Portrait(name, focus + new Vector3(4.65f,.48f,.34f), focus + Vector3.forward*.94f, 52);
+            }
+
+            void Portrait(string name, Vector3 eye, Vector3 focus, float fov)
+            {
                 var position = view.transform.position;
                 var rotation = view.transform.rotation;
+                float previousFov = view.fieldOfView;
                 try
                 {
-                    var focus = horse.bounds.center;
-                    focus.y = 1.05f + .075f * Mathf.Max(0, focus.z - 6);
-                    view.transform.position = focus + new Vector3(4.43f, .45f, -1.14f);
-                    view.transform.LookAt(focus + Vector3.forward * .94f);
-                    Debug.Log($"BELL horse portrait model={street.Horse.name} " +
-                        $"motion={(street.HorseIdle ? street.HorseIdle.name : "procedural")} centre={focus:F3}");
-                    Frame("BellHorse");
+                    view.fieldOfView = fov;
+                    view.transform.position = eye;
+                    view.transform.LookAt(focus);
+                    Frame(name);
                 }
-                finally { view.transform.SetPositionAndRotation(position, rotation); }
+                finally
+                {
+                    view.fieldOfView = previousFov;
+                    view.transform.SetPositionAndRotation(position, rotation);
+                }
             }
 
             void Turn(float degrees)
@@ -165,22 +202,59 @@ namespace DetectiveCity
                 for (int i = 0; i < 60; i++) street.Drive(Vector2.zero, degrees / 60, Step);
             }
 
+            // Exercise the actual controller after the stills, leaving the film and benchmark untouched.
+            void CheckParkedCart(Renderer horseSkin)
+            {
+                Physics.SyncTransforms();
+                var hitch = horseSkin.GetComponentInParent<Rigidbody>();
+                if (!hitch || !BellCarriage.IsSettled(street))
+                    throw new InvalidOperationException("Missing settled freight team.");
+                var player = street.Walker.GetComponent<CharacterController>();
+                // Ignore the horse guards on the hitch and the canvas hood above waist height.
+                var bed = hitch.GetComponentsInChildren<BoxCollider>()
+                    .Where(box => box.enabled && !box.isTrigger && box.transform != hitch.transform &&
+                        box.bounds.min.y < player.bounds.center.y && box.bounds.max.y > player.bounds.center.y)
+                    .OrderByDescending(box => box.bounds.size.x).FirstOrDefault();
+                if (!bed) throw new InvalidOperationException("Missing parked cart collision.");
+                var parked = bed.bounds;
+                WalkTo(.35f, parked.center.z);
+                bool hitSide = false;
+                for (int i = 0; i < 60; i++)
+                {
+                    street.Drive(Vector2.left, 0, Step);
+                    hitSide |= (player.collisionFlags & CollisionFlags.Sides) != 0;
+                }
+                float gap = player.transform.position.x - parked.max.x - player.radius;
+                if (!hitSide || Mathf.Abs(gap) > player.skinWidth + .02f ||
+                    Vector3.Distance(bed.bounds.center, parked.center) > .001f)
+                    throw new InvalidOperationException($"Parked cart contact failed. Side hit={hitSide}, gap={gap:F3} m.");
+                WalkTo(.35f, parked.center.z);
+                Debug.Log($"BELL parked cart blocked the detective at z={parked.center.z:F3}, gap={gap:F3} m. Lane regained.");
+            }
+
             void WalkTo(float x, float z)
             {
+                float targetX = x + BellStreet.Offset(z);
                 var actor = street.Walker.transform;
                 for (int i = 0; i < 900; i++)
                 {
-                    Vector3 gap = new Vector3(x, actor.position.y, z) - actor.position;
+                    Vector3 gap = new Vector3(targetX, actor.position.y, z) - actor.position;
                     if (gap.sqrMagnitude < .0025f)
                     {
                         Debug.Log($"BELL reached {actor.position:F3}");
                         return;
                     }
+                    // Follow the curved lane during longitudinal travel. Side trips use the full target.
+                    if (x == .35f && Mathf.Abs(gap.z) > 2)
+                    {
+                        float guide = Mathf.MoveTowards(actor.position.z, z, 2);
+                        gap = new Vector3(x + BellStreet.Offset(guide) - actor.position.x, 0, guide - actor.position.z);
+                    }
                     Vector3 local = Quaternion.Inverse(Quaternion.Euler(0, view.transform.eulerAngles.y, 0))
                         * gap.normalized;
                     street.Drive(new Vector2(local.x, local.z), 0, Step);
                 }
-                throw new InvalidOperationException($"Route blocked at {actor.position} toward ({x}, {z}).");
+                throw new InvalidOperationException($"Route blocked at {actor.position} toward ({targetX}, {z}).");
             }
 
             void Frame(string name)

@@ -1,38 +1,52 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace DetectiveCity
 {
     internal static class BellWeatherLights
     {
+        public static void ApplyAtmosphere(BellStreet street, bool createSky)
+        {
+            if (createSky) RenderSettings.skybox = BellWeatherSky.Create(street);
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color32(186, 196, 214, 255);
+            RenderSettings.ambientEquatorColor = new Color32(157, 164, 179, 255);
+            RenderSettings.ambientGroundColor = new Color32(112, 104, 105, 255);
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogStartDistance = 10;
+            RenderSettings.fogEndDistance = 96;
+            RenderSettings.fogColor = new Color32(163, 176, 195, 255);
+        }
+
         public static Light Build(Transform root)
         {
             var sun = NewLight(root, "Cloud break", Vector3.zero);
             sun.type = LightType.Directional;
-            sun.transform.localRotation = Quaternion.LookRotation(new Vector3(-.18f, -.72f, -.63f));
-            sun.color = new Color32(249, 226, 209, 255);
-            sun.intensity = .94f;
+            sun.transform.localRotation = Quaternion.LookRotation(new Vector3(-.24f, -.57f, -.79f));
+            sun.color = new Color32(247, 226, 214, 255);
+            sun.intensity = .82f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .66f;
+            sun.shadowStrength = .54f;
             sun.shadowBias = .16f;
             sun.shadowNormalBias = .16f;
-            // Warm spill lights sit outside the glass. Keep the display dials out of their hot spots.
-            Spill(root, new Vector3(3.99f, 2.36f, -.45f), 2.9f, .8f);
-            Spill(root, new Vector3(3.99f, 2.36f, 4.4f), 2.9f, .8f);
-            Spill(root, new Vector3(-3.92f, 3.36f, 4.97f), 5.2f, 2.25f);
-            Spill(root, new Vector3(-3.92f, 3.89f, 12.97f), 5, 1.9f);
-            Spill(root, new Vector3(4.76f, 3.94f, 6), 5, 1.6f);
-            Spill(root, new Vector3(4.76f, 4.39f, 12), 5, 1.6f);
-            Spill(root, new Vector3(-5.7f, 3.9f, 18), 5, 1.9f);
+            // Broaden the forecourt pools by moving their centres toward the walking line.
+            Spill(root, new Vector3(3.44f, 2.20f, -.45f), 3.8f, .60f);
+            Spill(root, new Vector3(3.44f, 2.20f, 4.4f), 3.8f, .60f);
+            Spill(root, new Vector3(-3.66f, 3.19f, 4.97f), 5.4f, 1.35f);
+            Spill(root, new Vector3(-3.92f, 3.89f, 12.97f), 5, 1.44f);
+            Spill(root, new Vector3(4.76f, 3.94f, 6), 5, 1.32f);
+            Spill(root, new Vector3(4.76f, 4.39f, 12), 5, 1.32f);
+            Spill(root, new Vector3(-5.7f, 3.9f, 18), 5, 1.48f);
 #if UNITY_EDITOR
             var probes = new List<Vector3>();
             for (int z = -8; z <= 44; z += 2)
             {
-                float ground = Mathf.Max(0, z - 6) * .075f;
                 for (int x = -4; x <= 4; x += 4)
                 {
-                    probes.Add(new Vector3(x, ground + .35f, z));
-                    probes.Add(new Vector3(x, ground + 2.3f, z));
+                    probes.Add(ProbePosition(x, .35f, z));
+                    probes.Add(ProbePosition(x, 2.3f, z));
                 }
             }
             foreach (int side in new[] { -1, 1 })
@@ -41,12 +55,15 @@ namespace DetectiveCity
                 for (int x = 6; x <= 12; x += 3)
                 for (int dz = -1; dz <= 1; dz += 2)
                 for (int y = 0; y <= 1; y++)
-                    probes.Add(new Vector3(side * x, (z - 6) * .075f + .5f + y * 1.8f, z + dz));
+                    probes.Add(ProbePosition(side * x, .5f + y * 1.8f, z + dz));
             }
             root.gameObject.AddComponent<LightProbeGroup>().probePositions = probes.ToArray();
 #endif
             return sun;
         }
+
+        static Vector3 ProbePosition(float x, float height, float z) =>
+            new Vector3(x + BellStreet.Offset(z), BellStreet.Height(z) + height, z);
 
         static Light NewLight(Transform root, string title, Vector3 position)
         {
@@ -61,9 +78,9 @@ namespace DetectiveCity
 
         static void Spill(Transform root, Vector3 position, float radius, float intensity)
         {
-            var light = NewLight(root, "Gaslight spill", position);
+            var light = NewLight(root, "Gaslight spill", BellStreet.Map(position));
             light.type = LightType.Point;
-            light.color = new Color32(255, 174, 88, 255);
+            light.color = new Color32(255, 187, 114, 255);
             light.range = radius;
             light.intensity = intensity;
             light.shadows = LightShadows.None;

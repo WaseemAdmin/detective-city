@@ -6,6 +6,7 @@ namespace DetectiveCity
     public sealed class BellResidents : MonoBehaviour
     {
         BellResidentsActor constable, bookseller, clerk, courier;
+        BellResidentsMarket market;
         Transform letter, cloth;
         float time;
 
@@ -18,6 +19,7 @@ namespace DetectiveCity
             crowd.bookseller = new BellResidentsActor(street, tailor, BellOutfit.Bookseller, .94f);
             crowd.clerk = new BellResidentsActor(street, tailor, BellOutfit.Clerk, .985f);
             crowd.courier = new BellResidentsActor(street, tailor, BellOutfit.Courier, .955f, true);
+            crowd.market = new BellResidentsMarket(street, tailor);
             var paper = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Unbleached linen" };
             street.Own(paper);
             paper.SetColor("_BaseColor", new Color32(205,185,146,255));
@@ -44,8 +46,8 @@ namespace DetectiveCity
                 crowd.Advance(Mathf.Max(dt, 0));
         }
 
-        internal static float Paving(float z) => .12f + Mathf.Max(z - 6, 0) * .075f;
-        static Vector3 Place(float x, float z) => new(x, Paving(z), z);
+        internal static float Paving(float z) => .12f + BellStreet.Height(z);
+        internal static Vector3 Place(float x, float z) => new(x+BellStreet.Offset(z), Paving(z), z);
         static float Ease(float t, float start, float end) =>
             Mathf.SmoothStep(0, 1, Mathf.InverseLerp(start, end, t));
 
@@ -59,6 +61,7 @@ namespace DetectiveCity
             constable.Reach(new Vector3(3.92f, 1.25f, 2.76f), .37f + .4f*turn);
             TendWindow();
             Exchange(dt);
+            market.Serve(time);
         }
 
         void TendWindow()
@@ -84,9 +87,12 @@ namespace DetectiveCity
             float turn = Ease(t, 8.7f, 10) - Ease(t, 15.5f, 17);
             float reach = Ease(t, 4.8f, 5.9f) - Ease(t, 6.8f, 7.85f);
             float nod = Mathf.Sin(5*t) * reach;
-            clerk.Pose(Place(3.91f, Mathf.Lerp(7.42f, 10.63f, approach)), 180*turn,
+            float a = Mathf.Lerp(7.42f,10.63f,approach);
+            float b = Mathf.Lerp(14.58f,11.37f,approach);
+            float Facing(float z) => Mathf.Atan2(BellStreet.Offset(z+.1f)-BellStreet.Offset(z-.1f),.2f)*Mathf.Rad2Deg;
+            clerk.Pose(Place(3.91f, a), Facing(a)+180*turn,
                 dt, 2.3f*time, 4*nod, reach*5);
-            courier.Pose(Place(3.91f, Mathf.Lerp(14.58f, 11.37f, approach)), 180+180*turn,
+            courier.Pose(Place(3.91f, b), Facing(b)+180+180*turn,
                 dt, 2.45f*time, -6*nod, reach*3);
             var meeting = Place(4.06f, 11) + Vector3.up*1.18f;
             clerk.Reach(meeting - Vector3.forward*.039f, reach);

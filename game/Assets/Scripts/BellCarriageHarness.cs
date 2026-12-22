@@ -9,6 +9,8 @@ namespace DetectiveCity
         readonly Transform[] reins = new Transform[2];
         readonly Transform[] rings = new Transform[2];
         readonly Transform[] guides = new Transform[2];
+        readonly Transform[] hames = new Transform[2], lines = new Transform[2];
+        readonly Transform[] traces = new Transform[4];
 
         public BellCarriageHarness(BellStreet street, BellCarriageFinish finish, Transform frame,
             Transform head, Transform chest, Transform back, bool freight = false)
@@ -28,7 +30,17 @@ namespace DetectiveCity
                     DraftBridle(bridle, s, bit);
                     DraftCollar(collar, s);
                     DraftSaddle(saddle, s, guide);
-                    DraftShaft(shafts, s, guide);
+                    DraftShaft(shafts, s);
+                    hames[i] = Anchor(frame, chest, new(.39f * s, 1.264f, -.55f), "Trace hook");
+                    var line = new BellCarriageMesh();
+                    line.Cord(f.Leather, .01f, Vector3.zero, new(.072f * s, -.069f, .4f), Vector3.forward);
+                    lines[i] = line.Finish(street, frame, "Rein to box");
+                    for (int j = 0; j < 2; j++)
+                    {
+                        var trace = new BellCarriageMesh();
+                        trace.Beam(f.Leather, Vector3.zero, Vector3.forward, .024f, .048f);
+                        traces[2 * i + j] = trace.Finish(street, frame, "Draw leather");
+                    }
                 }
                 else
                 {
@@ -47,7 +59,7 @@ namespace DetectiveCity
             bridle.Finish(street, frame, "Headstall and bit").SetParent(head, true);
             collar.Finish(street, frame, "Padded collar and hames").SetParent(chest, true);
             saddle.Finish(street, frame, "Saddle, girth and breeching").SetParent(back, true);
-            shafts.Finish(street, frame, "Shafts, traces and swingletree");
+            shafts.Finish(street, frame, "Shafts and swingletree");
         }
 
         static Transform Anchor(Transform frame, Transform bone, Vector3 p, string name)
@@ -59,15 +71,29 @@ namespace DetectiveCity
             return t;
         }
 
-        public void Sample()
+        public void Sample(float load = 0)
         {
             for (int i = 0; i < reins.Length; i++)
             {
-                Transform rein = reins[i];
-                Vector3 span = guides[i].position - rings[i].position;
-                rein.SetPositionAndRotation(rings[i].position, Quaternion.LookRotation(span, Vector3.up));
-                rein.localScale = new Vector3(1, 1, span.magnitude / rein.parent.lossyScale.z);
+                Span(reins[i], rings[i].position, guides[i].position);
+                if (!hames[i]) continue;
+                Transform frame = reins[i].parent;
+                int s = i == 0 ? -1 : 1;
+                Span(lines[i], guides[i].position, frame.TransformPoint(new Vector3(.312f * s, 1.231f, 2.051f)));
+                Vector3 hook = hames[i].position;
+                Vector3 end = frame.TransformPoint(new Vector3(.481f * s, .71f, 1.897f));
+                Vector3 middle = Vector3.Lerp(hook, end, .37f) + frame.right * (.043f * s)
+                    - frame.up * (.078f * (1 - load));
+                Span(traces[2 * i], hook, middle);
+                Span(traces[2 * i + 1], middle, end);
             }
+        }
+
+        static void Span(Transform part, Vector3 a, Vector3 b)
+        {
+            Vector3 span = b - a;
+            part.SetPositionAndRotation(a, Quaternion.LookRotation(span, Vector3.up));
+            part.localScale = new(1, 1, span.magnitude / part.parent.lossyScale.z);
         }
 
         void Bridle(BellCarriageMesh m, float s, Vector3 bit)

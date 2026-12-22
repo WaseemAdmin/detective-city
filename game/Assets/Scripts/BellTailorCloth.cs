@@ -5,12 +5,15 @@ using UnityEngine.Rendering;
 
 namespace DetectiveCity
 {
-    // One shared, mipmapped set of fabric swatches. The five coat colours
-    // correspond to BellOutfit. Reserve a gutter between neighbouring swatches.
+    // A single mipmapped atlas for the cast, including trimmings and hair.
     internal sealed class BellTailorCloth
     {
         internal const int Trouser = 5, Boot = 6, Felt = 7, Collar = 8, Brass = 9,
-            Facing = 10, Apron = 11, Wine = 12, Hide = 13, Band = 14, Paper = 15;
+            Facing = 10, Apron = 11, Wine = 12, Hide = 13, Band = 14, Paper = 15,
+            Chestnut = 16, Pewter = 17, Raven = 18, Auburn = 19, Grain = 20,
+            Piping = 21, Stitching = 22, Tweed = 23, Moss = 24, Plaid = 25, Fruit = 26;
+        // Two unused cells in the last column give the long coat twice the vertical resolution.
+        const int Wool = 27;
         readonly List<Vector3> points = new();
         readonly List<Vector2> uv = new();
         readonly List<BoneWeight> skin = new();
@@ -22,24 +25,47 @@ namespace DetectiveCity
                 new(56,56,64,255), new(32,42,61,255), new(91,52,55,255), new(80,83,76,255),
                 new(108,83,60,255), new(51,48,49,255), new(47,32,27,255), new(32,31,37,255),
                 new(222,211,184,255), new(206,164,96,255), new(71,68,73,255), new(168,148,119,255),
-                new(113,45,36,255), new(86,50,32,255), new(24,22,22,255), new(236,211,164,255)
+                new(113,45,36,255), new(86,50,32,255), new(24,22,22,255), new(236,211,164,255),
+                new(68,41,29,255), new(130,117,102,255), new(37,29,26,255), new(111,59,38,255),
+                new(117,73,48,255), new(72,43,30,255), new(180,133,81,255), new(129,99,74,255),
+                new(51,78,72,255), new(101,48,46,255), new(186,68,29,255)
             };
-            const int size = 512;
-            var map = new Texture2D(size, size, TextureFormat.RGBA32, true)
+            const int width = 512, height = 1024;
+            var map = new Texture2D(width, height, TextureFormat.RGBA32, true)
                 { name = "Clockmaker Street wool and leather", wrapMode = TextureWrapMode.Clamp };
             owner.Own(map);
-            var pixels = new Color32[size * size];
+            var pixels = new Color32[width * height];
             var grain = new System.Random(1890);
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
+            for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
             {
                 int tile = (x >> 7) + (y >> 7) * 4;
                 float fibre = (float)grain.NextDouble() - .5f;
-                float twill = ((x + y * 2) % 6 < 3 ? .048f : -.048f);
-                float value = tile < 6 || tile == Apron ? 1 + fibre * .49f + twill : 1 + fibre * .11f;
+                if (tile == Wool || tile == Wool + 4)
+                {
+                    Color wool = colours[(int)BellOutfit.Detective];
+                    float thread = ((x + y) & 3) < 2 ? .012f : -.012f;
+                    float dye = 1 + fibre * .065f + thread;
+                    pixels[y * width + x] = new Color(wool.r*dye, wool.g*dye, wool.b*dye, 1);
+                    continue;
+                }
+                int slant = (x/12)%2 == 0 ? y : -y;
+                float twill = ((x + slant + 1024) % 5 < 2 ? .075f : -.042f);
+                float value = tile < 6 || tile == Apron || tile >= Tweed ? 1 + fibre * .34f + twill : 1 + fibre * .11f;
                 if (tile == (int)BellOutfit.Clerk && ((x % 24 < 2) || (y % 24 < 2))) value *= .76f;
-                Color c = colours[tile];
-                pixels[y * size + x] = new Color(c.r * value, c.g * value, c.b * value, 1);
+                Color c = colours[Mathf.Min(tile, Fruit)];
+                if (tile >= Chestnut && tile <= Auburn)
+                    value += .28f*Mathf.Sin(x*2.18f + Mathf.Sin(y*.09f)) + .21f*fibre;
+                if (tile == Grain || tile == Piping)
+                {
+                    float patina = Mathf.PerlinNoise(x*.055f, y*.062f);
+                    float edge = Mathf.Abs((x%128)-64)/54f;
+                    value += .58f*(patina-.5f) + .32f*fibre + .26f*Mathf.Pow(edge, 5);
+                    if ((x + y*5)%89 < 2 && patina > .62f) value += .32f;
+                }
+                if (tile == Plaid && (x%32 < 10 || y%32 < 10)) c = new Color32(41,57,68,255);
+                if (tile == Plaid && (x%32 == 13 || y%32 == 13)) c = new Color32(175,144,96,255);
+                pixels[y * width + x] = new Color(c.r * value, c.g * value, c.b * value, 1);
             }
             map.SetPixels32(pixels);
             map.Apply(true, true);
@@ -55,7 +81,10 @@ namespace DetectiveCity
         {
             points.Add(point);
             skin.Add(weight);
-            uv.Add(new Vector2((tile % 4 + .08f + .84f*u) / 4, (tile / 4 + .08f + .84f*v) / 4));
+            bool wool = tile == (int)BellOutfit.Detective;
+            if (wool) tile = Wool;
+            float height = wool ? 1.84f : .84f;
+            uv.Add(new Vector2((tile % 4 + .08f + .84f*u) / 4, (tile / 4 + .08f + height*v) / 8));
         }
 
         // Rows advance up the figure. Use separate open panels for the coat vents.
@@ -104,6 +133,21 @@ namespace DetectiveCity
             Row(tile, 1, 1, t => Vector3.Lerp(c, d, t), _ => upper);
         }
 
+        internal void Cord(int tile, BoneWeight bind, Vector3 guide, Vector3[] path,
+            float[] radii, int sides = 6)
+        {
+            for (int i = 0; i < path.Length; i++)
+            {
+                var axis = (path[Math.Min(i+1,path.Length-1)] - path[Math.Max(0,i-1)]).normalized;
+                var u = Vector3.Cross(guide, axis).normalized;
+                var v = Vector3.Cross(axis, u);
+                Row(tile, sides, (float)i/(path.Length-1), t => {
+                    float angle = t * 2 * Mathf.PI;
+                    return path[i] + radii[i]*(u*Mathf.Cos(angle) + v*Mathf.Sin(angle));
+                }, _ => bind);
+            }
+        }
+
         internal void Button(int tile, Vector3 centre, BoneWeight weight, float radius)
         {
             Oval(tile, centre - Vector3.up * radius, weight, 8, 0, .001f, .001f);
@@ -113,12 +157,18 @@ namespace DetectiveCity
 
         internal Mesh Finish(Transform[] bones, Transform root, string label)
         {
+            var mesh = FinishProp(label);
+            mesh.boneWeights = skin.ToArray();
+            mesh.bindposes = Array.ConvertAll(bones, b => b.worldToLocalMatrix * root.localToWorldMatrix);
+            return mesh;
+        }
+
+        internal Mesh FinishProp(string label)
+        {
             var mesh = new Mesh { name = label };
             mesh.SetVertices(points);
             mesh.SetUVs(0, uv);
             mesh.SetTriangles(tris, 0);
-            mesh.boneWeights = skin.ToArray();
-            mesh.bindposes = Array.ConvertAll(bones, b => b.worldToLocalMatrix * root.localToWorldMatrix);
             mesh.RecalculateNormals();
             return mesh;
         }

@@ -7,21 +7,23 @@ namespace DetectiveCity
     {
         readonly BellGeometry g;
         readonly Material road, flags, stone, ashlar, slate, iron, glass, glow, wine, pine, frame, lettering;
-        const float Grade = .075f;
-        static float Height(float z) => Mathf.Max(0, z - 6) * Grade;
+        static float Height(float z) => BellStreet.Height(z);
+        readonly Material sandstone, timber, brick, boards, apple, pear;
 
         public BellBlock(BellGeometry geometry, Texture2D[] scans, List<Object> owned)
         {
             g = geometry;
-            Material Scan(string id, float metres, Color colour, bool wet = false)
+            Material Scan(string id, float metres, Color colour, bool wet = false, bool wood = false, bool pair = false)
             {
-                var m = new Material(Resources.Load<Shader>("BellWeatherStone")) { name = id };
+                var shader = Resources.Load<Shader>(wood ? "BellWeatherTimber" : "BellWeatherStone");
+                var m = new Material(shader) { name = id };
                 m.SetFloat("_Street", wet ? (id == "stone_floor" ? .52f : 1f) : 0f);
                 owned.Add(m);
-                Texture2D Map(string suffix) => System.Array.Find(scans, t => t.name == $"{id}_{suffix}_2k");
-                m.SetTexture("_BaseMap", Map("diff"));
-                m.SetTexture("_OcclusionMap", Map("arm"));
-                m.SetTexture("_BumpMap", Map("nor_gl"));
+                Texture2D Map(string suffix) => System.Array.Find(scans, t => t && t.name == $"{id}_{suffix}")
+                    ?? throw new System.InvalidOperationException($"Missing Bell scan {id} {suffix}");
+                m.SetTexture("_BaseMap", Map(pair ? "1K-JPG_Color" : "diff_2k"));
+                m.SetTexture("_BumpMap", Map(pair ? "1K-JPG_NormalGL" : "nor_gl_2k"));
+                if (!pair) m.SetTexture("_OcclusionMap", Map("arm_2k"));
                 m.SetFloat("_Metres", metres);
                 m.SetFloat("_Smoothness", wet ? 1.15f : .39f);
                 m.SetFloat("_BumpScale", wet ? 1.1f : .86f);
@@ -41,6 +43,11 @@ namespace DetectiveCity
             flags = Scan("stone_floor", 2.85f, new Color(.84f, .8f, .77f), true);
             stone = Scan("old_stone_wall_02", 3.8f, new Color(.76f, .72f, .68f));
             ashlar = Scan("old_stone_wall_02", 3.1f, new Color(.96f, .87f, .76f));
+            sandstone = Scan("old_sandstone_02", 1.5f, new Color(.87f, .81f, .73f));
+            brick = Scan("Bricks096", 2f, new Color(.78f,.73f,.69f), pair:true);
+            boards = Scan("Wood080", 1.2f, new Color(.86f,.73f,.58f), wood:true, pair:true);
+            apple = Finish("Russet apples", new Color32(161, 51, 27, 255), .37f);
+            pear = Finish("Winter pears", new Color32(165, 159, 67, 255), .27f);
             slate = Finish("Slate", new Color32(58, 61, 70, 255), .42f);
             iron = Finish("Lamp black", new Color32(32, 31, 34, 255), .44f);
             iron.enableInstancing = true;
@@ -54,18 +61,16 @@ namespace DetectiveCity
             glow = Finish("Gas mantle", new Color32(255, 193, 107, 255), .36f);
             glow.EnableKeyword("_EMISSION");
             glow.SetColor("_EmissionColor", new Color(1.6f, .66f, .16f));
-            Material Paint(string name, Color32 color)
+            Material Paint(string name, Color32 color, bool crossGrain = false)
             {
-                var m = new Material(Resources.Load<Shader>("HarbourPaint")) { name = name };
-                owned.Add(m);
-                m.SetColor("_BaseColor", color);
-                m.SetFloat("_Joinery", 1);
-                m.SetTexture("_BaseMap", System.Array.Find(scans, t => t.name == "weathered_brown_planks_diff_1k"));
-                m.SetTexture("_OcclusionMap", System.Array.Find(scans, t => t.name == "damaged_plaster_arm_2k"));
+                var m = Scan("weathered_peeling_timber", 1.1f, color, wood:true);
+                m.name = name;
+                m.SetFloat("_GrainTurn", crossGrain ? 1 : 0);
                 return m;
             }
-            wine = Paint("Oxide red", new Color32(113, 43, 31, 255));
-            pine = Paint("Painted pine", new Color32(38, 60, 53, 255));
+            wine = Paint("Oxide red", new Color32(153, 65, 45, 255));
+            pine = Paint("Painted pine", new Color32(54, 107, 91, 255), true);
+            timber = Paint("Sawn oak", new Color32(158, 114, 76, 255));
             pane = Finish("Salt-streaked glazing", new Color32(115, 144, 157, 39), .86f);
             pane.SetFloat("_Surface", 1);
             pane.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
@@ -79,10 +84,9 @@ namespace DetectiveCity
             owned.Add(lettering);
         }
 
-        public void Build(Transform root)
+        public void Build(Transform root, MeshFilter[] facade)
         {
-            Street(-10, 6);
-            Street(6, 46);
+            Street();
             g.Box(stone, new(0, 2, -10.2f), new(10, 5, .4f), true);
             UpperGate(root);
             for (int z = -6; z <= 42; z += 8)
@@ -92,6 +96,9 @@ namespace DetectiveCity
             }
             Signs(root);
             Terrace();
+            TerraceGable();
+            CarvedFronts(root, facade);
+            ProduceStand();
             Passage(-1, 18);
             Passage(1, 34);
             Tower();
@@ -99,28 +106,37 @@ namespace DetectiveCity
             socket.SetParent(root, false);
             socket.localPosition = new Vector3(5, .12f, 2);
             socket.localRotation = Quaternion.Euler(0, -90, 0);
-            BellShop.Build(socket);
+            BellShop.Build(socket, pine, timber);
         }
 
-        // Rotate the whole slab about its top centre so the flat and graded runs meet exactly.
-        void Slab(Material m, float x, float width, float a, float b, float lift, float depth)
+        // Each half-metre section shares its two end profiles with the next one.
+        // Only the exposed faces collide, so the walker never hits an internal slab end.
+        void Strip(Material m, float x0, float x1, int start, int end, float top,
+            float? bottom = null, bool solid = true)
         {
-            float pitch = -Mathf.Atan2(Height(b) - Height(a), b - a) * Mathf.Rad2Deg;
-            var centre = new Vector3(x, (Height(a) + Height(b)) / 2 + lift, (a + b) / 2);
-            centre -= Quaternion.Euler(pitch, 0, 0) * Vector3.up * (depth / 2);
-            g.Box(m, centre, new(width, depth, (b - a) / Mathf.Cos(pitch * Mathf.Deg2Rad)), true, pitch);
+            for (float z = start; z < end; z += .5f)
+            {
+                Vector3 Point(float x, float at) => new(x, Height(at) + top, at);
+                Vector3 a = Point(x0,z), b = Point(x0,z+.5f), c = Point(x1,z+.5f), d = Point(x1,z);
+                g.Face(m, a,b,c,d,solid);
+                if (!bottom.HasValue) continue;
+                var drop = Vector3.up * (top - bottom.Value);
+                g.Face(m, a-drop,b-drop,b,a,solid);
+                g.Face(m, d,c,c-drop,d-drop,solid);
+            }
         }
 
-        void Street(int a, int b)
+        void Street()
         {
-            Slab(road, 0, 6.2f, a, b, 0, .28f);
+            g.FollowKerb = true;
+            Strip(road, -3.06f, 3.06f, -10, 46, 0);
             for (int side = -1; side <= 1; side += 2)
             {
-                Slab(flags, side * 4.12f, 1.76f, a, b, .12f, .29f);
-                Slab(ashlar, side * 3.15f, .18f, a, b, .125f, .25f);
-                float angle = -Mathf.Atan2(Height(b) - Height(a), b - a) * Mathf.Rad2Deg;
-                for (int z = a + 1; z < b; z++)
+                Strip(flags, side < 0 ? -5.7f : 3.24f, side < 0 ? -3.24f : 5.7f, -10, 46, .12f);
+                Strip(ashlar, side*3.15f-.09f, side*3.15f+.09f, -10, 46, .125f, 0);
+                for (int z = -9; z < 46; z++)
                 {
+                    float angle = Slope(z);
                     g.Box(slate, new(side * 3.15f, Height(z) + .067f, z),
                         new(.185f, .12f, .013f), false, angle);
                     if ((z + 11 * side) % 9 != 0) continue;
@@ -132,13 +148,17 @@ namespace DetectiveCity
                     }
                 }
             }
+            g.FollowKerb = false;
         }
 
+        static float Slope(float z) => -Mathf.Atan(Height(z+.5f) - Height(z-.5f)) * Mathf.Rad2Deg;
 
         void Passage(int side, int z)
         {
             float y = Height(z);
-            Slab(flags, side * 9, 8, z - 4, z + 4, .12f, .28f);
+            g.FollowKerb = true;
+            Strip(flags, side < 0 ? -13 : 5.7f, side < 0 ? -5.7f : 13, z - 4, z + 4, .12f);
+            g.FollowKerb = false;
             g.Box(stone, new(side * 12.9f, y + 3, z), new(.4f, 7, 8), true);
             for (int s = -1; s <= 1; s += 2)
                 g.Box(stone, new(side * 9, y + 3, z + s * 3.55f), new(8, 7, .9f), true);
@@ -174,7 +194,7 @@ namespace DetectiveCity
         {
             // The gate retains the original end stop. The vault and rising roofs beyond are scenery.
             var stop = root.gameObject.AddComponent<BoxCollider>();
-            stop.center = new Vector3(0, 5, 46.5f);
+            stop.center = new Vector3(BellStreet.Offset(46), 5, 46.5f);
             stop.size = new Vector3(12, 6, 1);
             const float centre = -1.15f, spring = 5.55f, radius = 2.2f;
             g.Box(stone, new(-4.68f, 5.62f, 47.6f), new(2.66f, 5.5f, 3.2f));
@@ -260,6 +280,20 @@ namespace DetectiveCity
             g.Box(iron, new(x, 21.8f, z), new(.12f, 2.2f, .12f));
             g.Box(iron, new(x, 22.46f, z), new(.89f, .1f, .12f));
             g.Box(ashlar, new(x, 14.86f, z), new(5.3f, .39f, 5.3f));
+            for (int i = 0; i < 36; i++)
+            {
+                float a = i * 10 * Mathf.Deg2Rad;
+                var ray = new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0);
+                g.Box(i%3 == 0 ? sandstone : ashlar, new Vector3(x,12.4f,46.49f)+ray*1.964f,
+                    new(.326f,i%3 == 0 ? .432f : .35f,.35f), roll:-i*10);
+            }
+            foreach (int s in new[] {-1,1})
+            for (int j = 0; j < 5; j++)
+            {
+                float y = 9.32f + j * 1.84f;
+                g.Box(sandstone,new(x+s*2.17f,y,46.5f),new(.76f,.19f,.84f));
+                g.Box(ashlar,new(x+s*2.17f,y+.14f,46.5f),new(.63f,.11f,.69f));
+            }
             g.Rod(iron, new(x,12.4f,46.60f), new(x,12.4f,46.48f), 1.805f, sides:48);
             g.Rod(brass, new(x,12.4f,46.48f), new(x,12.4f,46.455f), 1.68f, sides:48);
             g.Rod(frame, new(x,12.4f,46.455f), new(x,12.4f,46.425f), 1.56f, sides:48);

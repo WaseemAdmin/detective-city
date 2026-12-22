@@ -1,10 +1,16 @@
 # The Last Bell
 
-DC-008 · Clockmaker Street · 22 December 2026
+DC-009 · Clockmaker Street · 22 December 2026
 
 The three images below are AI-generated concept references. They describe a single fictional city inspired by Edinburgh in 1890. Match them against gameplay at walking height. Keep the original render, build ID and camera position with every comparison.
 
 ## Current in-engine result
+
+[Opening view](Street009.png) · [Walk and jog](Walk009.mp4) · [Bend](Bend009.png) · [Clockmaker](Shop009.png) · [Produce stall](Stall009.png) · [Detective](Face009.png)
+
+Follow the Clydesdale from [rest](Horse009.png) through the [pull](Pull009.png) to the [stop](Stop009.png). Compare the two Windows players at spawn with [live lighting](Live009.png) and [preview lightmaps](Player009.png). See the [seven work packages](Plan009.md) and [test record](Performance009.md) for the scope and remaining gaps.
+
+## Previous in-engine result · DC-008
 
 [Street](Street008.png) · [Freight horse](Horse008.png) · [Scripted walk](Walk008.mp4) · [Measurement record](Performance008.md)
 

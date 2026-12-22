@@ -52,7 +52,7 @@ namespace DetectiveCity
             Ring(m, new(.414f * s, 1.175f, .86f), .029f);
         }
 
-        void DraftShaft(BellCarriageMesh m, float s, Vector3 guide)
+        void DraftShaft(BellCarriageMesh m, float s)
         {
             Vector3 tip = new(.494f * s, 1.108f, -.381f);
             Vector3 end = new(.561f * s, .795f, 1.941f);
@@ -61,11 +61,7 @@ namespace DetectiveCity
             m.Rod(f.Iron, end, Vector3.Lerp(tip, end, .89f), .047f);
             m.Cord(f.Leather, .024f, new(.402f * s, 1.294f, .08f), new(.553f * s, 1.09f, .08f),
                 new(.553f * s, .993f, .08f), new(.46f * s, .993f, .08f), new(.381f * s, 1.11f, .08f));
-            m.Cord(f.Leather, .021f, new(.39f * s, 1.264f, -.55f),
-                new(.459f * s, .985f, .34f), new(.481f * s, .71f, 1.897f));
             m.Rod(f.Iron, new(0, .71f, 1.897f), new(.506f * s, .71f, 1.897f), .035f);
-            m.Cord(f.Leather, .01f, guide, new(.452f * s, 1.358f, .78f),
-                new(.403f * s, 1.237f, 1.751f), new(.312f * s, 1.231f, 2.051f));
         }
     }
 }

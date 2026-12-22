@@ -1,5 +1,18 @@
 # Station Street asset register
 
+## Clockmaker Street · DC-009
+
+The source files in `game/Assets/StationStreet/BellScans` are unmodified JPEGs. The Unity import settings mark colour as sRGB, normal maps as tangent-space normals and combined material maps as linear data. All ten importers enable mip streaming. The asset names and checksums are recorded in the [material manifest](Edinburgh/Scans009.md).
+
+| Set | Provenance | Source maps |
+| --- | --- | --- |
+| [Bricks 096](https://ambientcg.com/view?id=Bricks096) | ambientCG, [CC0](https://docs.ambientcg.com/license/). The supplier identifies surface photogrammetry. | [1K archive](https://ambientcg.com/get?file=Bricks096_1K-JPG.zip), colour and OpenGL normal |
+| [Wood 080](https://ambientcg.com/view?id=Wood080) | ambientCG, CC0. The supplier identifies surface photogrammetry. | [1K archive](https://ambientcg.com/get?file=Wood080_1K-JPG.zip), colour and OpenGL normal |
+| [Old Sandstone 02](https://polyhaven.com/a/old_sandstone_02) | Dimitrios Savva, Poly Haven, [CC0](https://polyhaven.com/license). Approximate width 1.53 m. | [2K file index](https://api.polyhaven.com/files/old_sandstone_02), diffuse, OpenGL normal and packed ambient occlusion, roughness and metalness |
+| [Weathered Peeling Timber](https://polyhaven.com/a/weathered_peeling_timber) | Dimitrios Savva, Poly Haven, CC0. Approximate width 1.10 m. | [2K file index](https://api.polyhaven.com/files/weathered_peeling_timber), diffuse, OpenGL normal and packed ambient occlusion, roughness and metalness |
+
+The Poly Haven listings do not specify a capture method for these individual materials. The two ambientCG sets provide explicit evidence for the photogrammetry requirement. The existing [Poly Haven modular façade](https://polyhaven.com/a/modular_urban_apartments_facade) is a kit for local architectural detailing. The finished street is fictional.
+
 ## Clockmaker Street · DC-008
 
 | Asset | Provenance and rights | Local preparation |

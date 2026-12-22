@@ -14,14 +14,17 @@ namespace DetectiveCity
         readonly Vector3 seat, shoulder, throat;
         readonly float floor;
         bool Officer => role == BellOutfit.Constable;
-        bool Shop => role == BellOutfit.Bookseller;
+        bool Shop => role == BellOutfit.Bookseller || role == BellOutfit.Seller;
+        bool Lead => role == BellOutfit.Detective;
 
         internal BellTailorPattern(Transform actor, Transform[] rig, BellOutfit outfit)
         {
             root = actor;
             bones = rig;
             role = outfit;
-            coat = (int)role;
+            coat = role switch {
+                BellOutfit.Seller => Moss, BellOutfit.Customer => Tweed, _ => (int)role
+            };
             hips = Joint("Hips");
             spine = Joint("Spine");
             head = Joint("Head");
@@ -40,7 +43,7 @@ namespace DetectiveCity
         static BoneWeight Mix(int a, int b, float f) => new()
             { boneIndex0 = a, boneIndex1 = b, weight0 = 1-f, weight1 = f };
 
-        internal Mesh Cut()
+        internal Mesh Cut(BellTailorPortrait face)
         {
             foreach (int side in new[] { -1, 1 })
             {
@@ -51,33 +54,47 @@ namespace DetectiveCity
             }
             Trimmings();
             Hat();
+            face.Trim(cut);
+            if (Lead) new BellTailorBag(cut,seat,shoulder,hips,spine,Joint("Satchel swivel"));
+            if (role == BellOutfit.Customer) Shawl();
             return cut.Finish(bones, root, role + " tailored suit");
         }
 
         void Panel(int side, int thigh)
         {
-            int steps = role == BellOutfit.Detective ? 24 : 14;
+            int steps = Lead ? 36 : 16;
+            int vent = Lead ? Joint(side < 0 ? "Left vent" : "Right vent") : thigh;
             float length = role switch {
                 BellOutfit.Courier => .21f, BellOutfit.Clerk => .32f,
-                BellOutfit.Constable => .28f, _ => .445f
+                BellOutfit.Constable => .34f, BellOutfit.Seller => .24f,
+                BellOutfit.Detective => .51f, BellOutfit.Customer => .56f, _ => .445f
             };
             void Course(Vector3 centre, float width, float deep, float v, float swing, float chest)
             {
                 // Two independently weighted halves meet above the centre vent.
                 cut.Row(coat, steps, v, t => {
                     float a = Mathf.PI * (side < 0 ? t-1 : t);
-                    float fold = Mathf.Sin(9*a + .7f) * .009f * swing + .003f*Mathf.Sin(12*a);
-                    float split = side * swing * .013f;
+                    float crease = Mathf.Cos(11*a+v*2);
+                    float fold = (.012f*crease-.005f*Mathf.Cos(22*a+v*4))*swing
+                        + .003f*Mathf.Sin(12*a+v*4) - .005f*Mathf.Pow(Mathf.Abs(Mathf.Sin(3*a)),12);
+                    float split = side * swing * (Mathf.Cos(a) < 0 ? .018f : .005f);
                     return centre + new Vector3(Mathf.Sin(a)*(width + fold) + split,
                         -Mathf.Cos(a)*swing*.011f, Mathf.Cos(a)*(deep + fold));
-                }, _ => swing > 0 ? Mix(hips, thigh, swing) : Mix(hips, spine, chest));
+                }, t => {
+                    if (swing <= 0) return Mix(hips,spine,chest);
+                    float back = side < 0 ? 1-t : t;
+                    float drag = Lead ? Mathf.SmoothStep(0,.55f,back) : 0;
+                    return new BoneWeight { boneIndex0 = hips, boneIndex1 = thigh, boneIndex2 = vent,
+                        weight0 = 1-swing, weight1 = swing*(1-drag), weight2 = swing*drag };
+                });
             }
-            Course(seat - Vector3.up * length, .239f, .19f, 0, .88f, 0);
-            Course(seat - Vector3.up * (length-.014f), .237f, .189f, .022f, .86f, 0);
-            Course(seat - Vector3.up * (length*.61f), .216f, .173f, .18f, .63f, 0);
+            Course(seat - Vector3.up * length, .25f, .203f, 0, .91f, 0);
+            Course(seat - Vector3.up * (length-.012f), .249f, .202f, .022f, .90f, 0);
+            Course(seat - Vector3.up * (length*.82f), .237f, .198f, .10f, .84f, 0);
+            Course(seat - Vector3.up * (length*.61f), .218f, .182f, .18f, .69f, 0);
             Course(seat - Vector3.up * .095f, .195f, .148f, .33f, .22f, 0);
             Course(seat, .184f, .137f, .43f, 0, 0);
-            Course(Vector3.Lerp(seat, shoulder, .26f), .157f, .129f, .53f, 0, .24f);
+            Course(Vector3.Lerp(seat, shoulder, .26f), .151f, .126f, .53f, 0, .24f);
             Course(Vector3.Lerp(seat, shoulder, .61f), .178f, .133f, .69f, 0, .73f);
             Course(shoulder - Vector3.up*.06f, .193f, .132f, .78f, 0, 1);
             Course(shoulder + Vector3.up*.024f, .207f, .106f, .88f, 0, 1);
@@ -202,12 +219,11 @@ namespace DetectiveCity
             cut.Oval(Felt, throat + Vector3.up*.018f, collar, 26, .6f, .102f, .091f);
             cut.Oval(Felt, throat + Vector3.up*.022f, collar, 26, 1, .071f, .073f);
             Neckcloth(collar);
+            if (Lead) BackBelt();
             foreach (int s in new[] { -1, 1 })
             {
-                var point = shoulder + new Vector3(.025f*s, -.193f, .149f);
-                cut.Flap(Officer ? coat : Facing, chest, chest, point,
-                    point + Vector3.right*(.014f*s), throat + new Vector3(.049f*s,-.027f,.094f),
-                    shoulder + new Vector3(.138f*s,-.007f,.103f));
+                Lapel(s, chest);
+                if (Lead || Shop) continue;
                 var waist = seat + new Vector3(.093f*s, .006f, -.124f);
                 cut.Flap(Felt, Pin(hips), Pin(hips), waist + new Vector3(-.042f,0,-.023f*s),
                     waist + new Vector3(.042f,0,.023f*s), waist + new Vector3(-.042f,.037f,-.023f*s),
@@ -216,8 +232,14 @@ namespace DetectiveCity
             for (int i = 0; i < 5; i++)
             {
                 float f = .16f + i*.174f;
-                cut.Button(Officer ? Brass : Band, Vector3.Lerp(seat,shoulder,f) + Vector3.forward*.137f,
-                    Mix(hips,spine,f), .011f);
+                var at = Vector3.Lerp(seat,shoulder,f) + Vector3.forward*.135f;
+                var weight = Mix(hips,spine,f);
+                if (Lead || Officer)
+                {
+                    cut.Button(Officer ? Brass : Boot,at - Vector3.right*.038f,weight,.010f);
+                    cut.Button(Officer ? Brass : Boot,at + Vector3.right*.038f,weight,.010f);
+                }
+                else cut.Button(Band,at,weight,.011f);
             }
             if (Officer || Shop)
             {
@@ -226,10 +248,66 @@ namespace DetectiveCity
                 cut.Oval(belt, seat + Vector3.up*.10f, Pin(hips), 26, 1, .173f, .14f);
                 if (Shop)
                 {
-                    cut.Flap(Apron, Pin(hips), Pin(hips), seat + new Vector3(-.166f,-.39f,.204f),
-                        seat + new Vector3(.166f,-.39f,.204f), seat + new Vector3(-.117f,.067f,.142f),
-                        seat + new Vector3(.117f,.067f,.142f));
+                    for (int k = 0; k <= 4; k++)
+                    {
+                        float f = k*.25f;
+                        cut.Row(Apron,18,f,t => {
+                            float a = (t-.5f)*1.99f;
+                            float d = Mathf.Lerp(.216f,.148f,f)+.004f*Mathf.Sin(26*a);
+                            return seat + new Vector3((d+.03f)*Mathf.Sin(a),-.38f+.46f*f,d*Mathf.Cos(a));
+                        }, _ => Pin(hips));
+                    }
                 }
+            }
+        }
+
+        void Lapel(int side, BoneWeight chest)
+        {
+            Vector3 Point(float x,float y,float z) => shoulder + new Vector3(side*x,y,z);
+            int tile = Officer ? coat : Facing;
+            void Edge(float v, Vector3 inner, Vector3 outer)
+            {
+                cut.Row(tile,6,v,t => Vector3.Lerp(inner,outer,side > 0 ? t : 1-t)
+                    + Vector3.forward*(.007f*Mathf.Sin(t*Mathf.PI)), _ => chest);
+            }
+            Edge(0, Point(.004f,-.212f,.139f),Point(.012f,-.212f,.139f));
+            Edge(.44f,Point(.032f,-.103f,.134f),Point(.107f,-.067f,.113f));
+            Edge(.62f,Point(.046f,-.051f,.134f),Point(.134f,-.019f,.095f));
+            Edge(.71f,Point(.050f,-.041f,.132f),Point(.091f,-.019f,.116f));
+            Edge(.81f,Point(.055f,-.031f,.123f),Point(.124f,.004f,.095f));
+            Edge(1,Point(.065f,.041f,.085f),Point(.096f,.036f,.077f));
+            if (!Lead) return;
+            cut.Cord(Felt,chest,Vector3.forward,new[] { Point(.09f,.032f,-.076f),
+                Point(.124f,-.042f,-.102f),Point(.119f,-.115f,-.107f),
+                Point(.091f,-.225f,-.117f) },new[] {.002f,.003f,.0025f,.001f});
+        }
+
+        void BackBelt()
+        {
+            var bind = Mix(hips,spine,.14f);
+            Vector3 AtBelt(float t,float f)
+            {
+                float a = (t-.5f)*1.93f;
+                return Vector3.Lerp(seat,shoulder,.14f)+new Vector3(
+                    -.175f*Mathf.Sin(a),.039f*f-.017f*Mathf.Cos(a),-.143f*Mathf.Cos(a));
+            }
+            cut.Row(Facing,18,0,t => AtBelt(t,0),_ => bind);
+            cut.Row(Facing,18,1,t => AtBelt(t,1),_ => bind);
+            foreach (float t in new[] {.12f,.88f})
+                cut.Button(Band,AtBelt(t,.5f)-Vector3.forward*.003f,bind,.010f);
+        }
+
+        void Shawl()
+        {
+            for (int j = 0; j < 6; j++)
+            {
+                float f = j*.2f;
+                cut.Row(Plaid,32,f,t => {
+                    float a = (2*t-1)*Mathf.PI;
+                    return Vector3.Lerp(shoulder,throat,f)+new Vector3(
+                        Mathf.Lerp(.286f,.104f,f)*Mathf.Sin(a),-(1-f)*(.19f+.066f*Mathf.Cos(a*2)),
+                        Mathf.Lerp(.175f,.105f,f)*Mathf.Cos(a));
+                }, _ => Pin(spine));
             }
         }
 
@@ -262,8 +340,8 @@ namespace DetectiveCity
             var centre = At(head) + new Vector3(0, .073f, -.01f);
             var pin = Pin(head);
             bool cap = Shop || role == BellOutfit.Courier;
-            float brim = cap ? .113f : Officer ? .137f : .149f;
-            float height = Officer ? .189f : cap ? .085f : .128f;
+            float brim = cap ? .113f : Officer ? .131f : role == BellOutfit.Customer ? .167f : .142f;
+            float height = Officer ? .179f : cap ? .081f : role == BellOutfit.Clerk ? .164f : .119f;
             int n = role == BellOutfit.Detective ? 36 : 24;
             int felt = Officer || cap ? coat : Felt;
             void Ring(int tile, float y, float w, float d, float v, float bend = 0) =>

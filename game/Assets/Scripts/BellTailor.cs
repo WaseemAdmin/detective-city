@@ -5,18 +5,30 @@ using UnityEngine.Rendering;
 
 namespace DetectiveCity
 {
-    internal enum BellOutfit { Detective, Constable, Bookseller, Clerk, Courier }
+    internal enum BellOutfit { Detective, Constable, Bookseller, Clerk, Courier, Seller, Customer }
 
-    // Fit once to the relaxed pose produced by StreetGait.Bind. The original skeleton
-    // and bag harness stay live. Never change the imported FBX or its materials.
+    // StreetGait samples first. Bell-only corrections use the resulting pose.
+    [DefaultExecutionOrder(160)]
     public sealed class BellTailor : MonoBehaviour
     {
         BellStreet owner;
         Material skinFinish, cloth;
+        internal Material Fabric => cloth;
         Mesh exposed;
         Quaternion[] rest;
         Vector3[] offsets;
         string[] names;
+        BellTailorMotion motion;
+
+        public static void AfterGait(BellStreet street, float dt)
+        {
+            if (street.TryGetComponent<BellTailor>(out var tailor)) tailor.motion?.Sample(dt);
+        }
+
+        void LateUpdate()
+        {
+            if (Application.isPlaying) motion?.Sample(Time.deltaTime);
+        }
 
         public static void Dress(BellStreet street, GameObject model)
         {
@@ -32,6 +44,9 @@ namespace DetectiveCity
             tailor.exposed = CutPortrait(skin, model.transform, bones);
             street.Own(tailor.exposed);
             tailor.cloth = BellTailorCloth.Create(street);
+            var originalBag = model.transform.Find("Bag harness");
+            if (originalBag) originalBag.gameObject.SetActive(false);
+            tailor.motion = new BellTailorMotion(model.transform, bones);
             tailor.Fit(model, skin, bones, BellOutfit.Detective);
         }
 
@@ -51,16 +66,22 @@ namespace DetectiveCity
 
         void Fit(GameObject actor, SkinnedMeshRenderer skin, Transform[] bones, BellOutfit role)
         {
-            var pattern = new BellTailorPattern(actor.transform, bones, role);
-            var garment = pattern.Cut();
+            var portrait = Instantiate(exposed);
+            owner.Own(portrait);
+            portrait.name = role + " portrait";
+            int head = Array.IndexOf(names, "Head");
+            var face = new BellTailorPortrait(portrait, actor.transform.InverseTransformPoint(bones[head].position), head, role);
+            var rig = role == BellOutfit.Detective ? motion.Rig : bones;
+            var pattern = new BellTailorPattern(actor.transform, rig, role);
+            var garment = pattern.Cut(face);
             owner.Own(garment);
             // Both meshes use actor space. Replace the full jacket, jeans and trainers
             // instead of layering a second surface over their moving silhouette.
             skin.enabled = false;
             skin.updateWhenOffscreen = false;
             skin.sharedMesh = null;
-            Mount(actor.transform, garment, cloth, bones);
-            Mount(actor.transform, exposed, skinFinish, bones);
+            Mount(actor.transform, garment, cloth, rig);
+            Mount(actor.transform, portrait, skinFinish, bones);
         }
 
         static void Mount(Transform parent, Mesh mesh, Material finish, Transform[] bones)
@@ -141,7 +162,8 @@ namespace DetectiveCity
                     if (a == 0 || b == 0 || c == 0) continue;
                     faces.Add(a-1); faces.Add(b-1); faces.Add(c-1);
                 }
-                var result = new Mesh { name = "Face and hands", indexFormat = IndexFormat.UInt32 };
+                var result = new Mesh { name = "Face and hands",
+                    indexFormat = points.Count < 65535 ? IndexFormat.UInt16 : IndexFormat.UInt32 };
                 result.SetVertices(points);
                 result.SetNormals(normal);
                 result.SetUVs(0, tex);

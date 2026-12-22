@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace DetectiveCity
 {
@@ -14,6 +15,7 @@ namespace DetectiveCity
 
         public BellWeather(BellStreet street)
         {
+            ApplyGrade(street);
             contacts = new BellWeatherContacts(street);
             veil = new Material(Resources.Load<Shader>("BellWeatherVeil")) { name = "Wind from the Forth" };
             street.Own(veil);
@@ -28,20 +30,61 @@ namespace DetectiveCity
             renderer.receiveShadows = false;
             renderer.lightProbeUsage = LightProbeUsage.Off;
 
-            // Capture the two shopfronts once, with no per-frame mirror camera.
-            var socket = new GameObject("Lower street wet stone reflection");
+            Reflection(street, "Clock shop rain reflection", new Vector3(0, 1.46f, 2), new Vector3(10, 8, 18), 128);
+            Reflection(street, "Uphill rain reflection", new Vector3(.35f, 1.46f + .075f * 12, 18),
+                new Vector3(13, 9, 21), 64);
+        }
+
+        static void ApplyGrade(BellStreet street)
+        {
+            var camera = street.View.GetUniversalAdditionalCameraData();
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            profile.name = "Clockmaker Street dawn grade";
+
+            var tone = profile.Add<Tonemapping>();
+            tone.mode.Override(TonemappingMode.Neutral);
+            var colour = profile.Add<ColorAdjustments>();
+            colour.postExposure.Override(.10f);
+            colour.contrast.Override(-4f);
+            colour.saturation.Override(-5f);
+            var balance = profile.Add<LiftGammaGain>();
+            balance.gamma.Override(new Vector4(.994f, 1, 1.006f, .045f));
+            balance.gain.Override(new Vector4(1.012f, 1, .986f, 0));
+
+            street.Own(tone);
+            street.Own(colour);
+            street.Own(balance);
+            street.Own(profile);
+
+            // Only the Bell camera opts into this layer. Keep its existing volume mask for URP features.
+            var holder = new GameObject("Clockmaker Street camera grade");
+            holder.SetActive(false);
+            holder.layer = Physics.IgnoreRaycastLayer;
+            holder.transform.SetParent(street.View.transform, false);
+            var volume = holder.AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 5;
+            volume.sharedProfile = profile;
+            camera.volumeLayerMask |= 1 << holder.layer;
+            holder.SetActive(true);
+        }
+
+        // Capture each area once. Rough materials can blend both probes around the bend.
+        static void Reflection(BellStreet street, string name, Vector3 anchor, Vector3 size, int resolution)
+        {
+            var socket = new GameObject(name);
             socket.SetActive(false);
             socket.transform.SetParent(street.transform, false);
-            socket.transform.localPosition = new Vector3(0, 1.46f, 2);
+            socket.transform.localPosition = BellStreet.Map(anchor);
             var probe = socket.AddComponent<ReflectionProbe>();
-            probe.size = new Vector3(10, 9, 19);
+            probe.size = size;
             probe.boxProjection = true;
             probe.mode = ReflectionProbeMode.Realtime;
             probe.refreshMode = ReflectionProbeRefreshMode.OnAwake;
             probe.timeSlicingMode = ReflectionProbeTimeSlicingMode.NoTimeSlicing;
-            probe.resolution = 128;
-            probe.farClipPlane = 35;
-            probe.intensity = .67f;
+            probe.resolution = resolution;
+            probe.farClipPlane = 32;
+            probe.intensity = .59f;
             socket.SetActive(true);
         }
 
@@ -60,6 +103,7 @@ namespace DetectiveCity
             var indices = new List<int>();
             void Card(Vector3 p, float kind, float phase)
             {
+                p = BellStreet.Map(p);
                 int n = vertices.Count;
                 for (int i = 0; i < 4; i++)
                 {
@@ -73,7 +117,7 @@ namespace DetectiveCity
 
             var seed = new System.Random(1890);
             float Random() => (float)seed.NextDouble();
-            for (int i = 0; i < 1900; i++)
+            for (int i = 0; i < 1650; i++)
             {
                 float z = -9 + Random() * 55;
                 Card(new Vector3(8.2f * Random() - 4.1f, .075f * Mathf.Max(z - 6, 0), z), 0, Random());
@@ -103,7 +147,7 @@ namespace DetectiveCity
             mesh.SetUVs(0, coords);
             mesh.SetUVs(1, kinds);
             mesh.SetTriangles(indices, 0);
-            mesh.bounds = new Bounds(new Vector3(0, 16, 28), new Vector3(46, 35, 84));
+            mesh.bounds = new Bounds(new Vector3(2, 16, 28), new Vector3(52, 38, 84));
             return mesh;
         }
     }

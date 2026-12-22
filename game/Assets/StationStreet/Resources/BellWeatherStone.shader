@@ -9,6 +9,8 @@ Shader "DetectiveCity/BellWeatherStone"
         _OcclusionMap("Occlusion roughness metal", 2D) = "white" {}
         _Metres("Tile width", Float) = 2
         _Street("Road surface", Float) = 0
+        [HideInInspector] _Timber("Timber finish", Float) = 0
+        _GrainTurn("Turn grain by a quarter turn", Float) = 0
         _Smoothness("Polish", Float) = 0.42
         _Cull("Cull", Float) = 2
         _Cutoff("Alpha cutoff", Float) = 0.5
@@ -22,6 +24,8 @@ Shader "DetectiveCity/BellWeatherStone"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitInput.hlsl"
             float _Metres;
             half _Street;
+            half _Timber;
+            half _GrainTurn;
 
             // Low frequency drainage basins with a noisy edge cut by the scanned joints.
             float Basin(float2 p)
@@ -34,43 +38,69 @@ Shader "DetectiveCity/BellWeatherStone"
                 return lerp(lerp(b.x,b.y,t.x), lerp(b.z,b.w,t.x), t.y);
             }
 
-            void StoneSurface(float3 p, float3 n, out SurfaceData stone, out float3 u, out float3 v, out half wet)
+            void BellSurface(float3 p, float3 n, out SurfaceData stone, out float3 u, out float3 v, out half wet)
             {
                 // A single scale across adjacent pieces keeps masonry courses continuous.
                 float3 a = abs(n);
                 bool top = a.y > max(a.x,a.z);
                 u = top ? float3(1,0,0) : (a.x > a.z ? float3(0,0,1) : float3(1,0,0));
                 v = top ? float3(0,0,1) : float3(0,1,0);
-                float2 uv = float2(dot(p,u), dot(p,v)) / _Metres;
+                if (_Timber > .5h && _GrainTurn > .5h)
+                {
+                    float3 original = u;
+                    u = v;
+                    v = -original;
+                }
+                float2 uv = float2(dot(p,u), dot(p,v)) / max(_Metres, .05);
                 InitializeStandardLitSurfaceData(uv, stone);
                 half3 arm = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, uv).rgb;
-                half stain = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, uv*.217 + .37).g;
-                half amount = saturate((1.0h - arm.r) * 1.2h);
+                half stain = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, uv * float2(.29,.18) + .37).g;
+                half cavity = saturate(1.0h - arm.r);
                 float above = p.y - max(0.0,p.z-6)*.075;
-                half edge = top ? abs(abs(p.x)-3.12) : max(0,above-.12);
-                half damp = (1.0h - smoothstep(.02,.82,edge)) * saturate(.34h + stain);
-                half soot = saturate((.57h - stain)*1.75h + .14h);
-                half sheen = saturate(.92h - arm.g + (stain-.57h)*.44h);
-                stone.albedo *= (1.06h - .27h*soot) * (1-.28h*amount) * (1-.36h*damp);
-                stone.occlusion = (1-.8h*amount) * (1-.17h*damp);
-                stone.smoothness = saturate(.085h + _Smoothness * sheen + .11h*damp);
-                stone.metallic = 0;
+                half lower = 1 - smoothstep(.05, 1.15, above);
+                half soot = (1 - smoothstep(.31h, .61h, stain)) * (.31h + .46h * cavity);
+                half damp = lower * saturate(.28h + stain * .64h);
+                half rainTrace = smoothstep(.37h, .71h, stain) * smoothstep(.12h, .7h, cavity);
+                half smoothness = 1.0h - arm.g;
+
+                if (_Timber > .5h)
+                {
+                    // Lift dark fibres relative to the paint tint, keeping the scan's hue and joints.
+                    half3 lifted = sqrt(max(0.0h, stone.albedo * _BaseColor.rgb));
+                    stone.albedo = lerp(stone.albedo, lifted, .20h);
+                    // Peeling paint leaves pale fibres on exposed edges; joints retain road grime.
+                    half fibres = smoothstep(.54h, .84h, arm.g) * (1 - cavity);
+                    half wear = fibres * (.16h + .24h * stain);
+                    stone.albedo = lerp(stone.albedo, stone.albedo * half3(1.18h,1.13h,1.05h), wear);
+                    stone.albedo *= 1 - .12h * soot - .14h * damp - .09h * rainTrace;
+                    stone.smoothness = saturate(.04h + smoothness * _Smoothness + .10h * damp - .09h * fibres);
+                }
+                else
+                {
+                    stone.albedo *= (1.05h - .19h * soot - .13h * rainTrace) * (1 - .23h * damp);
+                    stone.smoothness = saturate(.065h + smoothness * _Smoothness + .12h * damp);
+                }
+                stone.occlusion = lerp(.32h, 1.0h, arm.r) * (1 - .12h * damp);
+                // Stone and timber remain dielectric even when a finish uses the default ARM texture.
+                stone.metallic = min(arm.b, .06h);
                 wet = 0;
                 if (_Street > 0 && n.y > .85)
                 {
-                    half rut = 1 - smoothstep(.04,.39,abs(abs(p.x)-.92));
+                    // Accentuate wheel tracks on the original straight section.
+                    half rut = (1 - smoothstep(.04,.39,abs(abs(p.x)-.92))) * (1 - smoothstep(8, 10, p.z));
                     float pool = .69*Basin(p.xz*float2(1.17,.66)+2.33)
                         + .22*Basin(p.xz*3.21) + .16*arm.r - .08*arm.g;
                     wet = _Street * smoothstep(.555,.69,pool+.095*rut+.084*damp);
-                    stone.albedo *= 1 - .38*wet - .07*rut;
-                    stone.normalTS.xy *= 1 - .89*wet;
-                    stone.smoothness = lerp(clamp(stone.smoothness,.31,.68),.963h,wet);
+                    stone.albedo *= 1 - .30*wet - .065*rut;
+                    stone.normalTS.xy *= 1 - .80*wet;
+                    stone.smoothness = lerp(clamp(stone.smoothness,.30,.61),.89h,wet);
                 }
             }
         ENDHLSL
 
         Pass
         {
+            Name "ForwardLit"
             Tags { "LightMode"="UniversalForwardOnly" }
             HLSLPROGRAM
             #pragma target 3.5
@@ -100,18 +130,18 @@ Shader "DetectiveCity/BellWeatherStone"
             {
                 float3 u, v;
                 half wet;
-                StoneSurface(p, n, stone, u, v, wet);
+                BellSurface(p, n, stone, u, v, wet);
                 if (wet > 0)
                 {
                     float3 view = SafeNormalize(GetWorldSpaceViewDir(p));
                     float3 water = normalize(n + float3(stone.normalTS.x,0,stone.normalTS.y)*.38);
                     float3 ray = reflect(-view,water);
                     half fresnel = pow(1 - saturate(dot(view,water)),4);
-                    half3 sky = half3(.35,.42,.52) * smoothstep(.2,1,ray.y - abs(ray.x)*1.9 + .6);
+                    half3 sky = half3(.32,.36,.44) * smoothstep(.2,1,ray.y - abs(ray.x)*1.9 + .6);
                     half3 fire = Glint(p,ray,float3(-4.08,3.6,4.97))
                                + Glint(p,ray,float3(4,2.36,-.45)) + Glint(p,ray,float3(4,2.36,4.4))
                                + Glint(p,ray,float3(5,4.01,6));
-                    stone.emission += wet * ((.06 + fresnel*.53)*sky + .83*fire);
+                    stone.emission += wet * ((.04 + fresnel*.44)*sky + .65*fire);
                 }
                 float3 detail = u*stone.normalTS.x + v*stone.normalTS.y;
                 float3 bitangent = cross(n,tangent.xyz)*tangent.w;
@@ -165,7 +195,7 @@ Shader "DetectiveCity/BellWeatherStone"
                 SurfaceData stone;
                 float3 u, v;
                 half wet;
-                StoneSurface(i.positionWS, normalize(i.normalWS), stone, u, v, wet);
+                BellSurface(i.positionWS, normalize(i.normalWS), stone, u, v, wet);
                 MetaInput bounce = (MetaInput)0;
                 bounce.Albedo = stone.albedo;
                 // Sky and gaslight glints depend on the viewer and must never emit baked light.

@@ -11,13 +11,17 @@ namespace DetectiveCity
     // Optional visual sample only. Synchronous readback and encoding are outside the smoke route.
     internal static class BellWalk
     {
-        const int Width = 1920, Height = 1080, Rate = 30, Frames = 9 * Rate;
+        const int Width = 1920, Height = 1080, Rate = 30;
+        const int Delivery = 13 * Rate / 2, Frames = Delivery + 9 * Rate;
 
         internal static void Record(BellStreet street, string path)
         {
             street.Create();
             street.Walker.AutoDrive = true;
             var camera = street.View;
+            var horse = BellCarriage.HorseRenderer(street);
+            var anchor = horse.transform;
+            var centre = anchor.InverseTransformPoint(horse.bounds.center);
             using var poses = new Poses(street);
             var target = new RenderTexture(Width, Height, 24);
             var image = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
@@ -36,15 +40,27 @@ namespace DetectiveCity
                     float yaw = camera.transform.eulerAngles.y;
                     for (int i = 0; i < Frames; i++)
                     {
-                        float t = i / (float)Rate;
+                        float t = (i - Delivery) / (float)Rate;
                         float look = -4 + 4 * Ease(t, 0, 1) + 64 * (Ease(t, 2.4f, 4.1f) - Ease(t, 4.5f, 5.9f));
-                        float speed = Ease(t, .2f, .6f) * (1 - Ease(t, 3.35f, 3.8f) +
-                            Ease(t, 4.85f, 5.4f) - Ease(t, 8.5f, 8.95f));
+                        bool jog = t >= 5.9f && t < 7.9f;
+                        float speed = Ease(t, .2f, .6f) * (1 - Ease(t, 3.35f, 3.8f));
+                        // Symmetric ramps cover 1.705 s at full jog speed, or 6.48 m.
+                        if (jog) speed = Ease(t, 5.9f, 6.195f) - Ease(t, 7.605f, 7.9f);
                         float heading = 17 * (1 - Ease(t, 3.8f, 4.8f)) - 9 * Ease(t, 4.8f, 5.6f);
                         float angle = (heading - look) * Mathf.Deg2Rad;
                         var move = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * speed;
-                        street.Drive(move, Mathf.DeltaAngle(yaw, look), 1f / Rate);
+                        street.Drive(move, Mathf.DeltaAngle(yaw, look), 1f / Rate, jog);
                         yaw = look;
+                        if (i < Delivery)
+                        {
+                            // The source skin is disabled for recording. Track its moving parent.
+                            var focus = anchor.TransformPoint(centre);
+                            focus.y = 1.06f;
+                            camera.transform.position = focus + new Vector3(4.88f,.58f,.64f);
+                            camera.transform.LookAt(focus + Vector3.forward*1.1f);
+                        }
+                        else if (i == Delivery && !BellCarriage.IsSettled(street))
+                            throw new InvalidOperationException("Delivery still moving at start of walk.");
                         poses.Refresh();
                         camera.Render();
                         RenderTexture.active = target;
@@ -96,7 +112,14 @@ namespace DetectiveCity
 
             public void Refresh()
             {
-                foreach (var item in skins) item.source.BakeMesh(item.mesh);
+                foreach (var item in skins)
+                {
+                    item.source.BakeMesh(item.mesh);
+                    // A newly created mesh has empty bounds at the actor's feet. In a
+                    // close-up the feet can be outside the frustum while the face fills it.
+                    item.mesh.RecalculateBounds();
+                    item.copy.localBounds = item.mesh.bounds;
+                }
                 Physics.SyncTransforms();
             }
 

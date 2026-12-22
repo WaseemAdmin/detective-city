@@ -8,7 +8,8 @@ namespace DetectiveCity
     internal sealed class BellCarriageClyde
     {
         public SkinnedMeshRenderer Skin { get; }
-        readonly Transform frame, ribs, neck, poll, tail, nearEar, farEar;
+        readonly Transform frame, body, ribs, neck, poll, tail, nearEar, farEar;
+        readonly BellCarriageLeg[] legs = new BellCarriageLeg[4];
         readonly BellCarriageHarness harness;
         float phase;
         bool reported;
@@ -20,16 +21,20 @@ namespace DetectiveCity
                 throw new InvalidOperationException("The BellClyde freight mesh must be readable.");
             var mesh = UnityEngine.Object.Instantiate(source);
             street.Own(mesh);
-            mesh.name = "Clydesdale | weighted delivery idle";
+            mesh.name = "Clydesdale | working draft";
             var points = Orient(mesh);
             frame = Joint(team, "Clydesdale", Vector3.zero);
-            ribs = Joint(frame, "Barrel", new(0, 1.27f, .18f));
-            neck = Joint(frame, "Neck", new(0, 1.71f, -.35f));
+            body = Joint(frame, "Weight transfer", Vector3.zero);
+            ribs = Joint(body, "Barrel", new(0, 1.27f, .18f));
+            neck = Joint(body, "Neck", new(0, 1.71f, -.35f));
             poll = Joint(neck, "Poll", new(0, 2.035f, -.873f));
-            tail = Joint(frame, "Dock", new(0, 1.45f, 1.15f));
+            tail = Joint(body, "Dock", new(0, 1.45f, 1.15f));
             nearEar = Joint(poll, "Ear near", new(.095f, 2.18f, -.933f));
             farEar = Joint(poll, "Ear far", new(-.095f, 2.18f, -.933f));
-            Transform[] bones = { frame, ribs, neck, poll, tail, nearEar, farEar };
+            Transform[] torso = { frame, ribs, neck, poll, tail, nearEar, farEar, body };
+            var bones = new Transform[BellCarriageLeg.Start + legs.Length * BellCarriageLeg.Count];
+            torso.CopyTo(bones, 0);
+            for (int i = 0; i < legs.Length; i++) legs[i] = new BellCarriageLeg(i, frame, bones);
             var bind = new Matrix4x4[bones.Length];
             for (int i = 0; i < bones.Length; i++)
                 bind[i] = bones[i].worldToLocalMatrix * frame.localToWorldMatrix;
@@ -42,10 +47,11 @@ namespace DetectiveCity
             Skin.sharedMaterial = street.HorseCoat;
             Skin.quality = SkinQuality.Bone4;
             var bounds = mesh.bounds;
-            bounds.Expand(new Vector3(.45f, .36f, .3f));
+            bounds.Expand(new Vector3(.5f, .36f, .94f));
             Skin.localBounds = bounds;
-            harness = new BellCarriageHarness(street, finish, frame, poll, frame, frame, true);
+            harness = new BellCarriageHarness(street, finish, frame, poll, body, body, true);
             new BellCarriageEyes().Fit(street, frame, poll);
+            new BellCarriageHair().Fit(street, Skin, bones, bind);
         }
 
         Transform Joint(Transform parent, string name, Vector3 pivot)
@@ -71,14 +77,30 @@ namespace DetectiveCity
             Quaternion facing = ears > 0 ? Quaternion.Euler(0, 180, 0) : Quaternion.identity;
             for (int i = 0; i < points.Length; i++)
                 points[i] = facing * (points[i] - origin) * scale;
-            mesh.vertices = points;
             var normals = mesh.normals;
-            for (int i = 0; i < normals.Length; i++) normals[i] = facing * normals[i];
+            for (int i = 0; i < points.Length; i++)
+            {
+                var p = points[i];
+                float bulge = Muscle(p);
+                points[i].x += bulge;
+                if (i >= normals.Length) continue;
+                var n = facing * normals[i];
+                // Preserve the supplier's smooth normals across UV seams.
+                if (bulge != 0)
+                {
+                    var slope = new Vector3(Muscle(p + Vector3.right * .002f) - bulge,
+                        Muscle(p + Vector3.up * .002f) - bulge, Muscle(p + Vector3.forward * .002f) - bulge);
+                    n = (n - slope * (n.x / (.002f + slope.x))).normalized;
+                }
+                normals[i] = n;
+            }
+            mesh.vertices = points;
             mesh.normals = normals;
             var tangents = mesh.tangents;
             for (int i = 0; i < tangents.Length; i++)
             {
                 Vector3 t = facing * (Vector3)tangents[i];
+                if (i < normals.Length) t = Vector3.ProjectOnPlane(t, normals[i]).normalized;
                 tangents[i] = new(t.x, t.y, t.z, tangents[i].w);
             }
             mesh.tangents = tangents;
@@ -88,15 +110,34 @@ namespace DetectiveCity
 
         static float Ramp(float a, float b, float v) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, v));
 
-        static BoneWeight Weight(Vector3 p)
+        static float Muscle(Vector3 p)
+        {
+            if (p.y < .57f || p.y > 1.75f || Mathf.Abs(p.x) < .11f) return 0;
+            float Mass(float z, float y, float width, float height, float lean)
+            {
+                float v = (p.y - y) / height, u = (p.z - z - lean * v) / width;
+                float falloff = Mathf.Max(0, 1 - u * u - v * v);
+                return falloff * falloff;
+            }
+            float shoulder = .032f * Mass(-.297f, 1.23f, .19f, .47f, .119f)
+                + .018f * Mass(-.215f, .86f, .12f, .29f, .032f);
+            float quarters = .036f * Mass(.798f, 1.355f, .265f, .39f, .094f)
+                + .025f * Mass(.813f, .98f, .166f, .36f, -.13f);
+            return Mathf.Sign(p.x) * Ramp(.11f, .275f, Mathf.Abs(p.x)) * (shoulder + quarters);
+        }
+
+        internal static BoneWeight Weight(Vector3 p)
         {
             float forward = -p.z;
             float lift = Ramp(1.42f, 1.82f, p.y);
             float bend = lift * Ramp(.3f, .76f, forward);
             float skull = Ramp(.734f, .903f, forward) * Ramp(1.45f, 1.63f, p.y);
             float ear = Ramp(2.18f, 2.30f, p.y);
-            float dock = Ramp(1.074f, 1.192f, p.z) * (1 - Ramp(1.11f, 1.47f, p.y));
-            float breath = Ramp(.87f, 1.16f, p.y) * (1 - Ramp(1.43f, 1.69f, p.y))
+            // Below the breeching the tail passes between, and very close to, both hocks.
+            bool switchHair = p.z > 1.08f && Mathf.Abs(p.x) < .129f;
+            if (p.y < 1.34f && !switchHair) return Ordered(BellCarriageLeg.Weights(p));
+            float dock = (switchHair ? 1 : Ramp(1.09f, 1.19f, p.z)) * (1 - Ramp(1.11f, 1.47f, p.y));
+            float breath = Ramp(1.34f, 1.42f, p.y) * (1 - Ramp(1.43f, 1.69f, p.y))
                 * (1 - Ramp(.26f, .57f, Mathf.Abs(p.z - .166f)));
             if (skull > 0 || bend > 0)
             {
@@ -105,13 +146,13 @@ namespace DetectiveCity
                     boneIndex0 = 3, weight0 = skull * (1 - ear),
                     boneIndex1 = 2, weight1 = bend * (1 - skull),
                     boneIndex2 = p.x > 0 ? 5 : 6, weight2 = skull * ear,
-                    boneIndex3 = 0, weight3 = fixedPart
+                    boneIndex3 = 7, weight3 = fixedPart
                 };
                 return Ordered(w);
             }
             float moving = Mathf.Max(dock, breath);
             return Ordered(new BoneWeight { boneIndex0 = dock > breath ? 4 : 1, weight0 = moving,
-                boneIndex1 = 0, weight1 = 1 - moving });
+                boneIndex1 = 7, weight1 = 1 - moving });
         }
 
         // Unity expects descending influences, including vertices at blend boundaries.
@@ -132,20 +173,57 @@ namespace DetectiveCity
             };
         }
 
-        public void Sample(float dt)
+        public string Evidence
+        {
+            get
+            {
+                float drift = 0, lift = 0;
+                int landings = 0;
+                foreach (var leg in legs)
+                {
+                    drift = Mathf.Max(drift, leg.Drift);
+                    lift = Mathf.Max(lift, leg.Lift);
+                    landings += leg.Landings;
+                }
+                return $"landings={landings} peak sole lift={lift * 1000:F1} mm max stance drift={drift * 1000:F3} mm";
+            }
+        }
+
+        public void Contact(int index, out Vector3 position, out Vector3 forward, out float strength)
+        {
+            var local = frame.InverseTransformPoint(legs[index].Contact);
+            strength = 1 - Ramp(.005f, .15f, local.y);
+            local.y = 0;
+            position = frame.TransformPoint(local);
+            forward = -frame.forward;
+        }
+
+        public void Step(float dt, float t, float distance, float load, float angle)
+        {
+            float sway = -.026f * Mathf.Sin(angle + .35f) * load;
+            float pulse = Mathf.Cos(2 * angle) * load;
+            body.localPosition = new(sway, .015f * pulse - .013f * load, -.022f * load);
+            for (int i = 0; i < legs.Length; i++)
+                legs[i].Pose(t, distance, body.localPosition);
+            Idle(dt, load, pulse);
+        }
+
+        public void Idle(float dt, float load = 0, float pulse = 0)
         {
             phase = Mathf.Repeat(phase + Mathf.Max(0, dt), 12f);
             float breath = Mathf.Sin(phase * Mathf.PI * .5f);
             float dip = Pulse(phase, 0, 2.25f) + .62f * Pulse(phase, 6.25f, 9f);
             float turn = Mathf.Sin(phase * Mathf.PI / 3f);
             ribs.localScale = new(1 + .019f * breath, 1 + .009f * breath, 1);
-            neck.localRotation = Quaternion.Euler(-6.2f * dip + .7f * breath, -3.1f * turn, 0);
-            poll.localRotation = Quaternion.Euler(-5f * dip, -2f * turn, 1.5f * turn);
+            neck.localRotation = Quaternion.Euler(-6.2f * dip + .7f * breath - 4 * load - 2.6f * pulse,
+                -3.1f * turn + body.localPosition.x * 72, 0);
+            poll.localRotation = Quaternion.Euler(-5f * dip + 1.7f * pulse, -2f * turn, 1.5f * turn);
             nearEar.localRotation = Quaternion.Euler(0, 0, -17f * Pulse(phase, .75f, 1.36f));
             farEar.localRotation = Quaternion.Euler(11f * Pulse(phase, 5f, 5.7f), 0, 0);
             float swish = Pulse(phase, 2.4f, 3.6f) - .7f * Pulse(phase, 3.2f, 4.5f);
-            tail.localRotation = Quaternion.Euler(-3f * Mathf.Abs(swish), 0, 11f * swish + 1.4f * turn);
-            harness.Sample();
+            tail.localRotation = Quaternion.Euler(-3f * Mathf.Abs(swish) - 10 * load, 0,
+                11f * swish * (1 - .8f * load) + 1.4f * turn - body.localPosition.x * 56);
+            harness.Sample(load);
             if (!reported && phase >= .18f)
             {
                 reported = true;

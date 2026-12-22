@@ -9,6 +9,7 @@ namespace DetectiveCity
         GameObject horse;
         Renderer horseSkin;
         BellCarriageClyde freight;
+        BellCarriagePull pull;
         AnimationClip idle;
         Transform mount;
         BellCarriageHarness harness;
@@ -26,8 +27,7 @@ namespace DetectiveCity
                 throw new InvalidOperationException("Clockmaker Street requires the horse and coat.");
 
             var team = Child(street.transform, "Castle Market delivery");
-            team.localPosition = new(-2.32f, 0, 1.2f);
-            team.localRotation = Quaternion.Euler(0, 7, 0);
+            team.localPosition = new(-2.02f, 0, 1.2f);
             var finish = new BellCarriageFinish(street);
             var carriage = street.gameObject.AddComponent<BellCarriage>();
             if (street.Horse.GetComponentInChildren<MeshFilter>(true) && !street.HorseIdle)
@@ -35,11 +35,24 @@ namespace DetectiveCity
                 carriage.freight = new BellCarriageClyde(street, team, finish);
                 carriage.horseSkin = carriage.freight.Skin;
             }
-            else carriage.Bind(street, team, finish);
-            new BellCarriageCart(finish).Build(street, team);
+            else
+            {
+                team.localPosition = new(-2.32f, 0, 1.2f);
+                team.localRotation = Quaternion.Euler(0, 7, 0);
+                carriage.Bind(street, team, finish);
+            }
+            var cart = new BellCarriageCart(finish);
+            cart.Build(street, team);
+            if (carriage.freight != null)
+            {
+                var body = team.gameObject.AddComponent<Rigidbody>();
+                body.isKinematic = true;
+                body.useGravity = false;
+                carriage.pull = new BellCarriagePull(street, team, cart, carriage.freight);
+            }
 
             // The horse and cart share one draw line between the left kerb and the centreline.
-            Obstacle(team, new(0, .85f, .28f), new(1.02f, 1.68f, 2.04f));
+            Obstacle(team, new(0, .85f, .28f), new(1.08f, 1.68f, 2.38f));
             Obstacle(team, new(0, 1.72f, -.96f), new(.54f, 1.18f, .84f));
             Obstacle(team, new(0, .82f, 1.59f), new(1.18f, .49f, .75f));
             carriage.Pose(0);
@@ -53,6 +66,21 @@ namespace DetectiveCity
 
         public static Renderer HorseRenderer(BellStreet street) =>
             street.TryGetComponent<BellCarriage>(out var carriage) ? carriage.horseSkin : null;
+
+        public static bool IsSettled(BellStreet street) =>
+            street.TryGetComponent<BellCarriage>(out var carriage) &&
+            (carriage.pull == null || carriage.pull.Settled);
+
+        public static bool TryGetHoofContact(BellStreet street, int index, out Vector3 position,
+            out Vector3 forward, out float strength)
+        {
+            position = forward = default;
+            strength = 0;
+            if ((uint)index >= 4 || !street || !street.TryGetComponent<BellCarriage>(out var carriage)
+                || carriage.pull == null) return false;
+            carriage.freight.Contact(index, out position, out forward, out strength);
+            return true;
+        }
 
         internal static void Obstacle(Transform parent, Vector3 centre, Vector3 size)
         {
@@ -124,7 +152,7 @@ namespace DetectiveCity
         {
             if (freight != null)
             {
-                freight.Sample(dt);
+                pull.Sample(dt);
                 return;
             }
             elapsed = Mathf.Repeat(elapsed + Mathf.Max(0, dt), idle.length);

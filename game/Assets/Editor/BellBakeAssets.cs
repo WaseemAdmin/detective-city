@@ -38,7 +38,12 @@ namespace DetectiveCity
             foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(SaveMaterial).ToArray();
 
-            if (RenderSettings.skybox) RenderSettings.skybox = SaveMaterial(RenderSettings.skybox, false);
+            if (RenderSettings.skybox)
+            {
+                Material sky = SaveMaterial(RenderSettings.skybox, false);
+                RenderSettings.skybox = sky;
+                street.Dawn = (Texture2D)sky.GetTexture("_MainTex");
+            }
 
             using var serializedStreet = new SerializedObject(street);
             SerializedProperty terraceIron = TerraceIronProperty(serializedStreet);

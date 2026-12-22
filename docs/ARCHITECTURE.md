@@ -1,5 +1,31 @@
 # Architecture
 
+## Clockmaker Street · DC-009
+
+The [street plan](Edinburgh/Plan009.md) keeps the same playable area. The evidence for the new build lives in the [verification record](Edinburgh/Performance009.md). The implementation separates the street survey, static geometry and animated inhabitants so that changing a shopfront does not change the detective's controller.
+
+### Street and materials
+
+* `BellStreet.Offset` shifts the centreline up to 3.85 m to the right and eases the bend back toward the tower. `Height` integrates successive grades. `Map` removes the previous uniform slope from authored positions before applying the new survey. `BellGeometry`, the ironwork, lights and performance route use the same coordinates. Keeping the original longitudinal positions preserves the side passages and the space for the cart.
+* `BuildStatic` creates the block once. `BellArchitectureFacade` incorporates selected building meshes, `BellArchitectureHouses` shapes the skyline, and `BellArchitectureShops` and `BellArchitectureMarket` assemble the ground floor and produce display. `BellArchitectureInstances` groups repeated ironwork separately. The block combines imported parts with procedural joinery and masonry.
+* `BellStudy.Prepare` resolves the textures. `BellBlock` supplies the surface shaders with material maps. `BellBakeSurfaceChecks` checks import colour space, normal orientation, mip streaming, shader bindings and the scale of the packed surfaces. Missing or mismatched materials should stop packaging. See the [scan manifest](Edinburgh/Scans009.md).
+
+### Actors and motion
+
+* `BellTailor.Outfit` adapts the shared character. `BellTailorPortrait` samples head vertices to vary proportions and place residents' facial hair. The detective keeps the original brows, hair and stubble because the additional strips looked angular in close-up. `BellTailorPattern` and `BellTailorCloth` define the silhouette and fabric. `BellTailorMotion.Sample` reads travel and turning after the main gait to move the split coat and bag. The movement clip and collision controller retain responsibility for foot travel and player input.
+* `BellResidents` sets the routines. `BellResidentsActor.Pose` samples the walk by distance, applies posture and directs the reaching arm. `BellResidentsMarket.Serve` coordinates a seller, a customer and one apple over a repeating 12-second interval. This interaction does not change inventory or case progress.
+* `BellCarriage.Build` connects the Clydesdale and cart to a common kinematic root. `BellCarriagePull` ramps the delivery speed and reduces it when the player obstructs the path. `BellCarriageLeg` places the feet in staggered phases. `BellCarriageClyde` poses the weighted body, `BellCarriageHair` adds hair geometry, and the harness follows the load. `Roll` converts distance into separate axle rotations. `TryGetHoofContact` supplies the contact shadows with moving hoof positions. The Arabian remains a separate asset.
+
+### Lighting and persistence
+
+`BellWeatherLights` places the sun, lamp spill and probes. `BellWeatherSky` generates the overcast panorama. `BellBakeAssets` persists the panorama with its material so the saved scene can reload independently. `BellWeather` attaches a volume to the street camera at runtime in both paths. The neutral tone curve, +0.10 exposure, reduced contrast and saturation, cooler midtones and slightly warmer highlights aim to separate the dark coats from the shop interiors. The rain, smoke and lamp halos share a clock in `BellWeatherVeil`. `BellWeatherContacts` follows boots and hooves at ground level.
+
+The ten new maps support streaming at import. The Windows build makes streaming copies of the thirteen earlier textures for this scene. That keeps the other street studies' source import settings intact. The Editor's 10/23 source count and the dedicated player's 23-map requirement describe different stages of the pipeline.
+
+### Test boundaries
+
+`BellStudy.Capture` moves the controller between landmarks and checks the sightline, grade, return and side passages. `BellWalk.Poses` samples skinned meshes for manual Editor rendering. An Editor frame sequence shows choreography at a chosen sample rate. Measure throughput separately with `BellPerformanceRoute` in a freshly built Windows player. Verify close-ups visually because a passing route does not imply that the right actors are in the frame.
+
 ## Clockmaker Street · DC-008
 
 The Edinburgh study has two entry points. `BellStudy.Prepare` loads its assets and prepares an empty scene. **Play Clockmaker Street** builds the street in memory for rapid visual iteration. **Build Clockmaker Street Windows** serializes the static environment and generates lighting and visibility data before packaging a dedicated Windows player. The temporary Editor scene does not inherit that bake. The Web investigation and harbour study retain their own entry points.

@@ -16,7 +16,7 @@ namespace DetectiveCity
         public Material[] Wardrobe;
         public Texture2D[] Scans;
         public Texture2D Dawn;
-        public MeshFilter Cornice;
+        public MeshFilter[] Facade;
         public Transform StaticRoot;
         public Material TerraceIron;
         [SerializeField] Light daylight;
@@ -33,6 +33,18 @@ namespace DetectiveCity
 
         public void Own(Object asset) => generated.Add(asset);
 
+        // Keep longitudinal distances in survey coordinates so both closes stay at their old Z.
+        public static float Offset(float z) =>
+            3.85f * Mathf.SmoothStep(0, 1, (z - 10) / 17) - 1.65f * Mathf.SmoothStep(0, 1, (z - 27) / 19);
+
+        public static float Height(float z) =>
+            .075f * Mathf.Clamp(z - 6, 0, 4) + .11f * Mathf.Clamp(z - 10, 0, 8)
+            + .043f * Mathf.Clamp(z - 18, 0, 8) + .102f * Mathf.Clamp(z - 26, 0, 8)
+            + .045f * Mathf.Clamp(z - 34, 0, 8) + .075f * Mathf.Clamp(z - 42, 0, 4);
+
+        public static Vector3 Map(Vector3 p) =>
+            new(p.x + Offset(p.z), p.y + Height(p.z) - .075f * Mathf.Max(0, p.z - 6), p.z);
+
         void Awake() => Create();
 
         public Transform BuildStatic()
@@ -42,11 +54,10 @@ namespace DetectiveCity
             Own(TerraceIron);
             StaticRoot = new GameObject("Clockmaker Street - built fabric").transform;
             StaticRoot.SetParent(transform, false);
-            var geometry = new BellGeometry(StaticRoot, generated);
+            var geometry = new BellGeometry(StaticRoot, generated, true);
             var block = new BellBlock(geometry, Scans, generated);
-            block.Build(StaticRoot);
-            block.TerraceGable(StaticRoot, Cornice);
-            Cornice = null; // The finished scene only needs the trim mesh, not the whole kit.
+            block.Build(StaticRoot, Facade);
+            Facade = null; // The saved scene retains only the selected mesh assets.
             geometry.Finish();
             daylight = BellWeatherLights.Build(StaticRoot);
             LightStreet(freshBuild: true);
@@ -72,57 +83,8 @@ namespace DetectiveCity
             // RenderSettings addresses the active scene, even for an additively loaded root.
             if (gameObject.scene != SceneManager.GetActiveScene()) return;
             previousLighting ??= new PreviousLighting();
-            // A new scene can already have a default sky and select our directional light.
-            // Create the panorama before baking and reuse the persisted material on reload.
-            if (freshBuild || !RenderSettings.skybox)
-                RenderSettings.skybox = DawnSky();
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color32(178, 193, 228, 255);
-            RenderSettings.ambientEquatorColor = new Color32(132, 142, 166, 255);
-            RenderSettings.ambientGroundColor = new Color32(92, 83, 79, 255);
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogStartDistance = 9;
-            RenderSettings.fogEndDistance = 101;
-            RenderSettings.fogColor = new Color32(174, 185, 207, 255);
+            BellWeatherLights.ApplyAtmosphere(this, freshBuild || !RenderSettings.skybox);
             RenderSettings.sun = daylight;
-        }
-
-        Material DawnSky()
-        {
-            // Tile soft cloud bands around the horizon without importing a sky texture.
-            const int width = 512, height = 256;
-            var sky = new Material(Shader.Find("Skybox/Panoramic")) { name = "Edinburgh dawn" };
-            generated.Add(sky);
-            if (Dawn)
-            {
-                sky.SetTexture("_MainTex", Dawn);
-                sky.SetFloat("_Exposure", .82f);
-                return sky;
-            }
-            var panorama = new Texture2D(width, height, TextureFormat.RGB24, false);
-            generated.Add(panorama);
-            var pixels = new Color32[width * height];
-            for (int y = 0; y < height; y++)
-            {
-                float elevation = ((y + .5f) / height - .5f) * 180;
-                float blend = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(7, 29, elevation));
-                var gradient = Color.Lerp(new Color32(245, 205, 181, 255),
-                    new Color32(132, 151, 185, 255), blend);
-                for (int x = 0; x < width; x++)
-                {
-                    float a = x * 2 * Mathf.PI / width;
-                    float u = 17 + 7 * Mathf.Cos(a), v = 13 + 7 * Mathf.Sin(a);
-                    float band = Mathf.PerlinNoise(u, v + elevation * .21f);
-                    float detail = Mathf.PerlinNoise(3 * u, 3 * v + elevation * .63f);
-                    float cloud = Mathf.SmoothStep(0, .68f, band + detail * .36f - .18f);
-                    pixels[y * width + x] = Color.Lerp(gradient, new Color32(164, 172, 190, 255), cloud);
-                }
-            }
-            panorama.SetPixels32(pixels);
-            panorama.Apply(false, true);
-            sky.SetTexture("_MainTex", panorama);
-            return sky;
         }
 
         void Spawn()
@@ -165,10 +127,14 @@ namespace DetectiveCity
         }
 
         // Edit-mode captures have no player loop to advance the gait.
-        public void Drive(Vector2 direction, float yaw, float dt)
+        public void Drive(Vector2 direction, float yaw, float dt, bool jog = false)
         {
-            Walker.Step(direction, yaw, 0, false, dt);
-            if (!Application.isPlaying) gait.SampleTravel(dt);
+            Walker.Step(direction, yaw, 0, jog, dt);
+            if (!Application.isPlaying)
+            {
+                gait.SampleTravel(dt);
+                BellTailor.AfterGait(this, dt);
+            }
             SampleWorld(dt);
         }
 
@@ -190,6 +156,7 @@ namespace DetectiveCity
         {
             if (!Walker || Walker.AutoDrive) return;
             var p = Walker.transform.position;
+            p.x -= Offset(p.z);
             string label = p.x < -4 && Mathf.Abs(p.z - 18) < 4 ? "C    Old Town Alleys   /   Study boundary" :
                 p.x > 4 && Mathf.Abs(p.z - 34) < 4 ? "B    Castle Market   /   Study boundary" :
                 p.x > 2.5f && Mathf.Abs(p.z - 2) < 4 ? "The clockmaker's shop" : null;

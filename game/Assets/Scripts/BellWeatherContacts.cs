@@ -9,16 +9,19 @@ namespace DetectiveCity
     internal sealed class BellWeatherContacts
     {
         readonly Transform street;
+        readonly BellStreet owner;
         readonly List<(Transform ankle, Transform toe, float scale)> boots = new();
         readonly Mesh mesh = new() { name = "Boot and hoof shadows" };
         readonly Vector3[] vertices;
 
         public BellWeatherContacts(BellStreet owner)
         {
+            this.owner = owner;
             street = owner.transform;
             owner.Own(mesh);
-            foreach (var role in new[] { BellOutfit.Constable, BellOutfit.Bookseller, BellOutfit.Clerk, BellOutfit.Courier })
+            foreach (BellOutfit role in Enum.GetValues(typeof(BellOutfit)))
             {
+                if (role == BellOutfit.Detective) continue;
                 var root = street.Find(role.ToString());
                 if (!root) continue;
                 var bones = root.GetComponentsInChildren<Transform>();
@@ -43,7 +46,8 @@ namespace DetectiveCity
                 indices[i*6+2] = indices[i*6+4] = n+2;
                 indices[i*6+5] = n+3;
             }
-            PlaceHooves(BellCarriage.HorseRenderer(owner) as SkinnedMeshRenderer);
+            if (!BellCarriage.TryGetHoofContact(owner, 0, out _, out _, out _))
+                PlaceHooves(BellCarriage.HorseRenderer(owner) as SkinnedMeshRenderer);
             mesh.MarkDynamic();
             Sample();
             mesh.uv = uv;
@@ -59,7 +63,7 @@ namespace DetectiveCity
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
         }
 
-        // Both horse rigs plant the same four treads throughout the parked idle.
+        // The optional Arabian remains parked. Bake its four stance locations once.
         void PlaceHooves(SkinnedMeshRenderer skin)
         {
             if (!skin) return;
@@ -83,7 +87,7 @@ namespace DetectiveCity
                 for (int i = 0; i < 4; i++)
                 {
                     if (hits[i] == 0) continue;
-                    Vector3 p = team.localPosition + team.localRotation * (sum[i] / hits[i]);
+                    Vector3 p = street.InverseTransformPoint(team.TransformPoint(sum[i] / hits[i]));
                     Patch(boots.Count + i, p, team.localRotation * Vector3.forward, .19f, .22f, false);
                 }
             }
@@ -107,10 +111,19 @@ namespace DetectiveCity
                 }
                 var a = local.MultiplyPoint3x4(ankle.position);
                 var b = local.MultiplyPoint3x4(toe.position);
-                float lift = Mathf.Min(a.y - .131f*scale - BellResidents.Paving(a.z),
-                    b.y - .045f*scale - BellResidents.Paving(b.z));
+                float lift = Mathf.Min(a.y - .131f*scale - BellStreet.Height(a.z) - .12f,
+                    b.y - .045f*scale - BellStreet.Height(b.z) - .12f);
                 float size = scale * Mathf.Clamp01(1 - lift / .16f);
                 Patch(i, Vector3.Lerp(a, b, .55f), b-a, .17f*size, .28f*size, true);
+            }
+
+            for (int i = 0; i < 4; i++)
+            {
+                if (!BellCarriage.TryGetHoofContact(owner, i, out Vector3 position, out Vector3 forward, out float strength))
+                    continue;
+                float size = Mathf.Clamp01(strength);
+                Patch(boots.Count + i, local.MultiplyPoint3x4(position), local.MultiplyVector(forward),
+                    .20f * size, .24f * size, false);
             }
             mesh.SetVertices(vertices);
             mesh.RecalculateBounds();
@@ -119,12 +132,13 @@ namespace DetectiveCity
         void Patch(int index, Vector3 centre, Vector3 forward, float width, float length, bool pavement)
         {
             forward.y = 0;
+            if (forward.sqrMagnitude < .0001f) forward = Vector3.forward;
             forward.Normalize();
             var side = Vector3.Cross(Vector3.up, forward) * width;
             for (int k = 0; k < 4; k++)
             {
                 var p = centre + (k < 2 ? -side : side) + forward * (k == 1 || k == 2 ? length : -length);
-                p.y = .004f + (pavement ? BellResidents.Paving(p.z) : 0);
+                p.y = BellStreet.Height(p.z) + (pavement ? .12f : 0) + .006f;
                 vertices[index*4+k] = p;
             }
         }

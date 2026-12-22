@@ -39,7 +39,7 @@ namespace DetectiveCity
             {
                 float z = 6 + 2 * panel + bar / 6f;
                 matrices[i++] = street.transform.localToWorldMatrix *
-                    Matrix4x4.Translate(new Vector3(5, 2.41f + .075f * (z - 6), z));
+                    Matrix4x4.Translate(new Vector3(5 + BellStreet.Offset(z), 2.41f + BellStreet.Height(z), z));
             }
 
             // Synchronous Editor captures can render hundreds of times in a single frame.
@@ -73,7 +73,7 @@ namespace DetectiveCity
             var draw = new RenderParams(useBatch ? iron : ordinary)
             {
                 camera = street.View, shadowCastingMode = ShadowCastingMode.On,
-                worldBounds = new Bounds(street.transform.TransformPoint(5, 3.63f, 14), new Vector3(.3f, 2.7f, 16.3f)),
+                worldBounds = new Bounds(street.transform.TransformPoint(6.6f, 3.7f, 14), new Vector3(3.6f, 3f, 16.3f)),
                 receiveShadows = true, lightProbeUsage = LightProbeUsage.Off
             };
             if (useBatch)

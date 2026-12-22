@@ -31,6 +31,7 @@ namespace DetectiveCity
             RequireBellPanorama(street, "after BuildStatic", false);
             new BellBakeAssets(folder).SaveStaticAssets(street, root);
             RequireBellPanorama(street, "before baking", true);
+            BellBakeSurfaceChecks.Validate(street, false);
             MarkStatic(root);
             var volume = new GameObject("Bell street occlusion view volume").AddComponent<OcclusionArea>();
             volume.transform.SetParent(root, false);
@@ -64,6 +65,7 @@ namespace DetectiveCity
             if (!street.StaticRoot || !street.GetComponent<BellPerformance>() || street.Walker)
                 throw new InvalidOperationException($"Missing serialized static root or benchmark on reload of {path}.");
             ValidateRenderingReferences(path, street);
+            BellBakeSurfaceChecks.Validate(street, true);
             MeshRenderer[] renderers = street.StaticRoot.GetComponentsInChildren<MeshRenderer>(true);
             int lightmaps = LightmapSettings.lightmaps.Length;
             int mapped = renderers.Count(renderer => renderer.lightmapIndex >= 0 && renderer.lightmapIndex < lightmaps);
@@ -74,13 +76,10 @@ namespace DetectiveCity
 
             int nativeOcclusionBytes = StaticOcclusionCulling.umbraDataSize;
             long savedOcclusionBytes = ValidateSavedOcclusion(path);
-            int streamed = street.Scans.Count(texture => texture && texture.streamingMipmaps && texture.mipmapCount > 1);
-            if (streamed == 0) throw new InvalidOperationException($"No streamable scan mips on reload of {path}.");
-
             Debug.Log($"BELL saved scene={path} rendererCount={renderers.Length} "
                 + $"lightmaps={lightmaps} mappedRenderers={mapped} probes={probes} "
                 + $"savedOcclusionBytes={savedOcclusionBytes} nativeOcclusionBytes={nativeOcclusionBytes} "
-                + $"streamingScans={streamed}");
+                + $"streamingScans={street.Scans.Length}/{BellBakeSurfaceChecks.ScanCount}");
         }
 
         private static long ValidateSavedOcclusion(string scenePath)
@@ -159,12 +158,14 @@ namespace DetectiveCity
                 throw new InvalidOperationException($"Missing the saved instancing-enabled terrace material on reload of {path}.");
 
             string skyAsset = AssetDatabase.GetAssetPath(sky);
+            string panoramaAsset = AssetDatabase.GetAssetPath(panorama);
             string ironAsset = AssetDatabase.GetAssetPath(iron);
             string[] dependencies = AssetDatabase.GetDependencies(path, false);
-            if (!dependencies.Contains(skyAsset) || !dependencies.Contains(ironAsset))
-                throw new InvalidOperationException($"Missing a Bell rendering material from the direct dependencies of {path}.");
+            if (!dependencies.Contains(skyAsset) || !dependencies.Contains(panoramaAsset)
+                || !dependencies.Contains(ironAsset))
+                throw new InvalidOperationException($"Missing the Bell sky, panorama or terrace material from scene dependencies of {path}.");
             Debug.Log($"BELL saved environment sky={skyAsset} "
-                + $"panorama={AssetDatabase.GetAssetPath(panorama)} sun={sun.name} "
+                + $"panorama={panoramaAsset} sun={sun.name} "
                 + $"ambient={RenderSettings.ambientMode} terraceIron={ironAsset} shader={iron.shader.name}");
         }
 
@@ -175,7 +176,7 @@ namespace DetectiveCity
                 throw new InvalidOperationException($"Expected the Bell panoramic sky {stage}.");
 
             Texture panorama = sky.GetTexture("_MainTex");
-            if (panorama is not Texture2D || !panorama || (street.Dawn && panorama != street.Dawn))
+            if (!street.Dawn || panorama != street.Dawn)
                 throw new InvalidOperationException($"Expected the assigned Bell dawn panorama {stage}.");
             if (persistent && (!EditorUtility.IsPersistent(sky) || !EditorUtility.IsPersistent(panorama)))
                 throw new InvalidOperationException($"The Bell sky material and panorama must be saved assets {stage}.");

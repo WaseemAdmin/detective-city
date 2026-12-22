@@ -2,7 +2,24 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## The Last Bell · Edinburgh 1890 · DC-008
+## The Last Bell · Edinburgh 1890 · DC-009
+
+![A detective follows the wet street past the Clydesdale, bookshop and clockmaker](docs/Edinburgh/Street009.png)
+
+[Watch the delivery, walk and jog](docs/Edinburgh/Walk009.mp4) · [Inspect the detective](docs/Edinburgh/Face009.png) · [Visit the fruit stall](docs/Edinburgh/Stall009.png) · [Follow the bend](docs/Edinburgh/Bend009.png) · [Compare with the concepts](docs/Edinburgh/README.md)
+
+The delivery starts shortly after Play. Watch the [Clydesdale pull the freight cart](docs/Edinburgh/Pull009.png), pass the fruit seller and turn toward the [clockmaker's window](docs/Edinburgh/Shop009.png). The hillside now rises in stages and bends toward the bell tower. The detective's coat and satchel respond to movement. Six residents share a base model and perform scripted routines. The [seven-part plan](docs/Edinburgh/Plan009.md) covers this street only.
+
+Open `game` in Unity 6000.7.1f1. Choose **Detective City → Play Clockmaker Street**, save work if prompted and click the Game view. Use **WASD** to move, **Shift** to jog, the **mouse** to look around, **H** for help and **Esc** to release the cursor. Restart the study to replay the delivery.
+
+This playable visual study uses a mix of imported meshes, custom geometry and [scanned surfaces](docs/StreetAssets.md#clockmaker-street--dc-009). Close-up faces, hair, fruit and shop interiors still show simplified geometry. The Arabian is reserved for riding later. Investigation and free-form dialogue remain separate from this scene. The street stays at its current size for visual review.
+
+The final GTX 1050 offscreen runs averaged **108.38 FPS live** and **98.12 FPS with preview lightmaps** at 1080p Ultra. The live player preserved more foreground detail. Interactive frame rates remain unmeasured.
+
+[Windows measurements](docs/Edinburgh/Performance009.md) · [Implementation walkthrough](docs/ARCHITECTURE.md#clockmaker-street--dc-009)
+
+<details>
+<summary>Previous street study · DC-008</summary>
 
 ![The detective on Clockmaker Street in the Unity Editor](docs/Edinburgh/Street008.png)
 
@@ -17,6 +34,8 @@ The detective wears a fitted coat, bowler and boots. At street level, a booksell
 This is a playable movement and lighting study. The buildings use original modular geometry and scanned surface materials. Residents follow scripted routines and share a character base. The cart stays parked. The investigation, free-form conversation, riding and travel beyond this street remain outside this scene.
 
 Open `game` in Unity 6000.7.1f1. Choose **Detective City → Play Clockmaker Street**. Save work if prompted, then click the Game view. Use **WASD** to move, **Shift** to jog and the **mouse** to look around. Press **Esc** to release the cursor or hold **H** for help. Stop Play Mode to exit. [How the Editor and Windows player differ](docs/ARCHITECTURE.md#clockmaker-street--dc-008).
+
+</details>
 
 <details>
 <summary>Previous street study · DC-007</summary>

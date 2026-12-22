@@ -11,6 +11,7 @@ namespace DetectiveCity
         readonly GameObject actor;
         readonly Transform[] bones;
         readonly Quaternion[] neutral;
+        readonly Quaternion restingHead;
         readonly Vector3 pelvis;
         readonly int[] moving;
         readonly AnimationClip walk;
@@ -33,8 +34,10 @@ namespace DetectiveCity
             bones = tailor.Outfit(actor, role);
             Transform Joint(string id) => Array.Find(bones, b => b.name == id);
             hips = Joint("Hips");
-            spine = Joint("Spine");
+            // Spine is at shoulder level on this rig. Hinge forward above the belt.
+            spine = Joint("Spine02");
             head = Joint("Head");
+            restingHead = Quaternion.Inverse(root.rotation) * head.rotation;
             footL = Joint("LeftFoot");
             footR = Joint("RightFoot");
             toeL = Joint("LeftToeBase");
@@ -52,12 +55,13 @@ namespace DetectiveCity
         }
 
         internal Vector3 Palm => arm.Palm;
+        internal Vector3 EyeLevel => head.position + Vector3.up * (.03f * scale);
         internal Quaternion Grip => arm.Grip;
         internal void Reach(Vector3 target, float amount) => arm.Reach(target, root, amount);
 
         internal void Pose(Vector3 at, float yaw, float delta, float breath, float glance, float lean)
         {
-            float distance = delta > 0 ? Mathf.Abs(at.z - root.localPosition.z) : 0;
+            float distance = delta > 0 ? Vector3.Distance(at, root.localPosition) : 0;
             root.localPosition = at;
             root.localRotation = Quaternion.Euler(0, yaw, 0);
             if (distance > .00001f)
@@ -87,6 +91,18 @@ namespace DetectiveCity
             float correction = Mathf.Max(Mathf.Max(Lift(footL,.131f), Lift(footR,.131f)),
                 Mathf.Max(Lift(toeL,.045f), Lift(toeR,.045f)));
             hips.position += Vector3.up * correction;
+        }
+
+        internal void LookAt(Vector3 focus, float intensity)
+        {
+            var to = root.InverseTransformDirection(focus-head.position);
+            float pitch = -Mathf.Atan2(to.y,new Vector2(to.x,to.z).magnitude)*Mathf.Rad2Deg;
+            float yaw = Mathf.Atan2(to.x,to.z)*Mathf.Rad2Deg;
+            // Keep the brim above the eyes when the torso leans across the counter.
+            // Measure the nod from the resting pose so the spine pitch isn't added twice.
+            var glance = Quaternion.Euler(Mathf.Clamp(pitch * intensity, -10, 12),
+                Mathf.Clamp(yaw * intensity, -43, 43), 0);
+            head.rotation = root.rotation * glance * restingHead;
         }
 
         sealed class Arm

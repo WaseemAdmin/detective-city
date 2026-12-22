@@ -7,19 +7,23 @@ namespace DetectiveCity
     internal sealed class BellGeometry
     {
         readonly Transform root;
-        readonly Dictionary<(Material surface, int section, bool detail), Batch> groups = new();
+        readonly Dictionary<(Material surface, int section, bool detail, bool street), Batch> groups = new();
         readonly List<Object> owned;
+        readonly bool bend;
+        readonly Batch obstacles = new(), paving = new();
+        public bool FollowKerb { get; set; }
         int parts;
 
-        public BellGeometry(Transform parent, List<Object> generated)
+        public BellGeometry(Transform parent, List<Object> generated, bool bend = false)
         {
             root = parent;
             owned = generated;
+            this.bend = bend;
         }
 
         Batch Group(Material surface, Vector3 centre, bool detail)
         {
-            var key = (surface, Mathf.FloorToInt(centre.z / (detail ? 8 : 16)), detail);
+            var key = (surface, Mathf.FloorToInt(centre.z / (detail ? 8 : 16)), detail, FollowKerb);
             if (!groups.TryGetValue(key, out var batch)) groups[key] = batch = new Batch();
             parts++;
             return batch;
@@ -68,6 +72,13 @@ namespace DetectiveCity
 
         public void Barrier(Vector3 centre, Vector3 size, Quaternion rotation)
         {
+            if (bend && centre.z + size.z / 2 > 10)
+            {
+                var collision = FollowKerb ? paving : obstacles;
+                collision.Add(centre, rotation * Vector3.right * (size.x / 2),
+                    rotation * Vector3.up * (size.y / 2), rotation * Vector3.forward * (size.z / 2));
+                return;
+            }
             var block = new GameObject("Street collision").transform;
             block.SetParent(root, false);
             block.localPosition = centre;
@@ -75,12 +86,40 @@ namespace DetectiveCity
             block.gameObject.AddComponent<BoxCollider>().size = size;
         }
 
+        public void Face(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, bool solid = false)
+        {
+            Group(m, (a+c)*.5f, false).Quad(a,b,c,d);
+            if (solid) (FollowKerb ? paving : obstacles).Quad(a,b,c,d);
+        }
+
+        // House fronts follow straight chords between party walls. The kerb follows the curve.
+        public static float Front(float z)
+        {
+            if (z <= 10 || z >= 46) return BellStreet.Offset(z);
+            float a = z < 14 ? 10 : 14 + 8 * Mathf.Floor((z - 14) / 8);
+            float span = z < 14 ? 4 : 8;
+            return Mathf.Lerp(BellStreet.Offset(a), BellStreet.Offset(a + span), (z - a) / span);
+        }
+
+        void Collider(Batch batch, bool street)
+        {
+            if (batch.Empty) return;
+            var mesh = batch.Create(true, street);
+            mesh.name = street ? "Continuous paving" : "Frontage collision";
+            owned.Add(mesh);
+            var item = new GameObject(mesh.name);
+            item.transform.SetParent(root, false);
+            item.AddComponent<MeshCollider>().sharedMesh = mesh;
+        }
+
         public void Finish()
         {
+            Collider(paving, true);
+            Collider(obstacles, false);
             int detailTriangles = 0, distantTriangles = 0;
             foreach (var entry in groups)
             {
-                var mesh = entry.Value.Create();
+                var mesh = entry.Value.Create(bend, entry.Key.street);
                 owned.Add(mesh);
                 var item = new GameObject(entry.Key.surface.name + " / " + entry.Key.section);
                 item.transform.SetParent(root, false);
@@ -91,7 +130,7 @@ namespace DetectiveCity
                     renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 if (!entry.Key.detail) continue;
                 // Switch from solid profiles to thin silhouettes, then drop subpixel detailing.
-                var simplified = entry.Value.Distant.Create();
+                var simplified = entry.Value.Distant.Create(bend, entry.Key.street);
                 owned.Add(simplified);
                 var far = new GameObject(item.name + " / LOD1");
                 far.transform.SetParent(item.transform, false);
@@ -116,6 +155,7 @@ namespace DetectiveCity
             readonly List<Vector3> vertices = new();
             readonly List<Vector2> uv = new();
             readonly List<int> triangles = new();
+            public bool Empty => vertices.Count == 0;
             public Batch Distant { get; private set; }
 
             public void Silhouette(Vector3 centre, float bottom, float top, float height)
@@ -162,8 +202,15 @@ namespace DetectiveCity
                 triangles.Add(n); triangles.Add(n + 2); triangles.Add(n + 3);
             }
 
-            public Mesh Create()
+            public Mesh Create(bool bend, bool street)
             {
+                if (bend)
+                    for (int i = 0; i < vertices.Count; i++)
+                    {
+                        var p = vertices[i];
+                        p.x += street ? BellStreet.Offset(p.z) : Front(p.z);
+                        vertices[i] = p;
+                    }
                 var mesh = new Mesh { name = "Clockmaker Street masonry and joinery" };
                 if (vertices.Count > 65535) mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
                 mesh.SetVertices(vertices);

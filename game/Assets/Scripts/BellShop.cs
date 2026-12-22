@@ -13,10 +13,13 @@ namespace DetectiveCity
         Material pine, shadow, brass, oak, ivory, warm, flame, glass, lettering, wax;
         Font font;
 
-        public static void Build(Transform parent)
+        public static void Build(Transform parent, Material painted, Material hardwood)
         {
-            if (!parent.GetComponent<BellShop>())
-                parent.gameObject.AddComponent<BellShop>().Assemble();
+            if (parent.GetComponent<BellShop>()) return;
+            var shop = parent.gameObject.AddComponent<BellShop>();
+            shop.pine = painted;
+            shop.oak = hardwood;
+            shop.Assemble();
         }
 
         void Assemble()
@@ -72,11 +75,8 @@ namespace DetectiveCity
                 return m;
             }
 
-            pine = Finish("Bottle green pine", new(30, 63, 56, 255), .48f);
-            pine.SetTexture("_BaseMap", PaintWear());
             shadow = Finish("Blackened iron", new(24, 23, 21, 255), .33f, .23f);
             brass = Finish("Rubbed brass", new(212, 151, 73, 255), .61f, .58f);
-            oak = Finish("Dark oak", new(78, 42, 26, 255), .29f);
             ivory = Finish("Enamel", new(255, 230, 180, 255), .32f);
             ivory.EnableKeyword("_EMISSION");
             ivory.SetColor("_EmissionColor", new Color(.074f, .053f, .027f));
@@ -120,31 +120,6 @@ namespace DetectiveCity
                 float shade = Mathf.SmoothStep(1, .33f, (v - .7f) / .3f);
                 float glow = (.21f + .79f * across) * rise * shade;
                 pixels[y * size + x] = new Color(glow, glow, glow, 1);
-            }
-            map.SetPixels32(pixels);
-            map.Apply(true, true);
-            return map;
-        }
-
-        // Local UVs run from edge to edge on each moulding. Fade the exposed paint
-        // and leave a darker tide line at the bottom without importing a texture.
-        Texture2D PaintWear()
-        {
-            const int size = 128;
-            var map = new Texture2D(size, size, TextureFormat.RGBA32, true)
-                { name = "Weathered enamel", wrapMode = TextureWrapMode.Clamp };
-            owned.Add(map);
-            var pixels = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-            {
-                float u = x / (size - 1f), v = y / (size - 1f);
-                float grain = Mathf.PerlinNoise(u * 41, v * 3);
-                float edge = Mathf.Min(Mathf.Min(u, 1 - u), Mathf.Min(v, 1 - v));
-                float wear = Mathf.Clamp01(1 - edge * 40) * grain;
-                float soot = Mathf.Clamp01(1 - v * 7) * Mathf.PerlinNoise(u * 9, v * 8);
-                float value = .89f + .10f * grain - .22f * soot;
-                pixels[y * size + x] = new Color(value + .19f * wear, value + .08f * wear, value, 1);
             }
             map.SetPixels32(pixels);
             map.Apply(true, true);
@@ -201,6 +176,38 @@ namespace DetectiveCity
                     joinery.Box(pine, new(side * x, 1.74f, .576f), new(.109f, 2.39f, .029f));
                     joinery.Box(brass, new(side * x, 2.984f, .306f), new(.27f, .039f, .61f));
                     joinery.Box(pine, new(side * x, 3.05f, .317f), new(.296f, .105f, .63f));
+                    Pier(side * x);
+                }
+            }
+        }
+
+        void Pier(float x)
+        {
+            Vector3 p = new(x, 0, .58f);
+            Turn(pine, p, Vector3.up, 16, new(.135f, .02f), new(.135f, .24f),
+                new(.103f, .29f), new(.121f, .32f), new(.118f, .38f), new(.082f, .445f),
+                new(.069f, 2.61f), new(.101f, 2.67f), new(.089f, 2.72f), new(.152f, 2.91f),
+                new(.15f, 2.96f), new(0, 2.96f));
+            foreach (float h in new[] { .36f, 2.67f, 2.917f })
+            {
+                float r = h < 1 ? .125f : h < 2.8f ? .105f : .159f;
+                Turn(brass, p+Vector3.up*h, Vector3.up, 20,
+                    new(r-.015f,-.016f), new(r,0), new(r-.015f,.016f));
+            }
+            for (int i = -3; i <= 3; i++)
+            {
+                var ray = new Vector3(Mathf.Sin(i*.4f),0,Mathf.Cos(i*.4f));
+                joinery.Rod(oak, p+ray*.081f+Vector3.up*.46f, p+ray*.069f+Vector3.up*2.6f, .012f, sides:6);
+            }
+            for (int s = -1; s <= 1; s+=2)
+            {
+                var centre = p + new Vector3(.083f*s,2.834f,.11f);
+                var start = centre + Vector3.up*.072f;
+                for (int j = 1; j <= 15; j++)
+                {
+                    var end = centre + new Vector3(s*Mathf.Sin(j*.52f),Mathf.Cos(j*.52f),0)*(.072f-.004f*j);
+                    joinery.Rod(brass,start,end,.009f,sides:5);
+                    start = end;
                 }
             }
         }
@@ -246,6 +253,14 @@ namespace DetectiveCity
             {
                 float bay = x + .93f * i;
                 Panel(bay, .46f, .524f, .86f, .49f);
+                var rose = new Vector3(bay,.46f,.562f);
+                Turn(oak,rose,Vector3.forward,24,new(.154f,0),new(.134f,.031f),new(.108f,.02f),new(0,.02f));
+                for (int j = 0; j < 12; j++)
+                {
+                    var ray = Quaternion.AngleAxis(j*30,Vector3.forward) * Vector3.up;
+                    Surface(brass).Stroke(rose+ray*.028f+Vector3.forward*.023f,
+                        rose+ray*.099f+Vector3.forward*.023f, Vector3.forward, .011f);
+                }
                 if (i * side > 0) PendulumCase(bay, side < 0 ? 1.96f : 1.78f);
                 else Mantel(bay, i == 0 ? .235f : .18f);
             }
@@ -254,8 +269,18 @@ namespace DetectiveCity
             foreach (float dx in new[] { -.465f, .465f })
                 joinery.Box(pine, new(x + dx, 1.97f, .513f), new(.054f, 2.27f, .09f));
             joinery.Box(pine, new(x, 2.58f, .519f), new(2.86f, .067f, .105f));
-            for (int i = -2; i <= 2; i++)
-                joinery.Box(brass, new(x + i * .465f, 2.86f, .497f), new(.022f, .49f, .032f));
+            // Leaded diamonds sit outside the glass, clear of the ticket and sealed door.
+            for (int i = -4; i <= 4; i++)
+            {
+                var p = new Vector3(x + i*.308f, 2.856f, .535f);
+                foreach (int s in new[] {-1,1})
+                {
+                    var tip = p+Vector3.right*(s*.154f);
+                    Surface(shadow).Stroke(p-Vector3.up*.233f,tip,Vector3.forward,.017f);
+                    Surface(shadow).Stroke(tip,p+Vector3.up*.233f,Vector3.forward,.017f);
+                }
+                Turn(brass,p,Vector3.forward,10,new(.031f,0),new(.021f,.018f),new(0,.018f));
+            }
 
             Gaslight(x);
             if (side < 0)

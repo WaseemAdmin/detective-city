@@ -7,31 +7,43 @@ namespace DetectiveCity
         readonly BellCarriageMesh mesh = new();
         readonly BellCarriageFinish f;
         const float BedCentre = 2.94f;
-        Transform hitch;
+        readonly Transform[] wheels = new Transform[4];
+        const float Front = .49f, Rear = .58f;
+        int count;
 
         public BellCarriageCart(BellCarriageFinish finish) => f = finish;
 
         public void Build(BellStreet street, Transform team)
         {
-            hitch = team;
             Bed();
-            Axle(-.68f, .49f);
-            Axle(.68f, .58f);
+            Axle(street, team, -.68f, Front);
+            Axle(street, team, .68f, Rear);
             Crate(new Vector3(.31f, .87f, -.36f), .59f, .65f, true);
             Crate(new Vector3(-.31f, .87f, -.24f), .56f, .48f, false);
             Crate(new Vector3(0, .87f, .43f), 1.13f, .72f, false);
             Hood();
             var cart = mesh.Finish(street, team, "No. 17 | Market carrier");
             cart.localPosition = Vector3.forward * BedCentre;
-            BellCarriage.Obstacle(cart, new(0, .71f, 0), new(1.76f, 1.4f, 2.22f));
+            BellCarriage.Obstacle(cart, new(0, .71f, 0), new(1.84f, 1.4f, 2.22f));
             BellCarriage.Obstacle(cart, new(0, 1.75f, .42f), new(1.37f, .87f, 1.24f));
         }
 
-        // Match BellBlock's flat-to-7.5% transition under each wheel independently.
-        float Ground(float x, float z)
+        // Both axles stay on the level delivery apron throughout the pull.
+        public void Roll(float metres)
         {
-            var point = hitch.localPosition + hitch.localRotation * new Vector3(x, 0, BedCentre + z);
-            return Mathf.Max(0, point.z - 6f) * .075f;
+            for (int i = 0; i < wheels.Length; i++)
+                wheels[i].localRotation = Quaternion.AngleAxis(-metres * Mathf.Rad2Deg /
+                    (i < 2 ? Front : Rear), Vector3.right);
+        }
+
+        public float FrontDegrees => Rotation(wheels[0]);
+        public float RearDegrees => Rotation(wheels[2]);
+
+        static float Rotation(Transform wheel)
+        {
+            // Read the spoke direction directly. Unity may express a pitch past 90° as yaw and roll.
+            Vector3 radial = wheel.localRotation * Vector3.up;
+            return Mathf.Repeat(Mathf.Atan2(-radial.z, radial.y) * Mathf.Rad2Deg, 360);
         }
 
         void Bed()
@@ -58,20 +70,13 @@ namespace DetectiveCity
             mesh.Box(f.Oak, new(0, .77f, -1.032f), new(1.29f, .096f, .096f));
             mesh.Rod(f.Iron, new(0, .655f, -1.043f), new(0, .824f, -1.043f), .031f);
             mesh.Rod(f.Brass, new(0, .649f, -1.043f), new(0, .68f, -1.043f), .047f, 6);
-            // Paired timber chocks against the downhill sides of the rear tyres.
-            foreach (int s in new[] { -1, 1 })
-            {
-                float x = .79f * s;
-                mesh.Beam(f.Oak, new(x, Ground(x, .21f) + .044f, .21f),
-                    new(x, Ground(x, .404f) + .044f, .404f), .14f, .088f);
-            }
             for (int i = 0; i < 3; i++)
                 mesh.Box(f.Oak, new(0, .934f + i * .132f, 1.02f), new(1.29f, .127f, .045f));
         }
 
-        void Axle(float z, float radius)
+        void Axle(BellStreet street, Transform team, float z, float radius)
         {
-            Vector3 Hub(float x) => new(x, Ground(x, z) + radius, z);
+            Vector3 Hub(float x) => new(x, radius, z);
             mesh.Rod(f.Iron, Hub(-.82f), Hub(.82f), .044f, 12);
             foreach (int s in new[] { -1, 1 })
             {
@@ -84,12 +89,16 @@ namespace DetectiveCity
                     mesh.Beam(f.Iron, p - span + rise, p, .066f, .016f);
                     mesh.Beam(f.Iron, p, p + span + rise, .066f, .016f);
                 }
-                Wheel(Hub(.79f * s), Vector3.right * s, radius);
+                var wheel = Wheel(street, team, Vector3.right * s, radius);
+                wheel.localPosition = Hub(.79f * s) + Vector3.forward * BedCentre;
+                wheels[count++] = wheel;
             }
         }
 
-        void Wheel(Vector3 hub, Vector3 axis, float r)
+        Transform Wheel(BellStreet street, Transform team, Vector3 axis, float r)
         {
+            var mesh = new BellCarriageMesh();
+            var hub = Vector3.zero;
             Ring(f.Oak, r - .074f, r - .014f, .034f);
             Ring(f.Iron, r - .014f, r, .039f);
             mesh.Turn(f.Oak, hub, axis, 20, new(0, -.09f), new(.083f, -.09f),
@@ -107,6 +116,8 @@ namespace DetectiveCity
                 var rivet = hub + radial * (r - .043f) + axis * .033f;
                 mesh.Rod(f.Iron, rivet, rivet + axis * .007f, .009f);
             }
+
+            return mesh.Finish(street, team, "Iron-tyred wheel");
 
             void Ring(Material m, float inside, float outside, float half) =>
                 mesh.Turn(m, hub, axis, 48, new(inside, -half), new(outside, -half),

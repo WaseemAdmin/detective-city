@@ -8,7 +8,7 @@ namespace DetectiveCity
 
         // The end wall faces downhill, across the raised walk. Only its western bay
         // is visible below the neighbouring roof. Keep the masonry clear of the rail.
-        public void TerraceGable(Transform root, MeshFilter cornice)
+        void TerraceGable()
         {
             float baseY = Height(26) + .12f;
             for (int bay = 0; bay < 2; bay++)
@@ -27,24 +27,6 @@ namespace DetectiveCity
                         g.Box(ashlar, new(x, y + s * 1.025f, 21.836f), new(1.66f, .155f, .41f));
                     }
                 }
-                if (!cornice || !cornice.sharedMesh) continue;
-                // Poly Haven CC0. Preserve the imported pivot and axes while aligning
-                // the actual bounds to one three-metre bay, facing the lower street.
-                var item = new GameObject("Carved stone cornice");
-                var t = item.transform;
-                t.SetParent(root, false);
-                t.localRotation = Quaternion.Euler(0, 180, 0) * cornice.transform.rotation;
-                t.localScale = cornice.transform.lossyScale;
-                item.AddComponent<MeshFilter>().sharedMesh = cornice.sharedMesh;
-                var trim = item.AddComponent<MeshRenderer>();
-                var slots = new Material[cornice.sharedMesh.subMeshCount];
-                System.Array.Fill(slots, ashlar);
-                trim.sharedMaterials = slots;
-                var size = trim.bounds.size;
-                t.localScale *= Mathf.Min(3f / Mathf.Max(.001f, size.x),
-                    .58f / Mathf.Max(.001f, size.y), .65f / Mathf.Max(.001f, size.z));
-                var target = root.TransformPoint(x, baseY + 10f, 22.04f);
-                t.position += target - new Vector3(trim.bounds.center.x, trim.bounds.center.y, trim.bounds.max.z);
             }
         }
 
@@ -57,12 +39,27 @@ namespace DetectiveCity
             var wall = seed % 4 == 3 ? render : seed % 3 == 1 ? ashlar : stone;
 
             // Keep the collision line continuous, but set the window backing behind the masonry.
-            g.Barrier(new(side * 8, y + h / 2 - .3f, z), new(6, h + .6f, 8), Quaternion.identity);
-            g.Box(wall, new(side * 8.16f, y + h / 2 - .3f, z), new(5.68f, h + .6f, 8));
-            g.Box(wall, new(side * 5.16f, y + 1.8f, z), new(.32f, 4.8f, 8));
+            // The produce shop straddles the start of the bend. Split at the change
+            // of direction to keep the stall recess and its collision line straight.
+            int sectionWidth = z == 10 ? 4 : 8;
+            for (int at = z - 4 + sectionWidth/2; at < z + 4; at += sectionWidth)
+            {
+                if (side < 0 && at == 8)
+                {
+                    // Walk behind the seller. Keep the first floor on the original building line.
+                    g.Box(brick, new(-8.43f, y + 1.35f, at), new(5.14f, 4, 4), true);
+                    g.Box(wall, new(-8.16f, y + (h+3.35f)/2, at), new(5.68f, h-3.35f, 4), true);
+                    g.Box(wall, new(-5.16f, y + 3.775f, at), new(.32f,.85f,4));
+                    continue;
+                }
+                g.Barrier(new(side * 8, y + h / 2 - .3f, at), new(6, h + .6f, sectionWidth), Quaternion.identity);
+                g.Box(wall, new(side * 8.16f, y + h / 2 - .3f, at), new(5.68f, h + .6f, sectionWidth));
+                g.Box(wall, new(side * 5.16f, y + 1.8f, at), new(.32f, 4.8f, sectionWidth));
+            }
             int count = seed % 3 == 0 ? 4 : 3;
             float pitch = 8f / count;
-            for (int floor = 0; floor < floors; floor++)
+            // The first storey over both shops is assembled from the imported masonry kit.
+            for (int floor = z == 2 ? 1 : 0; floor < floors; floor++)
             {
                 float mid = y + 5.65f + floor * 2.9f;
                 for (int index = 0; index < count; index++)
@@ -93,10 +90,30 @@ namespace DetectiveCity
                 }
             }
             Roof(side, z, y + h, seed);
-            Drainpipe(side, z - 3.81f, y + h);
+            if (z >= 2 && seed % 3 != 0) Quoins(side, z, y + 4.2f, floors);
+            if (z == 10 || z == 26 && side == 1)
+                StairTurret(side, z + (side < 0 ? 3.22f : -3.16f), y + h + .61f);
+            if (z == 2 || z == 26 || z == 42)
+                CrowSteps(side, z + (seed % 2 == 0 ? .98f : -1.19f), y + h);
+            if (z != 10) Drainpipe(side, z - 3.81f, y + h);
             if (side == 1 && z == 2) return;
             Shopfront(side, z, y, seed);
             if (seed % 2 == 1 || z == 10) Lamp(side * 4.08f, y, z + 2.97f, side);
+        }
+
+        void Quoins(int side, int z, float baseY, int floors)
+        {
+            for (int course = 0; course < floors*8; course++)
+            {
+                float w = course%2 == 0 ? .56f : .32f;
+                float y = baseY + (course+.5f)*.3625f;
+                foreach (int end in new[] {-1, 1})
+                {
+                    float at = z + end*(3.99f - w/2);
+                    g.Box(course%5 == 1 ? ashlar : sandstone, new(side*4.994f,y,at),
+                        new(.19f,.348f,w),detail:true);
+                }
+            }
         }
 
         void Sash(int side, float z, float y, bool lit, float depth = 0, bool crown = false)

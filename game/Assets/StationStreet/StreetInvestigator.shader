@@ -38,7 +38,9 @@ Shader "DetectiveCity/Investigator"
                 surface.albedo = lerp(c, c.g * half3(1.09h,.66h,.45h), jacket);
                 half lightFabric = smoothstep(.62h,.8h,min(c.r, min(c.g,c.b)));
                 surface.albedo *= lerp(half3(1,1,1),half3(.31h,.235h,.18h),lightFabric);
-                surface.smoothness = lerp(.26h, .4h, jacket);
+                half denim = smoothstep(.009h, .042h, c.b - c.r);
+                surface.albedo = lerp(surface.albedo, c.g * half3(.57h, .51h, .46h), denim);
+                surface.smoothness = lerp(.13h, .34h, jacket);
             }
             #define InitializeStandardLitSurfaceData InvestigatorSurface
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"

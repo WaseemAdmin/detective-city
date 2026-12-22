@@ -81,10 +81,6 @@ namespace DetectiveCity
         {
             foreach (int z in new[] { -16, -2, 11, 24 })
             {
-                s.Prop(z > 0 ? "royal-palm-tree" : "palm-tree", new(-1.48f, 0, z), 9.4f, z * 34);
-                s.Barrier(new(-1.48f, 1, z), new(.55f, 2, .55f));
-                s.Prop("palm-tree", new(-14, 0, z + 1), 8, z * 12);
-                s.Barrier(new(-14, 1, z + 1), new(.7f, 2, .7f));
                 s.Prop("victorian-street-lamp", new(-1.42f, 0, z + 6), 3.9f, 90);
                 s.Barrier(new(-1.42f, 1.5f, z + 6), new(.28f, 3, .28f));
             }
@@ -107,12 +103,8 @@ namespace DetectiveCity
 
         void CityBlocks()
         {
-            for (int i = 0; i < 6; i++)
-            {
-                var row = s.Prop(i % 2 == 0 ? "italian-apartment-building" : "stucco-apartment-building",
-                    new(-24, 0, -21 + i * 13), i % 2 == 0 ? 13.8f : 16, 90);
-                row.position += Vector3.right * (-17 - row.GetComponentInChildren<Renderer>().bounds.max.x);
-            }
+            new StreetQuarter(s).Build();
+            Road(new(-7, -.24f, -40), new(64, .2f, 38), false);
             Road(new(-7, -.24f, 49), new(64, .2f, 40), false);
             foreach (int x in new[] { -49, -33, -16, 4, 22, 42 })
             {

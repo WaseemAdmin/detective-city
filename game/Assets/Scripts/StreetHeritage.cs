@@ -28,16 +28,19 @@ namespace DetectiveCity
 
         public void Shop(float middle)
         {
-            if (middle == -15 || middle == -7 || middle == 21)
+            if (middle == -15 || middle == -7 || middle == 21 || middle == 5 || middle == 17 || middle == -3)
             {
                 Workshop(middle);
                 return;
             }
             s.Box("Window", new(4.15f, 1.82f, middle), new(.15f, 3.64f, 2), true);
-            s.Box("Iron", new(4.04f, 1.8f, middle), new(.12f, 3.6f, .085f));
+            foreach (float offset in new[] { -.55f, .55f })
+                s.Box("GalleryGreen", new(4.04f, 1.8f, middle + offset), new(.12f, 3.6f, .066f));
+            foreach (float h in new[] { 1.12f, 2.27f })
+                s.Box("GalleryGreen", new(4.025f, h, middle), new(.11f, .055f, 1.8f));
             s.Box("Iron", new(4.03f, 2.54f, middle), new(.12f, .065f, 2));
             s.Box("Iron", new(4.03f, .61f, middle), new(.12f, .12f, 2));
-            if (middle >= 9 && middle <= 17)
+            if (middle >= -19 && middle <= 25)
                 Arch(middle);
             else
                 s.Box("Brass", new(4.03f, 2.8f, middle), new(.13f, .07f, 2));
@@ -67,10 +70,11 @@ namespace DetectiveCity
                         new(face - .04f, y + (floor == 0 ? 1.15f : 1.3f), z));
                     if (floor == levels - 1)
                         Module("cornice_standard_standard_01", new(face - .08f, y + 3.06f, z));
-                    if (floor < 2 && (finish != Stone || bay == 0))
+                    if ((floor == 1 || floor == 0 && bay != 1) && (finish != Stone || bay == 0))
                         Shutters(window, face, bay + floor + start);
                 }
-                if (bay == 1 || (bays == 4 && bay == 3))
+                if (bay == 1) StreetGallery.Mount(s, z, 4.12f, 2.65f);
+                else if (bays == 4 && bay == 3)
                     Balcony(face, z);
                 Module("crown_standard_standard_01", new(face - .09f, roof + .38f, z));
             }

@@ -10,7 +10,13 @@ This AI-generated image establishes the art direction. The Web case retains the 
 
 Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a historic coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
 
-### Historic street revision · DC-004
+### Harbour quarter · DC-005
+
+The current street study imagines an interwar Mediterranean port around 1930. The visual reference is the limestone architecture and painted wooden galleries of Valletta. This is a fictional district with a station clock, a café and a bell tower. Keep the same traversable street and investigation scope. The two distant gates are scenery. The earlier contemporary street study remains below for comparison. Existing pedestrians, wardrobe and shop lettering still need period review.
+
+[Unity walkthrough](StationStreet-Harbour.mp4) · [Front view of relaxed hands](StationStreet-Hands.png)
+
+### Historic street revision · DC-004 (superseded)
 
 Keep the same route. The art direction is an older Mediterranean station quarter in the present day. Stone setts, mixed roof heights, timber shutters, iron balconies, workshop doors, traditional shop signs and the clock anchor the scene. French lettering is a provisional visual choice. The bookshop and hotel are exterior scenery. Parked cars and pedestrians remain stationary. The detective uses the existing character model with a narrower stance, relaxed arms and a closer satchel. Evaluate the [Unity walk, run and camera study](StationStreet-OldTown.mp4) before extending the city.
 

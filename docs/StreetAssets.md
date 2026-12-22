@@ -42,3 +42,9 @@ The façade is assembled from selected modular meshes. The 1K surface sets suppl
 ## Scope
 
 The scene is a rendering and movement test. The clock, people and vehicles are scenery. The mystery and question system continue to live in the separate neighborhood scene. No commercial service, in-game AI generation or external network connection is required to run Station Street.
+
+## Interwar harbour study
+
+DC-005 uses original geometry built in Unity for the parked cars, enclosed galleries, limestone tenements, gates, overhead lights and bell tower. The sedan, hatchback, office tower and palm source assets remain available in the project for older scenes but the street no longer instantiates those models. The setting is fictional. The date is an art direction estimate. The far buildings, character clothing, stationary pedestrians, shop signs and bicycle remain a mix of periods.
+
+The visual reference for stone walls and painted wooden galleries is [Malta's illustrated planning guidance, page 187](https://parlament.mt/media/80420/06651.pdf#page=187). The [Frist Art Museum photograph of a 1930 automobile](https://fristartmuseum.org/wp-content/uploads/Art-Deco-Educator-Guide-Images.pdf#page=4) informed the proportions of the upright grille, fenders, wire wheels, running boards and spare. The project includes no images or geometry from those references.

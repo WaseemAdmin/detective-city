@@ -28,6 +28,7 @@ namespace DetectiveCity
             if (Walker) return;
             foreach (Material m in Surfaces) finishes.Add(m.name, m);
             foreach (GameObject model in Models) templates.Add(model.name, model);
+            PeriodFinishes();
             LightStreet();
             new StreetDistrict(this).Build();
             gameObject.AddComponent<StreetBatches>().Combine(transform);
@@ -38,6 +39,37 @@ namespace DetectiveCity
             reflection.refreshMode = ReflectionProbeRefreshMode.OnAwake;
             reflection.resolution = 256;
             Spawn();
+        }
+
+        readonly List<Object> generated = new();
+
+        internal void Own(Object asset) => generated.Add(asset);
+
+        void OnDestroy()
+        {
+            foreach (var asset in generated) Destroy(asset);
+        }
+
+        void PeriodFinishes()
+        {
+            Paint("OchrePlaster", new Color32(192, 143, 98, 255), .15f);
+            Paint("Claret", new Color32(119, 32, 23, 255), .66f, .18f);
+            Paint("Enamel", new Color32(29, 31, 32, 255), .69f, .2f);
+            Paint("Tyre", new Color32(36, 33, 32, 255), .15f);
+            Paint("Nickel", new Color32(202, 199, 184, 255), .73f, .7f);
+            Paint("Ochre", new Color32(179, 117, 52, 255), .56f);
+            Paint("GalleryGreen", new Color32(40, 86, 75, 255), .35f);
+            Paint("GalleryRed", new Color32(116, 43, 27, 255), .32f);
+        }
+
+        void Paint(string key, Color tint, float gloss, float metal = 0)
+        {
+            var material = new Material(Finish("Iron")) { name = key };
+            material.SetColor("_BaseColor", tint);
+            material.SetFloat("_Smoothness", gloss);
+            material.SetFloat("_Metallic", metal);
+            Own(material);
+            finishes.Add(key, material);
         }
 
         float seconds, fps;
@@ -73,15 +105,15 @@ namespace DetectiveCity
             RenderSettings.ambientGroundColor = new Color32(117, 98, 82, 255);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogStartDistance = 12;
-            RenderSettings.fogEndDistance = 117;
+            RenderSettings.fogStartDistance = 18;
+            RenderSettings.fogEndDistance = 145;
             RenderSettings.fogColor = new Color(.92f, .79f, .68f);
             var sun = new GameObject("Late afternoon").AddComponent<Light>();
             sun.type = LightType.Directional;
-            sun.transform.rotation = Quaternion.LookRotation(new Vector3(.35f, -.415f, -1f));
+            sun.transform.rotation = Quaternion.LookRotation(new Vector3(-.19f, -.56f, -1f));
             sun.useColorTemperature = false;
             sun.color = new Color32(255, 207, 159, 255);
-            sun.intensity = 1.42f;
+            sun.intensity = 1.12f;
             sun.shadows = LightShadows.Soft;
             sun.shadowStrength = .82f;
             sun.shadowBias = .23f;

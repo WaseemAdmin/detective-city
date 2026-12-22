@@ -60,9 +60,10 @@ namespace DetectiveCity
             }
 
             // Integrate a first-order filter over an interval of uniform mouse motion.
-            float x = Mathf.Max(seconds / smoothingSeconds, 0.0001f);
+            float x = Mathf.Max(0, seconds) / smoothingSeconds;
             float decay = Mathf.Exp(-x);
-            remaining = remaining * decay + motion * ((1f - decay) / x);
+            float retained = x < .001f ? 1 - .5f * x : (1 - decay) / x;
+            remaining = remaining * decay + motion * retained;
             return total - remaining;
         }
 

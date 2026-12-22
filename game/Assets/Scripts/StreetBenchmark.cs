@@ -76,6 +76,14 @@ namespace DetectiveCity
             ticks++;
             if (ticks == 60)
             {
+                Vector2 stance = gait.Stance();
+                Debug.Log($"STREET stance ankles={stance.x:F3} wrists={stance.y:F3}");
+                if (stance.x < .15f || stance.x > .26f || stance.y < .4f || stance.y > .56f)
+                {
+                    Debug.LogError("STREET unexpected detective stance");
+                    Quit(false);
+                    return;
+                }
                 restingSeparation = gait.FootSeparation();
                 arrival = Capture("Arrival");
                 stage.Walker.Step(Vector2.zero, 6, 0, false, 0);

@@ -7,7 +7,8 @@ namespace DetectiveCity
     {
         GameObject actor;
         Transform[] bones;
-        Transform hips, spine, bag, leftArm;
+        Transform hips, spine, bag;
+        StreetPosture leftSide, rightSide;
         StreetSatchel satchel;
         AnimationClip walk, run;
         Quaternion[] rest, walkingPose;
@@ -35,7 +36,8 @@ namespace DetectiveCity
             spine = Joint("Spine");
             bag = new GameObject("Bag harness").transform;
             bag.SetParent(actor.transform, false);
-            leftArm = Joint("LeftArm");
+            leftSide = new StreetPosture("Left", -1, Joint);
+            rightSide = new StreetPosture("Right", 1, Joint);
             satchel = new StreetSatchel(bag, Joint("RightArm"), spine, stage.Finish("Leather"), stage.Finish("Brass"));
             Material contact = stage.Finish("FootContact");
             left = new StreetFootContact(Joint("LeftFoot"), Joint("LeftToeBase"), contact);
@@ -47,6 +49,13 @@ namespace DetectiveCity
         internal float FootSeparation()
         {
             return Vector3.Dot(left.AnklePosition - right.AnklePosition, actor.transform.forward);
+        }
+
+        internal Vector2 Stance()
+        {
+            float Across(string joint) => Vector3.Dot(Joint("Right" + joint).position -
+                Joint("Left" + joint).position, actor.transform.right);
+            return new Vector2(Across("Foot"), Across("Hand"));
         }
 
         Transform Joint(string id) => bones.First(t => t.name == id);
@@ -79,7 +88,7 @@ namespace DetectiveCity
             effort = Mathf.MoveTowards(effort, Mathf.Clamp01(speed / 1.25f), dt * 6);
             running = Mathf.MoveTowards(running, Mathf.InverseLerp(1.95f, 3.65f, speed), dt * 5);
             // Advance in metres per full stride. Pushing into a wall no longer cycles the feet.
-            phase = Mathf.Repeat(phase + distance / Mathf.Lerp(1.63f, 2.42f, running), 1);
+            phase = Mathf.Repeat(phase + distance / Mathf.Lerp(1.56f, 2.42f, running), 1);
             SampleStride();
             if (effort < 1)
             {
@@ -89,6 +98,8 @@ namespace DetectiveCity
             }
             breath += dt;
             spine.localRotation *= Quaternion.Euler(.85f * Mathf.Sin(2.3f * breath) * (1 - effort), 0, 0);
+            leftSide.Relax(actor.transform, hips.position, effort, running);
+            rightSide.Relax(actor.transform, hips.position, effort, running);
             AlignBody();
         }
 
@@ -108,13 +119,14 @@ namespace DetectiveCity
 
         void AlignBody()
         {
-            // Only compensate the rest pose. Preserve the run clip's flight phase.
+            // Settle the rest pose and give the running shoe clearance without cancelling flight.
             float sole = Mathf.Min(left.SoleHeight, right.SoleHeight);
-            float offset = transform.position.y - .028f - sole;
+            float offset = transform.position.y - .029f - sole;
             hips.position += Vector3.up * Mathf.Clamp(offset, -.09f, .1f) * (1 - effort);
+            hips.position += Vector3.up * (.016f * running);
             bag.position = hips.position;
             bag.localRotation = Quaternion.Euler(4 * running, 4 * effort * Mathf.Sin(phase * Mathf.PI * 2), 0);
-            leftArm.rotation = Quaternion.AngleAxis(-6, actor.transform.forward) * leftArm.rotation;
+
             satchel.Follow();
             left.Place();
             right.Place();

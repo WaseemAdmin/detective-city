@@ -141,3 +141,37 @@ An early build moved a static pose because generic clip sampling needed an activ
 | 1920 × 1080 | 464 | 56.17 | 17.80 | 21.03 | 24.27 | 768 / 962 MiB |
 
 The same offscreen route and GTX 1050 were used as in DC-002. These results are lower than DC-002. The change in frame time between resolutions alone cannot identify the bottleneck. Profile animation sampling, skinning, shadow passes and geometry before increasing street density. VRAM is measured across the entire adapter. The interactive Editor and Web player were not benchmarked.
+
+## Old town movement and performance · DC-004
+
+The playable area remains unchanged. The earlier [motion study](StationStreet-Motion.mp4) and the [old town capture](StationStreet-OldTown.mp4) use a 30 fps scripted Unity Editor camera. The new clip samples the final poses in an isolated Unity copy. Windows measurements come from the original project.
+
+### Why frame time increased
+
+A fresh run of the unmodified DC-003 Windows executable reached 50.99 FPS at 1080p. To isolate causes, a temporary probe in the copy held the opening camera still. It used a 1920 × 1080 render target, Direct3D 11, a synchronous one-pixel readback, and 100-frame phases with 12 settling frames excluded. The test changed the player deformation settings between builds. Each subsequent row disables one additional component in the same build.
+
+| Opening view | Original deformation, ms | GPU deformation, ms |
+| --- | ---: | ---: |
+| Animated lead visible | 18.47 | 7.17 |
+| Pause gait script | 18.31 | 7.30 |
+| Also hide skinned renderer | 6.98 | 6.28 |
+| Also disable player | 6.39 | 6.13 |
+| Also disable sun shadows | 5.26 | 4.79 |
+
+The visible 167,882-vertex skinned mesh accounted for most of the regression under the previous settings. Pausing pose sampling alone changed little. The GPU setting recovered 11.30 ms in the matched opening view without removing geometry. These measurements include synchronization and cannot separate computation from driver stalls. In the main project both gpuSkinning and meshDeformation were set to 1. This project-wide change has been exercised in the Windows street study. The separate Web case still needs a fresh build and regression test.
+
+### Final Windows route on the GTX 1050
+
+| Target | Timed frames | Mean FPS | Mean ms | P95 ms | P99 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1920 × 1080 | 1,433 | 173.73 | 5.76 | 7.15 | 8.87 |
+| 1280 × 720 | 1,697 | 205.75 | 4.86 | 6.00 | 6.92 |
+
+One run per resolution using the DC-002 route above. Each reached z = 0.99, entered the café at x = 5.96 or 5.97, and exited with code 0. Both recorded ankle width 0.201 m and wrist width 0.493 m at rest, versus 0.392 m and 0.709 m before. Forward foot separation ranged from −0.703 to +0.715 m and settled to 0.011 m. The new stance check fails on a wide or collapsed pose. The route includes the updated camera, static batching and revised geometry, so the full speedup cannot be assigned to a single change.
+
+### Code responsibilities and remaining checks
+
+- StreetPosture.Relax rotates each arm and thigh after sampling, compensates shoe rotation and reduces toe flare. StreetGait.Pose advances the walk and run cycles over 1.56 and 2.42 m respectively. StreetSatchel.Follow keeps the smaller bag closer to the torso.
+- StreetWalker.Advance ramps manual velocity. FollowTravel damps facing, caps follow lag at 28 cm and eases the camera back 24 cm when running. PlaceCamera sweeps the complete offset against obstacles. StreetMouseLook.Filter retained the full scripted 90° yaw and −14° pitch input at 30, 60, 120 and 144 Hz. The timed route drives Step directly. Manual acceleration, abrupt reversals, mouse capture and focus recovery still require hands-on testing.
+- StreetDistrict positions the retained landmarks and stone roadway. StreetHeritage assembles the workshops, shutters, arches and iron balconies. StreetShopSigns and StreetLettering render occluded signage. StreetCars adds paint variation, plates and chassis shading. StreetBatches combines compatible cubes and cylinders by material and street section at startup while retaining collisions.
+- BAND QA reviewed the source and follow-up with GPT-6.1-Terra. Inspect foot sliding, satchel clipping, label legibility and performance in interactive play before expanding the map.

@@ -8,7 +8,11 @@
 
 This AI-generated image establishes the art direction. The Web case retains the earlier prototype. The independent Station Street study is playable from behind the detective. [Unity movement study](StationStreet-Motion.mp4)
 
-Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a contemporary coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
+Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a historic coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
+
+### Historic street revision · DC-004
+
+Keep the same route. The art direction is an older Mediterranean station quarter in the present day. Stone setts, mixed roof heights, timber shutters, iron balconies, workshop doors, traditional shop signs and the clock anchor the scene. French lettering is a provisional visual choice. The bookshop and hotel are exterior scenery. Parked cars and pedestrians remain stationary. The detective uses the existing character model with a narrower stance, relaxed arms and a closer satchel. Evaluate the [Unity walk, run and camera study](StationStreet-OldTown.mp4) before extending the city.
 
 ### Station Street study
 

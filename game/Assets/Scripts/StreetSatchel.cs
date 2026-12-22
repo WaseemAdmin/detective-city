@@ -15,9 +15,9 @@ namespace DetectiveCity
             spine = chest;
             bag = new GameObject("Case satchel").transform;
             bag.SetParent(pelvis, false);
-            bag.localPosition = new Vector3(-.042f, -.015f, -.19f);
+            bag.localPosition = new Vector3(-.022f, -.015f, -.203f);
             bag.localRotation = Quaternion.Euler(4, 9, -6);
-            bag.localScale = new Vector3(.87f, .92f, .88f);
+            bag.localScale = new Vector3(.81f, .9f, .85f);
             Panel(bag, leather, Vector3.zero, new(.335f, .255f, .11f));
             Panel(bag, leather, new(0, .053f, -.072f), new(.344f, .175f, .042f));
             foreach (float x in new[] { -.108f, .108f })
@@ -39,12 +39,12 @@ namespace DetectiveCity
             top.x = .137f;
             path[0] = new Vector3(-.12f, .09f, -.20f);
             path[1] = Vector3.Lerp(path[0], chest, .45f) + new Vector3(0, 0, -.092f);
-            path[2] = chest + new Vector3(.063f, -.04f, -.228f);
-            path[3] = top + new Vector3(0, .042f, -.174f);
+            path[2] = chest + new Vector3(.063f, -.04f, -.203f);
+            path[3] = top + new Vector3(0, .042f, -.159f);
             path[4] = top + new Vector3(0, .097f, -.048f);
             path[5] = top + new Vector3(0, .077f, .074f);
-            path[6] = chest + new Vector3(.088f, -.025f, .148f);
-            path[7] = new Vector3(-.085f, .19f, .19f);
+            path[6] = chest + new Vector3(.088f, -.025f, .123f);
+            path[7] = new Vector3(-.085f, .19f, .153f);
             path[8] = new Vector3(-.19f, .083f, .064f);
             path[9] = new Vector3(-.17f, .062f, -.179f);
             for (int i = 0; i < links.Length; i++)

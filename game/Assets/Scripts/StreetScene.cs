@@ -30,6 +30,7 @@ namespace DetectiveCity
             foreach (GameObject model in Models) templates.Add(model.name, model);
             LightStreet();
             new StreetDistrict(this).Build();
+            gameObject.AddComponent<StreetBatches>().Combine(transform);
             var reflection = new GameObject("Shop reflections").AddComponent<ReflectionProbe>();
             reflection.transform.position = new Vector3(-1, 2, 3);
             reflection.size = new Vector3(48, 22, 62);
@@ -91,7 +92,7 @@ namespace DetectiveCity
         void Spawn()
         {
             var player = new GameObject("Detective");
-            player.transform.position = new Vector3(.38f, .005f, -9);
+            player.transform.position = new Vector3(.38f, .022f, -9);
             var controller = player.AddComponent<CharacterController>();
             controller.skinWidth = .022f;
             controller.minMoveDistance = 0;

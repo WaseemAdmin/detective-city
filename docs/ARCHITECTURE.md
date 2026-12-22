@@ -107,3 +107,18 @@ For the first integration, check response time, invalid model output, duplicate 
 | Verification | Playthrough checks, controls, stability, performance targets and judging access. |
 
 Record architecture decisions and their rationale in [DECISIONS.md](DECISIONS.md).
+
+## Station Street rendering test
+
+DC-002 retains URP 17.7 and adds Unity's built-in image conversion module for PNG capture. The scene stores references to FBX models, URP materials and an HDR sky. `StreetScene` assembles it at runtime. `StreetDistrict` places façades, pavement and obstacles. `StreetCafe` builds the entrance and seating. `StreetWalker` separates keyboard/mouse input from camera-relative movement. `StreetGait` skins the detective's lower body and drives it by distance travelled. `StreetSatchel` fits the bag to the pelvis. The ASP.NET Core host and Web investigation are independent of this scene.
+
+The measured build used Unity 6000.7.1f1 for Windows x86-64, Direct3D 11 and the local NVIDIA GeForce GTX 1050 with 4 GiB. Each row represents one final run. NVIDIA memory figures are adapter-wide samples, including the desktop and other applications.
+
+| Render target | Frames | Mean FPS | Mean ms | P95 ms | P99 ms | GPU memory before / sampled peak |
+|---|---:|---:|---:|---:|---:|---:|
+| 1280 × 720 | 1,245 | 150.85 | 6.63 | 8.08 | 9.22 | 855 / 1,005 MiB |
+| 1920 × 1080 | 1,173 | 141.99 | 7.04 | 8.32 | 10.26 | 848 / 1,025 MiB |
+
+Run the built player with `-batchmode -force-d3d11 -street-test` for 720p and add `-full-hd` for 1080p. The test explicitly renders the camera into the selected target and synchronizes by reading one pixel each frame. It excludes 90 warm-up frames and full-image exports. The approximately 8.25-second timed route walks 10 m and turns 90 degrees toward the café. A subsequent untimed walk ended inside at (5.96, 0.02, 0.99) in both runs. Check the player log for `STREET frames`, `STREET cafe entry` and exit code 0. Inspect the distinct arrival and turn PNGs under `Builds/Street/Measurements`. Earlier attempts without explicit camera rendering produced identical images and were discarded.
+
+These are offscreen rendering measurements. They exclude display presentation, interactive UI, moving traffic and live dialogue. They do not establish sustained performance for an expanded city, the Web player or the Unity Editor. Use **H** during interactive play to check the actual Game view.

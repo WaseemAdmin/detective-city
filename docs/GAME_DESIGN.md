@@ -6,17 +6,17 @@
 
 ![AI concept art of a detective walking toward the station and café at sunset](StationStreet-Concept.png)
 
-This AI-generated image establishes the art direction. The current playable build still uses the earlier prototype assets and camera.
+This AI-generated image establishes the art direction. The Web case retains the earlier prototype. The independent Station Street study is playable from behind the detective. [Actual Windows player frame](StationStreet-Player.png)
 
 Follow the detective at street level from behind, slightly off center. Keep the path ahead, shop entrances and nearby people visible. Build a contemporary coastal district with distinct landmarks, natural human proportions, believable walking and turning, detailed stone façades and worn materials. Use the station clock, café awning and office entrance to guide exploration. Aim for a connected, freely explorable city. The case must still work if the player visits the office first.
 
-### Next visual test
+### Station Street study
 
-Build one short, walkable stretch of pavement with a rigged detective, a working entrance and a recognizable station or café frontage. Compare real gameplay frames with the reference at the same camera height. Verify close-ups, turns near walls, contact between shoes and pavement, and readable clues. Record resolution, frame times and graphics memory on the development GPU before extending the street.
+DC-002 includes one walkable street, a detective with a procedural lower-body rig and an accessible café. Compare real gameplay frames with the reference at the same camera height. Verify close-ups, turns near walls, contact between shoes and pavement, and readable clues. Record resolution, frame times and graphics memory on the development GPU before extending the street.
 
-The previous cube character and street mockup were rejected. Only the camera and movement work are candidates for reuse. Unity identified a GeForce GTX 1050 with 4 GiB dedicated memory during the local camera test. Browser adapter selection and performance in a detailed scene are unverified. The current project uses URP. No HDRP migration has been approved.
+The first street uses URP Lit with physically based materials. The main character uses a clothed mesh, procedural leg movement and a separate satchel. A realistic face, natural joint movement and convincing ground contact need additional polish. The earlier cube mockup was set aside. See [hardware measurements](ARCHITECTURE.md#station-street-rendering-test).
 
-The [Poly Haven modular apartment façade](https://polyhaven.com/a/modular_urban_apartments_facade) is a [CC0](https://polyhaven.com/license) candidate. The 1K FBX and 14 accompanying texture files were verified against the publisher's manifest in a local staging folder. They have not been imported into the game.
+Modular apartment windows, trim, street furniture, people, vehicles, textures and the sky are documented in the [asset register](StreetAssets.md).
 
 ## Concept brief
 

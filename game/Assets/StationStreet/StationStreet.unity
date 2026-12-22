@@ -1,0 +1,217 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 2
+    m_PVRDenoiserTypeIndirect: 2
+    m_PVRDenoiserTypeAO: 2
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &1501358776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1501358778}
+  - component: {fileID: 1501358777}
+  m_Layer: 0
+  m_Name: Station Street
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1501358777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501358776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33171674048d2bd408b7433632c0e894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectiveCity.StreetScene
+  Models:
+  - {fileID: 919132149155446097, guid: 3bc04c832f0c2284d8cd8f0b7f76c20c, type: 3}
+  - {fileID: 919132149155446097, guid: 00dd9c6a0510a334f8f974d6683a17e8, type: 3}
+  - {fileID: 919132149155446097, guid: cdc596280388e684ab5fe7de847db3ac, type: 3}
+  - {fileID: 919132149155446097, guid: d71f4d39351824c428fb708ce552f15d, type: 3}
+  - {fileID: 919132149155446097, guid: 999739d789806fe4e94b1b0934101b4c, type: 3}
+  - {fileID: 919132149155446097, guid: 93d58e4057f022948aa56f595cf68712, type: 3}
+  - {fileID: 919132149155446097, guid: fbf99f8ca7bacbf4eb4aa8f42b035032, type: 3}
+  - {fileID: 919132149155446097, guid: 2e5f3e9042a9fc84a88f35a7665b556e, type: 3}
+  - {fileID: 919132149155446097, guid: fa14050f7eead9a418313778cdd0790e, type: 3}
+  - {fileID: 919132149155446097, guid: f5336f4f20841c24f9e1500ac4978ee7, type: 3}
+  - {fileID: 919132149155446097, guid: 26a75a0492ae1004498cdf0aaeabbed5, type: 3}
+  - {fileID: 919132149155446097, guid: 1851e176db12fd74ea82575462cbc48b, type: 3}
+  - {fileID: 919132149155446097, guid: 70a5cfc0c146f694cb9f0acf878743a6, type: 3}
+  - {fileID: 919132149155446097, guid: fc67c177790314d41898652a28a78a09, type: 3}
+  Facade: {fileID: 919132149155446097, guid: 213b703df80a14845b55ed093af0e83d, type: 3}
+  Surfaces:
+  - {fileID: 2100000, guid: 8e0d3dbab65b6894aaa42152d2ed60b8, type: 2}
+  - {fileID: 2100000, guid: 0d6c608f8b690f547b164ad5c37a9419, type: 2}
+  - {fileID: 2100000, guid: a01fa09974c49ac42b2e7421133036f9, type: 2}
+  - {fileID: 2100000, guid: 70786c6df16210f4797f2734387f248e, type: 2}
+  - {fileID: 2100000, guid: ed397f0fb9fe2244691c17b7525f94ce, type: 2}
+  - {fileID: 2100000, guid: 8fd4dfd883e437d4087bde9230c9f181, type: 2}
+  - {fileID: 2100000, guid: 9e95b4d59d302584abde88c4440f988a, type: 2}
+  - {fileID: 2100000, guid: 537d09889a9b5fb4aa5842decfebdc97, type: 2}
+  - {fileID: 2100000, guid: 54283002d57c6f84186a03e010bee59a, type: 2}
+  - {fileID: 2100000, guid: 7c0d1a4760fdd2347886d5c82b4f58e8, type: 2}
+  - {fileID: 2100000, guid: 2c2817f81140af549ba722599a23cf2b, type: 2}
+  - {fileID: 2100000, guid: 293a349fdad811848a1f490d7e534052, type: 2}
+  - {fileID: 2100000, guid: 1928efdd6ab984c48adc21400bde4b03, type: 2}
+  - {fileID: 2100000, guid: ea297f45834ba3f42a1c710af14b497f, type: 2}
+  - {fileID: 2100000, guid: 0d11c1e8a1fcbc84d8954294c000e530, type: 2}
+  - {fileID: 2100000, guid: de5e2004159631946852bcb832276afe, type: 2}
+  - {fileID: 2100000, guid: 9845774477da70a4eae222d9f8d59f24, type: 2}
+  - {fileID: 2100000, guid: d7567fee7f5234b419083d45f38ca277, type: 2}
+  - {fileID: 2100000, guid: 5fe6fd35d12ac6a438aa1c82571ebc54, type: 2}
+  - {fileID: 2100000, guid: d38e72cc42852d84ea5ec2e2e26f5817, type: 2}
+  - {fileID: 2100000, guid: 04c5763ad9a93f04090769540b7149e4, type: 2}
+  - {fileID: 2100000, guid: e6ccd71951639f74c8c9d59a03541007, type: 2}
+  - {fileID: 2100000, guid: 30e8148c0cceac448855947b427958a2, type: 2}
+  - {fileID: 2100000, guid: c93b2704170eddd4e894f9327557b711, type: 2}
+  - {fileID: 2100000, guid: 633b1a0da524c5a429396981af807e84, type: 2}
+  - {fileID: 2100000, guid: fabea0cc33f26b34bb3903a3128c4add, type: 2}
+  - {fileID: 2100000, guid: 7181140217ce7c54b9d9c8e16fd65968, type: 2}
+  - {fileID: 2100000, guid: 06328046ec34b6e44ac6e87001f19762, type: 2}
+  - {fileID: 2100000, guid: d74bc4a84e048bd49811632e6172e016, type: 2}
+  Sky: {fileID: 2100000, guid: cd9652ec56b93c74ba51336dbbefcb1a, type: 2}
+--- !u!4 &1501358778
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501358776}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1501358778}

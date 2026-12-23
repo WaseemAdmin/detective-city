@@ -10,6 +10,7 @@ namespace DetectiveCity
         Renderer horseSkin;
         BellCarriageClyde freight;
         BellCarriagePull pull;
+        internal BellCarriageCart Cart { get; private set; }
         AnimationClip idle;
         Transform mount;
         BellCarriageHarness harness;
@@ -43,6 +44,7 @@ namespace DetectiveCity
             }
             var cart = new BellCarriageCart(finish);
             cart.Build(street, team);
+            carriage.Cart = cart;
             if (carriage.freight != null)
             {
                 var body = team.gameObject.AddComponent<Rigidbody>();

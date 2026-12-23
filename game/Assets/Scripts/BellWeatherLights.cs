@@ -11,39 +11,40 @@ namespace DetectiveCity
         {
             if (createSky) RenderSettings.skybox = BellWeatherSky.Create(street);
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color32(186, 196, 214, 255);
-            RenderSettings.ambientEquatorColor = new Color32(157, 164, 179, 255);
-            RenderSettings.ambientGroundColor = new Color32(112, 104, 105, 255);
+            RenderSettings.ambientSkyColor = new Color32(171, 184, 209, 255);
+            RenderSettings.ambientEquatorColor = new Color32(119, 134, 153, 255);
+            RenderSettings.ambientGroundColor = new Color32(76, 64, 60, 255);
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogStartDistance = 10;
-            RenderSettings.fogEndDistance = 96;
-            RenderSettings.fogColor = new Color32(163, 176, 195, 255);
+            RenderSettings.fogStartDistance = 5;
+            RenderSettings.fogEndDistance = 88;
+            RenderSettings.fogColor = new Color32(155, 178, 198, 255);
         }
 
         public static Light Build(Transform root)
         {
             var sun = NewLight(root, "Cloud break", Vector3.zero);
             sun.type = LightType.Directional;
-            sun.transform.localRotation = Quaternion.LookRotation(new Vector3(-.24f, -.57f, -.79f));
-            sun.color = new Color32(247, 226, 214, 255);
-            sun.intensity = .82f;
+            sun.transform.localRotation = Quaternion.LookRotation(new Vector3(-.19f, -.44f, -.91f));
+            sun.color = new Color32(255, 212, 166, 255);
+            sun.intensity = 1.11f;
             sun.shadows = LightShadows.Soft;
-            sun.shadowStrength = .65f;
+            sun.shadowStrength = .90f;
             sun.shadowBias = .34f;
             sun.shadowNormalBias = .48f;
             // The shared URP asset otherwise replaces the light's bias and detaches close shadows.
             var shadow = sun.GetUniversalAdditionalLightData();
             shadow.usePipelineSettings = false;
-            shadow.softShadowQuality = SoftShadowQuality.Medium;
+            shadow.softShadowQuality = SoftShadowQuality.High;
             // Broaden the forecourt pools by moving their centres toward the walking line.
-            Spill(root, new Vector3(3.44f, 2.20f, -.45f), 3.8f, .60f);
-            Spill(root, new Vector3(3.44f, 2.20f, 4.4f), 3.8f, .60f);
-            Spill(root, new Vector3(-3.66f, 3.19f, 4.97f), 5.4f, 1.35f);
-            Spill(root, new Vector3(-3.92f, 3.89f, 12.97f), 5, 1.44f);
-            Spill(root, new Vector3(4.76f, 3.94f, 6), 5, 1.32f);
-            Spill(root, new Vector3(4.76f, 4.39f, 12), 5, 1.32f);
-            Spill(root, new Vector3(-5.7f, 3.9f, 18), 5, 1.48f);
+            Spill(root, new Vector3(3.78f, 2.40f, -.325f), 4.8f, 1.54f);
+            Spill(root, new Vector3(-4.28f, 2.18f, 7.82f), 2.75f, .92f);
+            Spill(root, new Vector3(3.78f, 2.40f, 4.325f), 4.8f, 2.65f);
+            Spill(root, new Vector3(-3.66f, 3.19f, 4.97f), 6.1f, 3.3f);
+            Spill(root, new Vector3(-3.92f, 3.89f, 12.97f), 6, 3.4f);
+            Spill(root, new Vector3(4.76f, 3.94f, 6), 6, 3.1f);
+            Spill(root, new Vector3(4.76f, 4.39f, 12), 6, 3.1f);
+            Spill(root, new Vector3(-5.7f, 3.9f, 18), 6, 3.6f);
 #if UNITY_EDITOR
             var probes = new List<Vector3>();
             for (int z = -8; z <= 44; z += 2)

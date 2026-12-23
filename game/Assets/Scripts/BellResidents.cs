@@ -54,7 +54,7 @@ namespace DetectiveCity
         void Advance(float dt)
         {
             time = Mathf.Repeat(time + dt, 36);
-            float watch = Mathf.Repeat(time, 9);
+            float watch = Mathf.Repeat(time, 12);
             float turn = Ease(watch, 2, 3.4f) - Ease(watch, 5.4f, 6.5f);
             constable.Pose(Place(4.03f, 2.98f), -118 - 16*turn, 0, time*2.1f,
                 14*Mathf.Sin(1.3f*time) - 30*turn, 1.4f*turn);

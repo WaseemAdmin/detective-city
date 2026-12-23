@@ -33,6 +33,7 @@ namespace DetectiveCity
             g.Box(timber,new(-3.48f,.437f,z),new(.07f,.095f,1.84f),pitch:Slope(z));
             g.Rod(iron,new(-3.23f,2.51f,6.2f),new(-3.23f,2.51f,8.8f),.034f);
             Awning();
+            StallFittings();
             for (int row = 0; row < 3; row++)
             {
                 float at = 7.04f + row*.565f;
@@ -40,6 +41,33 @@ namespace DetectiveCity
             }
             Freight(-4.33f,11.78f);
             BookBarrow();
+        }
+
+        void StallFittings()
+        {
+            // Shelves remain inside the shutter recess, clear of the seller's working lane.
+            for (int shelf = 0; shelf < 2; shelf++)
+            {
+                float h = 1.24f + shelf*.52f;
+                g.Box(timber, new(-5.46f,h,7.55f), new(.38f,.044f,2.42f));
+                for (int i = 0; i < 7; i++)
+                {
+                    var jar = new Vector3(-5.44f,h+.023f,6.52f+i*.315f);
+                    float rise = .17f + .023f*((i*7+shelf)%5);
+                    bool tall = i%3 == shelf;
+                    var cap = jar + Vector3.up*rise;
+                    var clay = tall ? wine : pine;
+                    g.Rod(clay,jar,cap,.095f,.104f,12);
+                    g.Rod(clay,cap,cap+Vector3.up*.039f,.104f,.065f,12);
+                    g.Rod(frame,cap+Vector3.up*.039f,cap+Vector3.up*.055f,.081f,.077f,12);
+                    g.Box(frame,jar+new Vector3(.099f,rise*.54f,0),new(.011f,.061f,.091f));
+                }
+            }
+            var lamp = new Vector3(-4.28f, 2.42f, 7.82f);
+            g.Rod(iron,lamp,lamp+Vector3.up*.48f,.011f);
+            g.Rod(glow,lamp-Vector3.up*.12f,lamp+Vector3.up*.045f,.071f,.086f,12);
+            g.Rod(iron,lamp+Vector3.up*.04f,lamp+Vector3.up*.14f,.17f,.045f,16);
+            g.Rod(brass,lamp-Vector3.up*.136f,lamp-Vector3.up*.111f,.062f,.08f,12);
         }
 
         void Awning()
@@ -79,11 +107,19 @@ namespace DetectiveCity
                 var basePoint = p + new Vector3((i-1.5f+.5f*layer)*.108f, .035f+layer*.069f,
                     (j-2+.5f*layer)*.095f);
                 float r = .043f + .002f*((i+2*j)%3);
-                var mid = basePoint + Vector3.up*r;
-                var crown = mid + new Vector3(.009f, fruit == pear ? .076f : .041f, 0);
-                g.Rod(fruit,basePoint,mid,.021f,r,7);
-                g.Rod(fruit,mid,crown,r,fruit == pear ? .016f : .026f,7);
-                if (layer > 0) g.Rod(timber,crown,crown+new Vector3(.007f,.016f,0),.004f,sides:4);
+                float variation = Mathf.Sin(35*i + 12*j + 4*layer + p.z);
+                var lean = new Vector3(.008f*variation, 0, .006f*Mathf.Cos(i*5+j));
+                var mid = basePoint + Vector3.up*r + lean;
+                var shoulder = mid + Vector3.up*(.026f + variation*.004f);
+                var crown = mid + lean + Vector3.up*(fruit == pear ? .068f : .041f);
+                float top = r*(fruit == pear ? .69f : .84f);
+                g.Rod(fruit,basePoint,mid,.025f,r,9);
+                g.Rod(fruit,mid,shoulder,r,top,9);
+                g.Rod(fruit,shoulder,crown,top,.014f,9);
+                if (layer == 0) continue;
+                g.Rod(timber,crown,crown+lean+Vector3.up*.017f,.002f,sides:4);
+                if (variation > .35f)
+                    g.Box(pine,crown+new Vector3(.014f,.011f,0),new(.028f,.002f,.012f),roll:22,yaw:15);
             }
         }
 

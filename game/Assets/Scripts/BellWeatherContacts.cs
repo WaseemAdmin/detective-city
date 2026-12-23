@@ -10,6 +10,7 @@ namespace DetectiveCity
     {
         readonly Transform street;
         readonly BellStreet owner;
+        readonly BellCarriageCart cart;
         readonly List<(Transform ankle, Transform toe, float scale)> boots = new();
         readonly Mesh mesh = new() { name = "Boot and hoof shadows" };
         readonly Vector3[] vertices;
@@ -30,7 +31,8 @@ namespace DetectiveCity
                 boots.Add((Joint("RightFoot"), Joint("RightToeBase"), root.localScale.y));
             }
 
-            int count = boots.Count + 4;
+            cart = owner.GetComponent<BellCarriage>().Cart;
+            int count = boots.Count + 4 + 4 + 1; // Hooves, wheel contacts and bed shade.
             vertices = new Vector3[count * 4];
             var uv = new Vector2[vertices.Length];
             var indices = new int[count * 6];
@@ -125,6 +127,18 @@ namespace DetectiveCity
                 Patch(boots.Count + i, local.MultiplyPoint3x4(position), local.MultiplyVector(forward),
                     .20f * size, .24f * size, false);
             }
+            // Project actual hub locations, including the rotated alternate team.
+            var front = local.MultiplyPoint3x4(cart.WheelCentre(0));
+            var rear = local.MultiplyPoint3x4(cart.WheelCentre(2));
+            Vector3 axis = rear - front;
+            var bed = Vector3.zero;
+            for (int i = 0; i < 4; i++)
+            {
+                var hub = local.MultiplyPoint3x4(cart.WheelCentre(i));
+                Patch(boots.Count+4+i,hub,axis,.16f,.32f,false);
+                bed += hub*.25f;
+            }
+            Patch(boots.Count+8,bed,axis,1.03f,1.47f,false);
             mesh.SetVertices(vertices);
             mesh.RecalculateBounds();
         }

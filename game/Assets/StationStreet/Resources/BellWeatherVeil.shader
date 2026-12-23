@@ -35,7 +35,7 @@ Shader "DetectiveCity/BellWeatherVeil"
                     p += float3(.53*(t-.5), 8.5*(1-t), .27*t);
                     p += right * (.0045*v.corner.x) + float3(-.004,.068,-.002)*v.corner.y;
                     float fade = smoothstep(.85,3,distanceToEye)*(1-smoothstep(9,22,distanceToEye));
-                    o.tint = half4(.64,.72,.78,.16 * fade);
+                    o.tint = half4(.55,.68,.82,.22 * fade);
                 }
                 else if (v.kind.x < 1.5)
                 {
@@ -44,11 +44,17 @@ Shader "DetectiveCity/BellWeatherVeil"
                     p += (right*v.corner.x + up*v.corner.y) * (.44 + t*2.34);
                     o.tint = half4(.26,.275,.31,.19*(1-t)*smoothstep(0,.1,t));
                 }
+                else if (v.kind.x > 2.5)
+                {
+                    float wind = sin(phase * 6.28 + _Seconds * .32);
+                    p += right*v.corner.x*3.6 + up*v.corner.y*1.06 + float3(.91*wind,0,0);
+                    o.tint = half4(.48,.59,.68,.102*smoothstep(4,11,distanceToEye));
+                }
                 else
                 {
                     p += SafeNormalize(_WorldSpaceCameraPos - p) * .27;
-                    p += (right*v.corner.x + up*v.corner.y) * .70;
-                    o.tint = half4(1,.59,.27,.24*smoothstep(.65,2,distanceToEye));
+                    p += (right*v.corner.x + up*v.corner.y) * 1.46;
+                    o.tint = half4(1,.49,.14,.29*smoothstep(.65,2,distanceToEye));
                 }
                 o.phase = v.kind;
                 o.pos = TransformWorldToHClip(p);
@@ -58,7 +64,7 @@ Shader "DetectiveCity/BellWeatherVeil"
             half4 Frag(Varying i):SV_Target
             {
                 float r = saturate(1 - dot(i.local,i.local));
-                if (i.phase.x > 1.5) r = pow(r, 4) * .68 + pow(r, 19)*.32;
+                if (i.phase.x > 1.5 && i.phase.x < 2.5) r = pow(r, 4) * .68 + pow(r, 19)*.32;
                 else if (i.phase.x > .5)
                 {
                     float2 q = i.local*5 + i.phase.y*16 + _Seconds*.2;

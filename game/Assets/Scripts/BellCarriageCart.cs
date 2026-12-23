@@ -36,6 +36,8 @@ namespace DetectiveCity
                     (i < 2 ? Front : Rear), Vector3.right);
         }
 
+        internal Vector3 WheelCentre(int index) => wheels[index].position;
+
         public float FrontDegrees => Rotation(wheels[0]);
         public float RearDegrees => Rotation(wheels[2]);
 

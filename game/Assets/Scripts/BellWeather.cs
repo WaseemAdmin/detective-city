@@ -45,11 +45,20 @@ namespace DetectiveCity
             var tone = profile.Add<Tonemapping>();
             tone.mode.Override(TonemappingMode.Neutral);
             var colour = profile.Add<ColorAdjustments>();
-            colour.postExposure.Override(.10f);
-            colour.contrast.Override(-4f);
-            colour.saturation.Override(-5f);
+            colour.postExposure.Override(.24f);
+            colour.contrast.Override(12f);
+            colour.saturation.Override(-9f);
+            var bloom = profile.Add<Bloom>();
+            bloom.threshold.Override(.89f);
+            bloom.intensity.Override(.245f);
+            bloom.scatter.Override(.62f);
+            var shade = profile.Add<Vignette>();
+            shade.intensity.Override(.21f);
+            shade.smoothness.Override(.48f);
+            street.Own(bloom);
+            street.Own(shade);
             var balance = profile.Add<LiftGammaGain>();
-            balance.gamma.Override(new Vector4(.994f, 1, 1.006f, .045f));
+            balance.gamma.Override(new Vector4(.99f, 1, 1.009f, .012f));
             balance.gain.Override(new Vector4(1.012f, 1, .986f, 0));
 
             street.Own(tone);
@@ -122,7 +131,7 @@ namespace DetectiveCity
 
             var seed = new System.Random(1890);
             float Random() => (float)seed.NextDouble();
-            for (int i = 0; i < 1650; i++)
+            for (int i = 0; i < 3200; i++)
             {
                 float z = -9 + Random() * 55;
                 Card(new Vector3(8.2f * Random() - 4.1f, .075f * Mathf.Max(z - 6, 0), z), 0, Random());
@@ -144,6 +153,12 @@ namespace DetectiveCity
                 }
             }
             for (int i = 0; i < 3; i++) Card(new Vector3(5, 4.01f + .45f * i, 6 + i * 6), 2, 0);
+            // Ground-level mist disperses before the viewer can see an individual card.
+            for (int i = 0; i < 26; i++)
+            {
+                float z = 3 + 1.45f*i;
+                Card(new Vector3(7.4f*Random()-3.7f, .075f*Mathf.Max(z-6,0)+.47f, z),3,Random());
+            }
             foreach (var p in new[] { new Vector3(-2.614f,16.34f,50.42f), new Vector3(-1.228f,20.39f,62.42f) })
                 for (int i = 0; i < 12; i++) Card(p, 1, i / 12f);
 

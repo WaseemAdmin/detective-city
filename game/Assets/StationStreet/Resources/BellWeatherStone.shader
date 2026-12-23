@@ -77,7 +77,14 @@ Shader "DetectiveCity/BellWeatherStone"
                 }
                 else
                 {
-                    stone.albedo *= (1.05h - .19h * soot - .13h * rainTrace) * (1 - .23h * damp);
+                    // Soot run-off and salt collect below the string course and in the joints.
+                    stone.albedo *= (1.06h - .27h * soot - .22h * rainTrace) * (1 - .38h * damp);
+                    if (_Street == 0)
+                    {
+                        half streak = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv * float2(2.4,.16)).g;
+                        half dirt = (1 - abs(n.y)) * (1 - smoothstep(.08h,.37h,streak));
+                        stone.albedo *= 1 - dirt * (.16h + .31h*cavity);
+                    }
                     stone.smoothness = saturate(.065h + smoothness * _Smoothness + .12h * damp);
                 }
                 stone.occlusion = lerp(.32h, 1.0h, arm.r) * (1 - .12h * damp);
@@ -90,10 +97,13 @@ Shader "DetectiveCity/BellWeatherStone"
                     half rut = (1 - smoothstep(.04,.39,abs(abs(p.x)-.92))) * (1 - smoothstep(8, 10, p.z));
                     float pool = .69*Basin(p.xz*float2(1.17,.66)+2.33)
                         + .22*Basin(p.xz*3.21) + .16*arm.r - .08*arm.g;
-                    wet = _Street * smoothstep(.555,.69,pool+.095*rut+.084*damp);
-                    stone.albedo *= 1 - .30*wet - .065*rut;
+                    // Follow BellStreet.Offset through the first bend before the mask fades out.
+                    float across = abs(p.x - 3.85*smoothstep(10.0,27.0,p.z));
+                    float gutter = (1 - smoothstep(.03,.46,abs(across-3.06))) * (1 - smoothstep(9,15,p.z));
+                    wet = _Street * smoothstep(.47,.70,pool+.095*rut+.084*damp+.12*gutter);
+                    stone.albedo *= 1 - .34*wet - .065*rut - .25*gutter;
                     stone.normalTS.xy *= 1 - .80*wet;
-                    stone.smoothness = lerp(clamp(stone.smoothness,.30,.61),.82h,wet);
+                    stone.smoothness = lerp(clamp(stone.smoothness,.30,.55),.745h,wet);
                 }
             }
         ENDHLSL
@@ -121,9 +131,13 @@ Shader "DetectiveCity/BellWeatherStone"
             half3 Glint(float3 p, float3 ray, float3 lamp)
             {
                 float3 d = lamp - p;
-                float2 gap = (ray.xz * d.y / max(.06,ray.y) - d.xz) * float2(.84,.34);
-                float strength = saturate(1.0 - dot(d,d)*.007);
-                return half3(1,.47,.15) * strength * strength / (1 + 9*dot(gap,gap));
+                float d2 = dot(d,d);
+                float3 L = d * rsqrt(max(d2, 1e-4));
+                float3 e = ray - L;
+                float side = ray.x*L.z - ray.z*L.x;
+                float q = 18.0*dot(e,e) + 320.0*side*side;
+                float a = saturate(1.0 - .007*d2) / (1.0 + q);
+                return half3(1,.47,.15) * (a*a);
             }
 
             void Masonry(float3 p, float3 n, float4 tangent, out SurfaceData stone)
@@ -134,17 +148,19 @@ Shader "DetectiveCity/BellWeatherStone"
                 if (wet > 0)
                 {
                     float3 view = SafeNormalize(GetWorldSpaceViewDir(p));
-                    float3 water = normalize(n + float3(stone.normalTS.x,0,stone.normalTS.y)*.38);
+                    float3 water = normalize(n + float3(stone.normalTS.x,0,stone.normalTS.y)*(.34 + .45*wet));
                     float3 ray = reflect(-view,water);
                     half fresnel = pow(1 - saturate(dot(view,water)),4);
                     half3 sky = half3(.32,.36,.44) * smoothstep(.2,1,ray.y - abs(ray.x)*1.9 + .6);
-                    half3 fire = Glint(p,ray,float3(-4.08,3.6,4.97))
-                               + Glint(p,ray,float3(4,2.36,-.45)) + Glint(p,ray,float3(4,2.36,4.4))
-                               + Glint(p,ray,float3(5,4.01,6));
-                    // Local lamp sheen supplements the reflection probe without replacing its radiance.
+                    half3 fire = Glint(p,ray,float3(-4.08,3.605,4.97))
+                               + Glint(p,ray,float3(4.706,2.48,-.325))
+                               + Glint(p,ray,float3(4.706,2.48,4.325))
+                               + Glint(p,ray,float3(5,4.015,6));
                     half glancing = smoothstep(.01h,.18h,ray.y);
-                    stone.emission += wet * glancing * ((.025h + fresnel*.28h)*sky
-                        + .32h*min(fire,half3(.78h,.37h,.12h)));
+                    half face = smoothstep(.40h,.87h,stone.occlusion);
+                    half sheen = (.42h + .42h*fresnel)*face;
+                    stone.emission += wet*glancing*((.025h+.28h*fresnel)*sky
+                        + sheen*min(fire,half3(.82h,.39h,.125h)));
                 }
                 float3 detail = u*stone.normalTS.x + v*stone.normalTS.y;
                 float3 bitangent = cross(n,tangent.xyz)*tangent.w;

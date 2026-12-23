@@ -8,7 +8,7 @@ namespace DetectiveCity
         readonly BellGeometry g;
         readonly Material road, flags, stone, ashlar, slate, iron, glass, glow, wine, pine, frame, lettering;
         static float Height(float z) => BellStreet.Height(z);
-        readonly Material sandstone, timber, brick, boards, apple, pear;
+        readonly Material sandstone, timber, brick, boards, apple, pear, foliage;
 
         public BellBlock(BellGeometry geometry, Texture2D[] scans, List<Object> owned)
         {
@@ -46,6 +46,7 @@ namespace DetectiveCity
             sandstone = Scan("old_sandstone_02", 1.5f, new Color(.87f, .81f, .73f));
             brick = Scan("Bricks096", 2f, new Color(.78f,.73f,.69f), pair:true);
             boards = Scan("Wood080", 1.2f, new Color(.86f,.73f,.58f), wood:true, pair:true);
+            foliage = Finish("Winter ivy", new Color32(80, 96, 51, 255), .32f);
             apple = Finish("Russet apples", new Color32(161, 51, 27, 255), .37f);
             pear = Finish("Winter pears", new Color32(165, 159, 67, 255), .27f);
             slate = Finish("Slate", new Color32(58, 61, 70, 255), .42f);
@@ -60,7 +61,7 @@ namespace DetectiveCity
             glass = Finish("Reflected sky", new Color32(68, 78, 90, 255), .88f);
             glow = Finish("Gas mantle", new Color32(255, 193, 107, 255), .36f);
             glow.EnableKeyword("_EMISSION");
-            glow.SetColor("_EmissionColor", new Color(1.6f, .66f, .16f));
+            glow.SetColor("_EmissionColor", new Color(6f, 2.63f, .65f));
             Material Paint(string name, Color32 color, bool crossGrain = false)
             {
                 var m = Scan("weathered_peeling_timber", 1.1f, color, wood:true);
@@ -99,6 +100,7 @@ namespace DetectiveCity
             Terrace();
             kit.Report();
             ProduceStand();
+            StreetDetails();
             Passage(-1, 18);
             Passage(1, 34);
             Tower();

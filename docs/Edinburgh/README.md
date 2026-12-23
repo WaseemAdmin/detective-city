@@ -1,10 +1,12 @@
 # The Last Bell
 
-DC-010 · Clockmaker Street · 22 December 2026
+DC-012 · Clockmaker Street · 23 December 2026
+
+[Matched before and after views and Windows measurements](DC012/README.md) · [Entrance](DC012/Street.png) · [Watchmaker](DC012/Shop.png) · [Fruit stall](DC012/Stall.png) · [Bend](DC012/Bend.png) · [Delivery](DC012/Horse.png)
 
 The three images below are AI-generated concept references. They describe a single fictional city inspired by Edinburgh in 1890. Match them against gameplay at walking height. Keep the original render, build ID and camera position with every comparison.
 
-## Current in-engine result
+## Previous in-engine result · DC-010
 
 [Opening view](Street010.png) · [Detective](Face010.png) · [Cuff and fingers](Hand010.png) · [Façade](Facade010.png) · [Court](Court010.png) · [Window detail](Bay010.png) · [Bend](Bend010.png)
 

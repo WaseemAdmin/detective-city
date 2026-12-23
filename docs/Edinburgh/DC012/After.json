@@ -1,0 +1,1579 @@
+{
+    "arguments": [
+        "-bellOffscreen",
+        "-bellReport"
+    ],
+    "unity": "6000.7.1f1",
+    "operatingSystem": "Windows 10  (10.0.19045) 64bit",
+    "processor": "Intel(R) Core(TM) i7-8550U CPU @ 1.80GHz",
+    "gpu": "NVIDIA GeForce GTX 1050",
+    "graphicsApi": "Direct3D11",
+    "quality": "Ultra",
+    "mode": "offscreen",
+    "elapsedFrameBasis": "Wall-clock interval between completed manual camera renders with synchronous one-pixel readback.",
+    "batchMode": true,
+    "width": 1920,
+    "height": 1080,
+    "seed": 8008,
+    "adapterCapacityMiB": 4021,
+    "renderCount": 262,
+    "frames": 3452,
+    "slowerThan60": 88,
+    "slowerThan45": 24,
+    "processToFirstObservedRenderMs": 3034.6632,
+    "meanFps": 82.65705459942612,
+    "p95Ms": 14.764299999995956,
+    "fpsAtP95FrameTime": 67.73094559174996,
+    "p99Ms": 19.950000000001467,
+    "slowestMs": 104.62559999999854,
+    "secondsBelow45": 0.8854022999999883,
+    "cpuP95Ms": 14.7676,
+    "gpuP95Ms": -1.0,
+    "renderThreadP95Ms": -1.0,
+    "cpuTimingSamples": 3452,
+    "gpuTimingSamples": 0,
+    "renderThreadTimingSamples": 0,
+    "tenSlowestMs": [
+        104.62559999999854,
+        73.21780000000189,
+        53.18059999999747,
+        50.50380000000132,
+        48.69449999999631,
+        48.61349999999476,
+        46.750299999999356,
+        39.812200000000075,
+        39.47339999999855,
+        32.26730000000089
+    ],
+    "warmTextureBytes": 90609088,
+    "peakSampledTextureBytes": 90609088,
+    "lod": {
+        "forcedLod0": false,
+        "trianglesCounterAvailable": true,
+        "groupCount": 39
+    },
+    "occlusion": {
+        "cameraEnabled": true,
+        "drawCounterAvailable": true
+    },
+    "lighting": {
+        "maps": 0,
+        "mappedRenderers": 0,
+        "bakedProbes": 0
+    },
+    "streaming": {
+        "enabled": true
+    },
+    "instancing": {
+        "enabled": true,
+        "supported": true,
+        "maxReportedInstances": 88,
+        "maxReportedBatches": 1
+    },
+    "landmarks": [
+        {
+            "name": "approach",
+            "drawCalls": 574,
+            "triangles": 1576597,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 168,
+            "actor": {
+                "x": 0.3500000238418579,
+                "y": 0.021999895572662354,
+                "z": 1.962588906288147
+            },
+            "camera": {
+                "x": 1.2999999523162842,
+                "y": 1.5246714353561401,
+                "z": -1.2568269968032837
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 0.0,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "shop",
+            "drawCalls": 289,
+            "triangles": 809554,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 109,
+            "actor": {
+                "x": 3.5926108360290527,
+                "y": 0.14199984073638916,
+                "z": 1.9993493556976318
+            },
+            "camera": {
+                "x": 0.7920324802398682,
+                "y": 1.644670009613037,
+                "z": 0.14973855018615723
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 73.00000762939453,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "street",
+            "drawCalls": 574,
+            "triangles": 1576597,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 168,
+            "actor": {
+                "x": 0.3946622908115387,
+                "y": 0.021999895572662354,
+                "z": 1.9999910593032837
+            },
+            "camera": {
+                "x": 1.344531774520874,
+                "y": 1.5246607065200806,
+                "z": -1.2186049222946167
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 0.0,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "uphill",
+            "drawCalls": 368,
+            "triangles": 850424,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 110,
+            "actor": {
+                "x": 0.4947536587715149,
+                "y": 0.5384796857833862,
+                "z": 11.952096939086914
+            },
+            "camera": {
+                "x": 0.9870993494987488,
+                "y": 2.0411324501037598,
+                "z": 8.631941795349121
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 8.006836891174316,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "crossing",
+            "drawCalls": 320,
+            "triangles": 568230,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 97,
+            "actor": {
+                "x": 2.0926761627197266,
+                "y": 1.1989353895187378,
+                "z": 17.95795249938965
+            },
+            "camera": {
+                "x": 1.9614514112472534,
+                "y": 2.701592445373535,
+                "z": 14.604089736938477
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 18.68238067626953,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "corner",
+            "drawCalls": 139,
+            "triangles": 357338,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 65,
+            "actor": {
+                "x": -4.1954665184021,
+                "y": 1.3222538232803345,
+                "z": 17.99967384338379
+            },
+            "camera": {
+                "x": -0.9764299392700195,
+                "y": 2.824925422668457,
+                "z": 18.94967269897461
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 270.0,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "return to street",
+            "drawCalls": 694,
+            "triangles": 1992612,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 213,
+            "actor": {
+                "x": 2.0470869541168213,
+                "y": 1.2022675275802612,
+                "z": 17.999996185302734
+            },
+            "camera": {
+                "x": 2.178269863128662,
+                "y": 2.7049384117126465,
+                "z": 21.353696823120117
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 198.682373046875,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        },
+        {
+            "name": "spawn",
+            "drawCalls": 742,
+            "triangles": 1950144,
+            "currentTextureBytes": 90609088,
+            "desiredTextureBytes": 31954368,
+            "pendingTextureLoads": 0,
+            "visibleStaticRenderers": 194,
+            "actor": {
+                "x": 0.350009948015213,
+                "y": 0.021999835968017578,
+                "z": -2.9430222511291504
+            },
+            "camera": {
+                "x": 1.3000097274780273,
+                "y": 1.5246714353561401,
+                "z": -6.162060260772705
+            },
+            "ambientProbeRgb": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "cameraYaw": 0.0,
+            "scans": [
+                {
+                    "name": "0000-cobblestone_floor_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0001-cobblestone_floor_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0002-cobblestone_floor_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0003-stone_floor_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0004-stone_floor_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0005-stone_floor_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0006-old_stone_wall_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0007-old_stone_wall_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0008-old_stone_wall_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0009-damaged_plaster_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0010-damaged_plaster_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0011-damaged_plaster_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "0012-weathered_brown_planks_diff_1k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "old_sandstone_02_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_diff_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_nor_gl_2k",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "weathered_peeling_timber_arm_2k",
+                    "levels": 12,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Bricks096_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_Color",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                },
+                {
+                    "name": "Wood080_1K-JPG_NormalGL",
+                    "levels": 11,
+                    "desired": 2,
+                    "requested": -1,
+                    "resident": 0
+                }
+            ]
+        }
+    ]
+}

@@ -45,7 +45,13 @@ namespace DetectiveCity
                 {
                     Color wool = colours[(int)BellOutfit.Detective];
                     float thread = ((x + y) & 3) < 2 ? .012f : -.012f;
-                    float dye = 1 + fibre * .065f + thread;
+                    // The hem holds rain while the shoulder picks up a fine herringbone.
+                    float selvage = ((x / 8) % 2 == 0 ? x + y : x - y + 1024) % 6;
+                    float nap = Mathf.PerlinNoise(.075f*x, .024f*y);
+                    float heightInPanel = (y - 768) / 256f;
+                    float rain = 1 - Mathf.SmoothStep(0, 1, Mathf.Clamp01((heightInPanel + .09f*nap) * 4));
+                    float dye = 1.08f + fibre * .19f + thread + (selvage - 2.5f)*.022f
+                        + .18f*(nap - .5f) - rain*.29f;
                     pixels[y * width + x] = new Color(wool.r*dye, wool.g*dye, wool.b*dye, 1);
                     continue;
                 }

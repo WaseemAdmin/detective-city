@@ -1,0 +1,14 @@
+{
+  "comparison": "Static layout and material transfer study. No claim of matching exposure, equivalent lights, FPS or visual superiority.",
+  "unity": "Flat ambient (0.52,0.56,0.63), solid background, imported intensities, no URP post-processing.",
+  "unreal": "Uncalibrated starting values. Directional intensity x3, point intensity x22 candelas, additional cool directional fill intensity 1.15 instead of flat ambient. Default auto exposure disabled. No sky atmosphere in the blank level. Lumen and reflections disabled in the control.",
+  "excluded": [
+    "Runtime text labels",
+    "Procedural mist and rain",
+    "GPU-instanced trim",
+    "Transparent and cutout surfaces",
+    "Normal maps and custom complexion/stone shading",
+    "Animation, gameplay and dialogue"
+  ],
+  "next": "Compare camera alignment first. Record any exposure, environment or renderer changes as a separate beauty pass."
+}

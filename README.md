@@ -2,6 +2,14 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
+## Workshop rendering comparison · DC-014
+
+[Comparison kit and verification procedure](tools/DC014/README.md) · [Lighting and transfer limits](tools/DC014/Unreal/Lighting.json)
+
+A separate Unity export now captures the shop, Daniel and a wide street view. The Windows reference player reproduced all three shared camera images byte for byte on a GTX 1050. The GLB and camera data passed offline checks. Unreal automation has been checked with a simulated API only.
+
+**Next milestone** — Import the static scene in Unreal Engine 5, confirm scale and framing, and collect the matching screenshots before assessing visual quality. The playable Unity street is unchanged.
+
 ## The Last Bell · Edinburgh 1890 · DC-013
 
 ![Daniel Muir in the new Clockmaker Street character pass](docs/Edinburgh/DC013/after-BellFace.png)

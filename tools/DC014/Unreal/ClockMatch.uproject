@@ -1,0 +1,15 @@
+{
+    "FileVersion": 3,
+    "Category": "Rendering",
+    "Description": "Detective City - workshop comparison",
+    "Plugins": [
+        {
+            "Name": "PythonScriptPlugin",
+            "Enabled": true
+        },
+        {
+            "Name": "EditorScriptingUtilities",
+            "Enabled": true
+        }
+    ]
+}

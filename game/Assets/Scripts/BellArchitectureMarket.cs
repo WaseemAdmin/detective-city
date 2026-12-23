@@ -100,6 +100,15 @@ namespace DetectiveCity
                 g.Box(timber,p+new Vector3(.24f*s,.073f,0),new(.026f,.121f,.54f));
                 g.Box(timber,p+new Vector3(0,.073f,.258f*s),new(.47f,.121f,.023f));
             }
+            var grip = p + new Vector3(.276f,.048f,0);
+            foreach (int side in new[]{-1,1})
+            {
+                var pivot = p+new Vector3(.249f,.096f,side*.086f);
+                g.Rod(iron,pivot,grip+Vector3.forward*(side*.068f),.005f,sides:6);
+                g.Rod(brass,pivot,pivot+Vector3.right*.012f,.009f);
+            }
+            g.Rod(timber,grip-Vector3.forward*.069f,grip+Vector3.forward*.069f,.009f,sides:8);
+
             for (int layer = 0; layer < 2; layer++)
             for (int i = 0; i < 4-layer; i++)
             for (int j = 0; j < 5-layer; j++)
@@ -110,16 +119,29 @@ namespace DetectiveCity
                 float variation = Mathf.Sin(35*i + 12*j + 4*layer + p.z);
                 var lean = new Vector3(.008f*variation, 0, .006f*Mathf.Cos(i*5+j));
                 var mid = basePoint + Vector3.up*r + lean;
-                var shoulder = mid + Vector3.up*(.026f + variation*.004f);
-                var crown = mid + lean + Vector3.up*(fruit == pear ? .068f : .041f);
-                float top = r*(fruit == pear ? .69f : .84f);
-                g.Rod(fruit,basePoint,mid,.025f,r,9);
-                g.Rod(fruit,mid,shoulder,r,top,9);
-                g.Rod(fruit,shoulder,crown,top,.014f,9);
+                bool tapered = fruit == pear;
+                var crown = mid + lean + Vector3.up*(tapered ? .064f : .034f);
+                g.Lathe(fruit,mid,layer == 0 ? 9 : 16,11,(row,angle) => {
+                    float t = row*.1f;
+                    float y = -Mathf.Cos(t*Mathf.PI);
+                    float lobes = Mathf.Cos(5*angle+variation);
+                    float radius = r * Mathf.Max(.02f,Mathf.Sin(t*Mathf.PI)) * (1+.037f*lobes);
+                    radius *= tapered ? 1-.52f*Mathf.Max(0,y) : 1+.085f*y;
+                    float h = .043f*y + (tapered ? .028f*y*y : .002f*lobes)*Mathf.Max(0,y);
+                    if (row == 10) h = tapered ? .064f : .034f;
+                    return mid + lean*y + new Vector3(radius*Mathf.Sin(angle),h,radius*Mathf.Cos(angle));
+                });
                 if (layer == 0) continue;
                 g.Rod(timber,crown,crown+lean+Vector3.up*.017f,.002f,sides:4);
                 if (variation > .35f)
-                    g.Box(pine,crown+new Vector3(.014f,.011f,0),new(.028f,.002f,.012f),roll:22,yaw:15);
+                {
+                    var stem = crown+lean*.64f+Vector3.up*.011f;
+                    var tip = stem+new Vector3(.015f,.012f,.023f);
+                    var edge = new Vector3(.008f,0,-.005f);
+                    var centre = (tip+stem)*.5f+Vector3.up*.003f;
+                    g.Face(pine,stem,centre-edge,tip,centre+edge);
+                    g.Face(pine,stem,centre+edge,tip,centre-edge);
+                }
             }
         }
 

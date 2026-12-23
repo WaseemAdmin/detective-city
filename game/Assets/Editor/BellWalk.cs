@@ -19,6 +19,8 @@ namespace DetectiveCity
             street.Create();
             street.Walker.AutoDrive = true;
             var camera = street.View;
+            bool cast = Array.IndexOf(Environment.GetCommandLineArgs(), "-bellCast") >= 0;
+            float defaultFov = camera.fieldOfView;
             var horse = BellCarriage.HorseRenderer(street);
             var anchor = horse.transform;
             var centre = anchor.InverseTransformPoint(horse.bounds.center);
@@ -61,12 +63,19 @@ namespace DetectiveCity
                         }
                         else if (i == Delivery && !BellCarriage.IsSettled(street))
                             throw new InvalidOperationException("Delivery still moving at start of walk.");
+                        if (cast) CastCamera(camera, street.Walker.transform, i, defaultFov);
                         poses.Refresh();
                         camera.Render();
                         RenderTexture.active = target;
                         image.ReadPixels(new Rect(0, 0, Width, Height), 0, 0, false);
                         image.Apply(false);
                         RenderTexture.active = previous;
+                        if (cast && (i == 19 || i == 32 || i == 75 || i == 122 || i == 154 || i == 241 || i == 397))
+                        {
+                            string file = Path.Combine(Path.GetDirectoryName(path), $"Cast{i}.png");
+                            File.WriteAllBytes(file, image.EncodeToPNG());
+                            Debug.Log($"BELL cast {i} camera={camera.transform.position:F3} angles={camera.transform.eulerAngles:F2} FOV={camera.fieldOfView}");
+                        }
                         if (!encoder.AddFrame(image))
                             throw new IOException($"BellWalk encoder rejected frame {i}.");
                     }
@@ -88,6 +97,37 @@ namespace DetectiveCity
         }
 
         // Several hundred edit-mode frames can share one engine tick. Bake each active skin per sample.
+        // Fixed world cameras for the close-ups, then track the controller rather than animated bones.
+        static void CastCamera(Camera view, Transform walker, int frame, float defaultFov)
+        {
+            Vector3 eye, focus;
+            if (frame < 60)
+            {
+                eye = new(.709f,1.684f,-1.733f);
+                focus = new(.329f,1.595f,-2.853f);
+                view.fieldOfView = 23;
+            }
+            else if (frame < 141)
+            {
+                eye = new(-1.44f,1.72f,7.69f);
+                focus = new(-3.81f,1.56f,6.53f);
+                view.fieldOfView = 28;
+            }
+            else if (frame < Delivery + 74)
+            {
+                eye = walker.position + new Vector3(1.54f,1.20f,2.73f);
+                focus = walker.position + Vector3.up * .94f;
+                view.fieldOfView = 38;
+            }
+            else
+            {
+                view.fieldOfView = defaultFov;
+                return;
+            }
+            view.transform.position = eye;
+            view.transform.LookAt(focus);
+        }
+
         internal sealed class Poses : IDisposable
         {
             readonly List<(SkinnedMeshRenderer source, MeshRenderer copy, Mesh mesh)> skins = new();

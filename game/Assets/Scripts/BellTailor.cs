@@ -74,7 +74,7 @@ namespace DetectiveCity
             owner.Own(portrait);
             portrait.name = role + " portrait";
             BellTailorPortrait face = null;
-            if (replace) BellTailorHead.Fit(owner, actor.transform, bones[head]);
+            if (replace) motion.Complexion = BellTailorHead.Fit(owner, actor.transform, bones[head]);
             else face = new BellTailorPortrait(portrait, actor.transform.InverseTransformPoint(bones[head].position), head, role);
             var rig = role == BellOutfit.Detective ? motion.Rig : bones;
             var pattern = new BellTailorPattern(actor.transform, rig, role);
@@ -86,7 +86,7 @@ namespace DetectiveCity
             skin.updateWhenOffscreen = false;
             skin.sharedMesh = null;
             Mount(actor.transform, garment, cloth, rig);
-            Mount(actor.transform, portrait, skinFinish, bones);
+            Mount(actor.transform, portrait, replace ? cloth : skinFinish, bones);
         }
 
         static void Mount(Transform parent, Mesh mesh, Material finish, Transform[] bones)

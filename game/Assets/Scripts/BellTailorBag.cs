@@ -102,6 +102,18 @@ namespace DetectiveCity
                 seat +new Vector3(.185f,.044f,-.092f),At(.097f,-.012f,.009f)
             };
             float[] chest = {0,0,.32f,.73f,.95f,1,1,1,1,1,.77f,.34f,.14f,0,0,0};
+            // The buckle sits on the straight front section with the same bones as the webbing.
+            var loop = Vector3.Lerp(line[9],line[10],.46f) + Vector3.forward*.008f;
+            var down = (line[10]-line[9]).normalized;
+            var span = Vector3.Cross(Vector3.forward,down).normalized;
+            var clasp = new BoneWeight { boneIndex0=spine, weight0=.9f, boneIndex1=hips, weight1=.1f };
+            Vector3 Corner(float u,float v) => loop + span*(.021f*u) + down*(.013f*v);
+            cut.Cord(Brass,clasp,Vector3.forward,new[]{ Corner(-1,-1),Corner(1,-1),
+                Corner(1,1),Corner(-1,1),Corner(-1,-1) },new[]{.0022f,.0022f,.0022f,.0022f,.0022f},8);
+            cut.Cord(Brass,clasp,Vector3.forward,new[]{Corner(0,-1),Corner(0,.42f)},
+                new[]{.0016f,.0017f});
+            cut.Button(Brass,Corner(0,1.96f),clasp,.0036f);
+
             var last = Vector3.right;
             for (int i = 0; i < line.Length; i++)
             {
@@ -114,7 +126,7 @@ namespace DetectiveCity
                 // Sweep a flattened oval with a rolled edge along the curve.
                 cut.Row(Grain,10,(float)i/(line.Length-1),t => {
                     float a = t*2*Mathf.PI;
-                    return line[i]+across*(.017f*Mathf.Cos(a))+normal*(.0043f*Mathf.Sin(a));
+                    return line[i]+across*(.019f*Mathf.Cos(a))+normal*(.0043f*Mathf.Sin(a));
                 },_ => weight);
             }
         }

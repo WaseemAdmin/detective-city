@@ -46,6 +46,8 @@ namespace DetectiveCity
                     depths[x,y] = Mathf.Max(depths[x,y],d.z);
             }
             portrait.vertices = points;
+            portrait.RecalculateNormals();
+            portrait.RecalculateTangents();
             portrait.RecalculateBounds();
         }
 
@@ -123,13 +125,14 @@ namespace DetectiveCity
                         },new[] {.002f,.004f,.005f,.004f,.0005f});
                     }
                 if (seller)
-                    for (int j = 0; j < 10; j++)
+                    for (int j = 0; j < 27; j++)
                     {
-                        float x = 2+j*4.4f;
-                        cloth.Cord(j%3 == 0 ? Chestnut : Pewter,pin,Vector3.forward,new[] {
-                            At(x,-37+j,-1), At(x,-46+j,4), At(x*.81f,-59+j,6),
-                            At(x*.62f,-59+j,4) - Vector3.up*(.023f-j*.0014f)
-                        },new[] {.002f,.005f,.005f,.0004f});
+                        float t = j/2.8f;
+                        float x = 1.1f+t*4.55f;
+                        cloth.Cord(j%7 == 0 ? Chestnut : Pewter,pin,Vector3.forward,new[] {
+                            At(x,-37+t,-1), At(x,-46+t,4), At(x*.92f,-59+t,6),
+                            At(x*.79f,-59+t,4) - Vector3.up*(.021f-t*.0014f+.004f*Mathf.Sin(j*7))
+                        },new[] {.0015f,.0032f,.0031f,.00025f});
                     }
             }
             if (role == BellOutfit.Customer || role == BellOutfit.Clerk)

@@ -2,7 +2,17 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## The Last Bell · Edinburgh 1890 · DC-012
+## The Last Bell · Edinburgh 1890 · DC-013
+
+![Daniel Muir in the new Clockmaker Street character pass](docs/Edinburgh/DC013/after-BellFace.png)
+
+[Before film](docs/Edinburgh/DC013/before-BellWalk.mp4) · [After film](docs/Edinburgh/DC013/after-BellWalk.mp4) · [Matched stills, capture procedure and Windows results](docs/Edinburgh/DC013/README.md)
+
+Daniel now blinks and glances, his satchel follows his stride and his gloved hands retain the existing finger joints. Watch the apple handoff at 2.5 seconds and the coat in motion at 8 seconds. Both clips are silent 15.5-second Unity Editor captures. Use **Detective City → Play Clockmaker Street** in Unity 6000.7.1f1 for the interactive scene.
+
+The Editor route passed. The Windows build completed the eight-stop offscreen test at 1080p Ultra on the GTX 1050, averaging **86.31 FPS**. One of 3,607 intervals exceeded 22.22 ms. **Next milestone** — Check cloth clearance, hand contact and camera feel in interactive Play.
+
+## Previous street study · DC-012
 
 ![Revised Clockmaker Street with wet cobbles, window boxes and warm shop lighting](docs/Edinburgh/DC012/Street.png)
 
@@ -12,7 +22,7 @@ Clockmaker Street now has broken reflections on wet stone, low mist, a furnished
 
 Open `game` in Unity 6000.7.1f1 and choose **Detective City → Play Clockmaker Street**. The Editor checks passed for the shop, incline, return and two street stubs. All 15 before and after camera setups matched. The Windows player completed the eight-stop route on a GTX 1050 at 1080p Ultra. The fresh offscreen comparison averaged **91.35 FPS before and 82.66 FPS after**, with 9 and 24 intervals slower than 45 FPS respectively.
 
-**Next milestone** — Review the matched views and check camera motion, input and frame pacing in interactive Play before deciding on further graphics work.
+**DC-012 plan** — Review the matched views and check camera motion, input and frame pacing in interactive Play before deciding on further graphics work.
 
 ## Previous street study · DC-010
 

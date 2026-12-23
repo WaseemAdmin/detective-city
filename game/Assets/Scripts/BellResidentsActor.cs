@@ -44,7 +44,7 @@ namespace DetectiveCity
             toeR = Joint("RightToeBase");
             string side = leftHand ? "Left" : "Right";
             arm = new Arm(Joint(side+"Arm"), Joint(side+"ForeArm"), Joint(side+"Hand"),
-                Joint(side+"HandMiddle1"), leftHand ? -1 : 1);
+                Joint(side+"HandMiddle1"), Joint(side+"HandMiddle3"), leftHand ? -1 : 1);
             moving = Array.ConvertAll(new[] { spine, head, Joint(side+"Arm"), Joint(side+"ForeArm"),
                 Joint(side+"Hand") }, t => Array.IndexOf(bones, t));
             pelvis = hips.localPosition;
@@ -58,6 +58,8 @@ namespace DetectiveCity
         internal Vector3 EyeLevel => head.position + Vector3.up * (.03f * scale);
         internal Quaternion Grip => arm.Grip;
         internal void Reach(Vector3 target, float amount) => arm.Reach(target, root, amount);
+
+        internal void CupPalm(float amount) => arm.Cup(amount);
 
         internal void Pose(Vector3 at, float yaw, float delta, float breath, float glance, float lean)
         {
@@ -107,15 +109,29 @@ namespace DetectiveCity
 
         sealed class Arm
         {
-            readonly Transform upper, elbow, wrist, finger;
+            readonly Transform upper, elbow, wrist, finger, tip;
             readonly int side;
             internal Vector3 Palm => Vector3.Lerp(wrist.position, finger.position, .86f);
             internal Quaternion Grip => Quaternion.LookRotation(finger.position - wrist.position, wrist.right);
 
-            internal Arm(Transform a, Transform b, Transform c, Transform d, int sign)
+            internal Arm(Transform a, Transform b, Transform c, Transform d, Transform end, int sign)
             {
                 upper = a; elbow = b; wrist = c; finger = d;
+                tip = end;
                 side = sign;
+            }
+
+            internal void Cup(float amount)
+            {
+                if (!tip || amount <= 0) return;
+                // The relaxed fingers curl toward the palm. Roll around the grip axis
+                // so the knuckles still reach their target as the hand turns upward.
+                var axis = (finger.position-wrist.position).normalized;
+                var curl = Vector3.ProjectOnPlane(tip.position-finger.position,axis);
+                var up = Vector3.ProjectOnPlane(Vector3.up,axis);
+                if (curl.sqrMagnitude < .000001f || up.sqrMagnitude < .01f) return;
+                float turn = Mathf.Clamp(Vector3.SignedAngle(curl,up,axis),-118,118);
+                wrist.rotation = Quaternion.AngleAxis(turn*amount,axis)*wrist.rotation;
             }
 
             internal void Reach(Vector3 target, Transform frame, float amount)

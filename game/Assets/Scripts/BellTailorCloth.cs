@@ -22,13 +22,13 @@ namespace DetectiveCity
         internal static Material Create(BellStreet owner)
         {
             Color32[] colours = {
-                new(56,56,64,255), new(32,42,61,255), new(91,52,55,255), new(80,83,76,255),
+                new(40,47,57,255), new(32,42,61,255), new(91,52,55,255), new(80,83,76,255),
                 new(108,83,60,255), new(51,48,49,255), new(47,32,27,255), new(32,31,37,255),
-                new(222,211,184,255), new(206,164,96,255), new(71,68,73,255), new(168,148,119,255),
-                new(113,45,36,255), new(86,50,32,255), new(24,22,22,255), new(236,211,164,255),
-                new(68,41,29,255), new(130,117,102,255), new(37,29,26,255), new(111,59,38,255),
-                new(117,73,48,255), new(72,43,30,255), new(180,133,81,255), new(129,99,74,255),
-                new(51,78,72,255), new(101,48,46,255), new(186,68,29,255)
+                new(222,211,184,255), new(206,164,96,255), new(51,56,63,255), new(168,148,119,255),
+                new(87,28,26,255), new(86,50,32,255), new(24,22,22,255), new(236,211,164,255),
+                new(68,41,29,255), new(90,79,72,255), new(37,29,26,255), new(111,59,38,255),
+                new(84,48,29,255), new(72,43,30,255), new(180,133,81,255), new(108,88,65,255),
+                new(38,64,53,255), new(101,48,46,255), new(186,68,29,255)
             };
             const int width = 512, height = 1024;
             var map = new Texture2D(width, height, TextureFormat.RGBA32, true)
@@ -69,6 +69,21 @@ namespace DetectiveCity
                     value += .58f*(patina-.5f) + .32f*fibre + .26f*Mathf.Pow(edge, 5);
                     if ((x + y*5)%89 < 2 && patina > .62f) value += .32f;
                 }
+                if (tile == Felt || tile == Facing || tile == Band)
+                    value += .22f*fibre + .16f*(Mathf.PerlinNoise(x*.13f,y*.24f)-.5f);
+                if (tile == Band && y%3 == 0) value *= .78f;
+                if (tile == Wine)
+                {
+                    value *= .94f+.09f*Mathf.Sin((x+y)*.9f)+.17f*fibre;
+                    if ((x+y)%15 == 0 && y%8 <= 1) c = new Color32(159,107,69,255);
+                }
+                if (tile == Hide)
+                {
+                    c = new Color32(58,34,26,255);
+                    value += .27f*fibre + .4f*(Mathf.PerlinNoise(.11f*x,.16f*y)-.5f);
+                }
+                if (tile == Fruit)
+                    value *= .91f + .42f*(Mathf.PerlinNoise(x*.16f,y*.04f)-.5f) + .14f*fibre;
                 if (tile == Plaid && (x%32 < 10 || y%32 < 10)) c = new Color32(41,57,68,255);
                 if (tile == Plaid && (x%32 == 13 || y%32 == 13)) c = new Color32(175,144,96,255);
                 pixels[y * width + x] = new Color(c.r * value, c.g * value, c.b * value, 1);
@@ -82,6 +97,9 @@ namespace DetectiveCity
             cloth.SetFloat("_Cull", (float)CullMode.Off);
             return cloth;
         }
+
+        internal static Vector2 Leather(float u, float v) =>
+            new((Hide%4+.08f+.84f*u)/4,(Hide/4+.08f+.84f*v)/8);
 
         void Stitch(int tile, Vector3 point, BoneWeight weight, float u, float v)
         {

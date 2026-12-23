@@ -86,6 +86,11 @@ namespace DetectiveCity
             block.gameObject.AddComponent<BoxCollider>().size = size;
         }
 
+        // Reuse each ring across adjacent rows for a continuous normal at every profile change.
+        public void Lathe(Material material, Vector3 centre, int sides, int rows,
+            System.Func<int, float, Vector3> profile) =>
+            Group(material,centre,false).Lathe(sides,rows,profile);
+
         public void Face(Material m, Vector3 a, Vector3 b, Vector3 c, Vector3 d, bool solid = false)
         {
             Group(m, (a+c)*.5f, false).Quad(a,b,c,d);
@@ -180,6 +185,22 @@ namespace DetectiveCity
             void Face(Vector3 p, Vector3 u, Vector3 v)
             {
                 Quad(p - u - v, p + u - v, p + u + v, p - u + v);
+            }
+
+            public void Lathe(int sides, int rows, System.Func<int, float, Vector3> profile)
+            {
+                for (int row = 0; row < rows; row++)
+                for (int i = 0; i < sides; i++)
+                {
+                    float u = (float)i/sides;
+                    int current = vertices.Count;
+                    vertices.Add(profile(row, u*2*Mathf.PI));
+                    uv.Add(new Vector2(u,(float)row/(rows-1)));
+                    if (row == 0) continue;
+                    int next = current + (i == sides-1 ? 1-sides : 1);
+                    triangles.Add(current-sides); triangles.Add(next-sides); triangles.Add(next);
+                    triangles.Add(current-sides); triangles.Add(next); triangles.Add(current);
+                }
             }
 
             public void Triangle(Vector3 a, Vector3 b, Vector3 c)

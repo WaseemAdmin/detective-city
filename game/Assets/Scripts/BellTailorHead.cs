@@ -12,8 +12,11 @@ namespace DetectiveCity
         {
             var positions = source.vertices;
             var normals = source.normals;
-            var uv = source.uv;
+            // Fit the leather grain to the back of the hand in bind space, leaving finger weights intact.
             var original = source.boneWeights;
+            var bounds = new Bounds(positions[System.Array.FindIndex(original,w => w.boneIndex0 != head)], Vector3.zero);
+            for (int i = 0; i < positions.Length; i++)
+                if (original[i].boneIndex0 != head) bounds.Encapsulate(positions[i]);
             var points = new List<Vector3>();
             var surface = new List<Vector3>();
             var coords = new List<Vector2>();
@@ -26,7 +29,10 @@ namespace DetectiveCity
                 map[i] = points.Count + 1;
                 points.Add(positions[i]);
                 surface.Add(normals[i]);
-                coords.Add(uv[i]);
+                var p = positions[i];
+                float u = Mathf.InverseLerp(bounds.min.z,bounds.max.z,p.z);
+                float v = Mathf.InverseLerp(bounds.min.y,bounds.max.y,p.y);
+                coords.Add(BellTailorCloth.Leather(u,v));
                 skin.Add((articulated ?? original)[i]);
             }
             var indices = source.triangles;
@@ -49,18 +55,18 @@ namespace DetectiveCity
             return mesh;
         }
 
-        internal static void Fit(BellStreet street, Transform actor, Transform head)
+        internal static Material Fit(BellStreet street, Transform actor, Transform head)
         {
             var data = street.GetComponent<BellCasting>();
             var mesh = Read(data.Portrait);
             street.Own(mesh);
-            var finish = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Detective complexion" };
+            var finish = new Material(Resources.Load<Shader>("BellComplexion")) { name = "Detective complexion" };
             street.Own(finish);
             finish.SetTexture("_BaseMap",data.Complexion);
             finish.SetTexture("_BumpMap",data.SkinNormal);
             finish.EnableKeyword("_NORMALMAP");
-            finish.SetFloat("_BumpScale",.74f);
-            finish.SetFloat("_Smoothness",.23f);
+            finish.SetFloat("_BumpScale",1.02f);
+            finish.SetFloat("_Smoothness",.29f);
             var face = new GameObject("Detective likeness");
             face.transform.SetParent(actor,false);
             face.transform.position = head.position;
@@ -68,6 +74,7 @@ namespace DetectiveCity
             face.AddComponent<MeshFilter>().sharedMesh = mesh;
             face.AddComponent<MeshRenderer>().sharedMaterial = finish;
             Debug.Log($"BELL detective portrait {mesh.vertexCount} vertices, {mesh.GetIndexCount(0)/3} triangles");
+            return finish;
         }
 
         // Portrait.bytes contains the reduced Grab3D head in metres with

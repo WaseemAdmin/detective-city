@@ -22,9 +22,11 @@ namespace DetectiveCity
             spine = chest;
             Stand(collar);
             Cravat(collar);
+            ShirtPoints(collar);
             for (int s = -1; s <= 1; s += 2)
             {
                 FacingPanel(s);
+                Welt(s);
                 for (int i = 0; i < 4; i++)
                 {
                     float f = .07f + i*.145f;
@@ -86,6 +88,27 @@ namespace DetectiveCity
             Roll(1,Vector3.Lerp(shoulder,neck,.74f),.139f,.090f,.046f,.077f,0,1);
         }
 
+        void Welt(int side)
+        {
+            var centre = Vector3.Lerp(seat,shoulder,.12f);
+            var bind = Bind(.11f);
+            void Strip(int tile,float v,float h,float lift)
+            {
+                cut.Row(tile,14,v,u => {
+                    float t = side < 0 ? 1-u : u;
+                    float a = .48f + .82f*t;
+                    return centre + new Vector3(side*(.178f+lift)*Mathf.Sin(a),
+                        h + .042f*t, (.143f+lift)*Mathf.Cos(a));
+                },_ => bind);
+            }
+            Strip(Band,0,-.022f,.001f);
+            Strip(Band,1,.023f,.002f);
+            Strip(Facing,0,-.016f,.004f);
+            Strip(Facing,.15f,-.012f,.006f);
+            Strip(Facing,.92f,.021f,.006f);
+            Strip(Facing,1,.025f,.001f);
+        }
+
         void Stand(BoneWeight collar)
         {
             void BandRow(float v, float y, float w, float d, float gap) =>
@@ -105,6 +128,21 @@ namespace DetectiveCity
             BandRow(.73f,.022f,.094f,.095f,.28f);
             BandRow(.91f,.036f,.084f,.088f,.26f);
             BandRow(1,.038f,.071f,.074f,.25f);
+        }
+
+        void ShirtPoints(BoneWeight collar)
+        {
+            for (int s = -1; s <= 1; s += 2)
+            {
+                Vector3 At(float x,float y,float z) => neck+new Vector3(s*x,y,z);
+                // Mirror the pattern, keeping both outward normals facing the light.
+                void Edge(float v,Vector3 inside,Vector3 outside) =>
+                    cut.Row(Collar,6,v,u => Vector3.Lerp(inside,outside,s < 0 ? 1-u : u)
+                        + Vector3.forward*(.002f*Mathf.Sin(Mathf.PI*u)),_ => collar);
+                Edge(0,At(.029f,-.027f,.111f),At(.031f,-.028f,.111f));
+                Edge(.52f,At(.020f,-.009f,.110f),At(.047f,-.002f,.099f));
+                Edge(1,At(.012f,.018f,.082f),At(.052f,.018f,.079f));
+            }
         }
 
         void Cravat(BoneWeight collar)

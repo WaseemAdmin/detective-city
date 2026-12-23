@@ -119,7 +119,13 @@ namespace DetectiveCity
                 var hand = joints.First(t => t.name == "LeftHand");
                 var palm = hand.position + Vector3.down * .068f;
                 float handSide = Mathf.Sign(hand.position.x - street.Walker.transform.position.x);
-                Portrait("BellHand", palm + new Vector3(handSide * .79f, .08f, .39f), palm, 28);
+                if (Environment.GetCommandLineArgs().Contains("-bellCast"))
+                {
+                    // Reuse the DC-012 hand camera even when the idle wrist position changes.
+                    Vector3 eye = new(-.720f,.905f,-2.535f);
+                    Portrait("BellHand", eye, eye + new Vector3(.79f,-.08f,-.39f), 28);
+                }
+                else Portrait("BellHand", palm + new Vector3(handSide * .79f, .08f, .39f), palm, 28);
                 Portrait("BellFacade", new(1.25f, 2.45f, 5.55f), new(-5, 6.52f, 1.65f), 54);
                 var horse = BellCarriage.HorseRenderer(street);
                 if (!horse || !horse.enabled || !horse.gameObject.activeInHierarchy)

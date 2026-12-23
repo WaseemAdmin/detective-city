@@ -6,13 +6,15 @@ namespace DetectiveCity
     // Retarget the detective after the shared gait, then settle the cloth and contacts.
     internal sealed class BellTailorMotion
     {
-        readonly Transform actor, hips, waist, spine, head, bag;
+        readonly Transform actor, hips, waist, spine, neck, head, bag;
         readonly Leg left, right;
         readonly Quaternion bagRest;
         readonly BellRecordedStride recording;
         readonly StreetGait gait;
         Vector3 previous;
-        float walk, run, lastYaw, inertia;
+        float walk, run, lastYaw, inertia, idleTime, gaze, nod, clock, sway, lag;
+        internal Material Complexion { get; set; }
+        static readonly int Blink = Shader.PropertyToID("_Blink");
         internal readonly Transform[] Rig;
 
         internal BellTailorMotion(Transform model, Transform[] bones, BellCasting casting)
@@ -29,6 +31,7 @@ namespace DetectiveCity
             hips = Joint("Hips");
             waist = Joint("Spine02");
             spine = Joint("Spine");
+            neck = Joint("neck");
             head = Joint("Head");
             left = new Leg("Left", Joint, actor);
             right = new Leg("Right", Joint, actor);
@@ -74,10 +77,36 @@ namespace DetectiveCity
             head.rotation = Quaternion.Slerp(Quaternion.identity,
                 Quaternion.Inverse(twist*roll*pitch),.74f)*head.rotation;
 
+            Look(travel,dt);
             left.Step(actor, stride, walk, run, inertia, dt,extra);
             right.Step(actor, -stride, walk, run, inertia, dt,extra);
             if (gait && walk > .001f) gait.RefreshContacts();
-            bag.localRotation = bagRest*Quaternion.Euler(-3*walk-4*run+3*stride, -6*inertia, 3*support);
+            // A loaded satchel follows the pelvis a fraction of a step late.
+            lag = Mathf.Lerp(lag,stride,1-Mathf.Exp(-12*dt));
+            sway = Mathf.Lerp(sway,support,1-Mathf.Exp(-9*dt));
+            bag.localRotation = bagRest*Quaternion.Euler(-3*walk-4*run+6*lag, -6*inertia, 5*sway);
+        }
+
+        void Look(Vector3 travel, float dt)
+        {
+            clock = Mathf.Repeat(clock + dt, 13);
+            idleTime = walk < .12f ? Mathf.Repeat(idleTime + dt,11) : 0;
+            float Ease(float a,float b) => Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,idleTime));
+            float glance = 12*(Ease(.64f,1.07f)-Ease(2.65f,3.22f))
+                         - 8*(Ease(6.4f,6.83f)-Ease(8,8.53f));
+            float lead = Vector3.Dot(actor.right, travel.normalized);
+            float k = 1 - Mathf.Exp(-9*dt);
+            gaze = Mathf.Lerp(gaze, glance+12*lead*walk+inertia*7, k);
+            nod = Mathf.Lerp(nod,1.8f*Mathf.Abs(glance)/12 + 2*run, k);
+            var look = Quaternion.AngleAxis(gaze,actor.up)*Quaternion.AngleAxis(nod,actor.right);
+            neck.rotation = Quaternion.Slerp(Quaternion.identity,look,.35f)*neck.rotation;
+            head.rotation = Quaternion.Slerp(Quaternion.identity,look,.65f)*head.rotation;
+
+            if (!Complexion) return;
+            float t = clock < 2 ? clock-.68f : clock < 6 ? clock-3.98f :
+                clock < 10 ? clock-8.12f : clock-11.25f;
+            float lid = t < 0 ? Mathf.InverseLerp(-.072f,0,t) : Mathf.InverseLerp(.133f,0,t);
+            Complexion.SetFloat(Blink,Mathf.SmoothStep(0,1,lid));
         }
 
         sealed class Leg
@@ -109,9 +138,11 @@ namespace DetectiveCity
             internal void Step(Transform actor, float stride, float walk, float run, float turn, float dt,float extra)
             {
                 // Positive stride means this leg is leading. Swing its arm back.
-                arm.rotation = Quaternion.AngleAxis(sign*(2.2f+2*run),actor.forward) *
+                float restLift = 1-walk;
+                arm.rotation = Quaternion.AngleAxis(sign*(1.6f+2*run),actor.forward) *
+                    Quaternion.AngleAxis(restLift*(sign > 0 ? 4 : 6),actor.right) *
                     Quaternion.AngleAxis(stride*(4+3*run)*extra,actor.right)*arm.rotation;
-                forearm.rotation = Quaternion.AngleAxis((-3*walk-10*run)*extra,actor.right)*forearm.rotation;
+                forearm.rotation = Quaternion.AngleAxis((-3*walk-10*run)*extra - restLift*(sign > 0 ? 6 : 12) - 3*walk,actor.right)*forearm.rotation;
                 if (sign > 0)
                 {
                     var wrist = actor.InverseTransformPoint(hand.position);

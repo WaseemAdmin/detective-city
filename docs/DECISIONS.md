@@ -2,6 +2,8 @@
 
 ## Recorded decisions
 
+On 24 December 2026 the owner approved DC-025 on the isolated DC-024 baseline at `077cd61`. Preserve the existing adult controls and connect the workshop physically to the 1890 street. The preview uses a permanently open entrance for testing the route. Story-specific locks and the 1880 cinematic remain separate. See [the passage test](../tools/DC025/Movement/README.md).
+
 | Date | Decision | Rationale |
 | --- | --- | --- |
 | 20 Dec 2026 | Phase 1 covers research and documentation. | This is the scope set by the user. Game implementation, stack selection and external project setup are deferred. |

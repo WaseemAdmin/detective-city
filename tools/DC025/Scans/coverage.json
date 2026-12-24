@@ -1,0 +1,756 @@
+{
+  "revision": "DC025 / Detective Muir / 077cd61",
+  "scope": "One shared replacement pass for the continuous 1890 street and workshop. Art owns the world and visual evidence. Gameplay owns movement tests. The DC024 owner session was left running and unchanged.",
+  "summary": {
+    "newCategories": 8,
+    "sourceCount": 5,
+    "newCells": 40,
+    "additionalFabFilters": 5,
+    "privateFiles": 8,
+    "priorChecks": "17 baseline categories are indexed separately below. Prior use does not imply use in this map."
+  },
+  "method": "Queries target indexed official catalog listings. Quixel requires Quixel Megascans as publisher. An additional general Fab filter follows when results overlap. A miss means no qualifying result in the reviewed set. Blocked means access or licensing is unresolved. Unknown prices, authors and dimensions remain unverified. A listed free price alone grants no permission.",
+  "rights": {
+    "polyhaven": "https://polyhaven.com/license — CC0 assets. Credit optional, adaptation and redistribution allowed. Source files remain private.",
+    "ambientCG": "https://docs.ambientcg.com/license/ — CC0 1.0, adaptations and redistribution allowed, credit optional.",
+    "fab": "https://www.fab.com/eula — no new grant assumed for Fab or Quixel. Under Standard, project adaptation is allowed, credit optional and standalone redistribution prohibited. Use only a verified local entitlement.",
+    "sketchfab": "https://sketchfab.com/developers/download-api/guidelines — downloads require authentication. Verify the applicable license version first. For CC Attribution include title, author, source, applicable license and changes when sharing an adaptation. Exclude NonCommercial and unresolved grants."
+  },
+  "evidence": {
+    "reference": {
+      "path": "docs/Edinburgh/C.png",
+      "sha256": "aa876959c07ad7aedec65992a173c145c003b93e80487e9ee90170533076e814"
+    },
+    "street": {
+      "path": "C:/Hackathon/DC024/Stage/Saved/MuirTest/Street.png",
+      "sha256": "a7b6b3892f83585b9690155df0b096878cb186516e94c1bfff3bd22779835d70"
+    },
+    "inside": {
+      "path": "C:/Hackathon/DC024/Stage/Saved/MuirTest/RoomStop.png",
+      "sha256": "1c35c4919e16c356ef60d20d051e716c98041d10832227a345a6b0f110c61eb6"
+    },
+    "observed": "In C, broad broken reflections span neighbouring stones and a cool lane continues under a dark vault. Street shows a grid of glossy centres and a windowed facade filling the opening. RoomStop shows weak runoff, bright lamps and an opposite building with uniform opaque panes.",
+    "checked": "34 private files verified against the DC021 and DC024 registers. Nine local surface JPGs, 22 glTF source files and three pane PNGs. RainSetts.glb matched tools/DC022/Street/street.json. Its 374852 triangles include protected contact patches. No new Blender mesh required for material comparison.",
+    "limits": "No engine invocation, profile, launch, visual acceptance or runtime traversal by Design. Imported and visible are deliberately unverified here. Confirm actor and material paths in Art's reopened map report before claiming use."
+  },
+  "layout": {
+    "basis": "Computed from Art's proposed dimensions and the 34 cm movement capsule in the baseline. UE cm, +X uphill and +Y into the shop.",
+    "entrance": "Jamb faces X -25 and 125 leave 150 cm. Centre X50 provides 41 cm clearance per side beyond capsule radius. A straight sweep against either front jamb at Y480 would stop near Y446. Check X -60 and 160. Blend X-dependent paving from Y440 to level Z2 at Y480. X -25 and 125 start at -1 and +5 cm, so each extreme must change 3 cm in 40 cm. Check both directions.",
+    "watch": "The planned stop (405,770) is 150 cm in plan from (405,620), 35 cm inside the old 185 cm F radius. Stools at (346,691) and (472,695), radius 24, leave only 1 cm on the left if continuing between them at X405. Inspect before squeezing in. An X409 approach balances clearances at 5 cm each. Check the return without reset.",
+    "projection": "Street camera (-465,85,113), pitch -1.5°, yaw 0°, HFOV 84.342°, 1920 × 1080. The proposed near threshold spans roughly pixels (1666,711) to (1906,778). A barrel near the right edge can obscure it. Verify the actual entry obliquely as well. DC018 bridge front and rear crowns project near (905,237) and (914,281). About 44 px of visible soffit is plausible with the existing depth. Check a cool opening behind it, not just darker stone."
+  },
+  "privateRoot": "C:/Hackathon/DC025/Stage/Saved/DC025Scans/",
+  "downloads": {
+    "street_lamp_02": {
+      "url": "https://polyhaven.com/a/street_lamp_02",
+      "providerManifest": "https://api.polyhaven.com/files/street_lamp_02",
+      "creator": "Josh Dean",
+      "license": "CC0",
+      "folder": "street_lamp_02",
+      "md5": {
+        "street_lamp_02_2k.gltf": "95eb967639b4ffc2746f72fce7f16a27",
+        "textures/street_lamp_02_diff_2k.jpg": "d00366ed54812e700f14022036de5d30",
+        "textures/street_lamp_02_nor_gl_2k.jpg": "873f5e78389709e9a4674b6ce7a17d7d",
+        "textures/street_lamp_02_arm_2k.jpg": "1b56d651674f6d18cb0ebae0b39ece25",
+        "street_lamp_02.bin": "5c89269a65d65cdb33d018012f003ef7"
+      },
+      "imported": null,
+      "visible": null,
+      "format": "2K glTF, OpenGL normal, packed AO/roughness/metal",
+      "measured": "20338 indexed triangles, 38.65 wide × 167.50 high × 80.68 deep cm in glTF Y-up. Single mesh, metal, glass and bulb slots.",
+      "recommendation": "Optional wall fixture. Keep the bracket and bulb away from the passage, clock and seal. Check bulb silhouette and tint for a gas source. Prefer reusing a fitted lamp if the bracket occludes the entry. Localized light still needs a separate Unreal source."
+    },
+    "cobblestone_05": {
+      "url": "https://polyhaven.com/a/cobblestone_05",
+      "providerManifest": "https://api.polyhaven.com/files/cobblestone_05",
+      "creator": "Rob Tuytel",
+      "license": "CC0",
+      "folder": "cobblestone_05",
+      "md5": {
+        "cobblestone_05_diff_2k.jpg": "c14877c8d6094db274505e49f73bf4ad",
+        "cobblestone_05_nor_dx_2k.jpg": "1e79da2c01e151cf0078c8df0a201de8",
+        "cobblestone_05_rough_2k.jpg": "16d672e14a8f03b3ad65f8dc2b7f61c1"
+      },
+      "imported": null,
+      "visible": null,
+      "format": "2K JPG diffuse, DirectX normal and scalar roughness, 2.4 m listed width",
+      "measured": "128 × 128 regular red-channel samples per source. Q1/median/Q3 are 166/183/239 vs 239/240/241 in cobblestone_pavement_rough_4k.jpg. This measures raw variation, not the rendered result.",
+      "recommendation": "Strongest new candidate. Try the linear roughness field on crowns only. Preserve existing grade, joint suppression and separate standing water. In a copy of DC021/Surface/surface.py use median 0.718 and trial gain 1.2 for this texture instead of the prior 0.941 and 8. Check for a second mortar pattern at a grazing angle."
+    }
+  },
+  "coverage": {
+    "paving": {
+      "target": "Replace the nearly flat roughness input without moving protected contacts.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans historic grey granite setts wet worn cobblestone street free",
+          "refined": "site:fab.com/listings -Quixel \"cobblestone\" material seamless procedural substance designer",
+          "status": "blocked",
+          "fit": "Procedural and tiled. Extra authoring and unverified entitlement.",
+          "asset": "Cobblestone",
+          "url": "https://www.fab.com/listings/5563ab3a-cfa4-4800-b82d-58d5d75d0f76",
+          "creator": "MaterialsTextures",
+          "format": "4K ORM, TGA, SBS",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" historic grey granite setts wet worn cobblestone street",
+          "status": "blocked",
+          "fit": "Single granite sett. Repeating the same block risks a regular field.",
+          "asset": "Urban Street Cobblestone Granite",
+          "url": "https://www.fab.com/listings/74f5343b-447c-47e1-a5d5-e74944640c36",
+          "creator": "Quixel Megascans",
+          "format": "13 × 11 × 11 cm closed FBX/glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ historic grey granite setts wet worn cobblestone street",
+          "status": "downloaded",
+          "fit": "Rougher, irregular wear. See measured comparison above.",
+          "asset": "Cobblestone 05 Texture",
+          "url": "https://polyhaven.com/a/cobblestone_05",
+          "creator": "Rob Tuytel",
+          "format": "2K PBR JPG",
+          "costUSD": 0,
+          "access": "Verified private files",
+          "terms": "CC0",
+          "download": "cobblestone_05"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view historic grey granite setts wet worn cobblestone street",
+          "status": "candidate",
+          "fit": "Grey Cologne paving with baked course spacing.",
+          "asset": "Paving Stones 042",
+          "url": "https://ambientcg.com/view?id=PavingStones042",
+          "creator": "ambientCG",
+          "format": "Photogrammetry PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models historic grey granite setts wet worn cobblestone street downloadable",
+          "status": "blocked",
+          "fit": "487.7k triangles for a paving sample exceeds the existing road count.",
+          "asset": "Granite parkway paving",
+          "url": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69",
+          "creator": "333DDD",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      }
+    },
+    "wet": {
+      "target": "Preserve eleven local pools. Break up broad wet highlights along wheel tracks, keeping high crowns drier.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans wet asphalt puddle patch grunge roughness mask free",
+          "refined": "site:fab.com/listings -Quixel \"puddle\" \"decals\" wetness UE5 road",
+          "status": "blocked",
+          "fit": "Eight static puddles. Existing horizontal pool surfaces suit a sloping street.",
+          "asset": "Simple Water Puddles (Free)",
+          "url": "https://www.fab.com/listings/5718b8ac-27f7-4741-85ba-2cff7bf2f77d",
+          "creator": "JVAD3D Models",
+          "format": "UE decals",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" wet asphalt puddle patch grunge roughness mask",
+          "status": "blocked",
+          "fit": "Fine mask and roughness only. Scale repetition risk.",
+          "asset": "Grunge",
+          "url": "https://www.fab.com/listings/97700de3-9cd4-4c9f-aec8-b03b57be2e1c",
+          "creator": "Quixel Megascans",
+          "format": "25 cm square image, glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ wet asphalt puddle patch grunge roughness mask",
+          "status": "candidate",
+          "fit": "Modern asphalt aggregate disagrees with granite.",
+          "asset": "Asphalt 01 Texture",
+          "url": "https://polyhaven.com/a/asphalt_01",
+          "creator": "Charlotte Baglioni and Dario Barresi",
+          "format": "2.1 m asphalt PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view wet asphalt puddle patch grunge roughness mask",
+          "status": "candidate",
+          "fit": "Wet road response tied to damaged asphalt.",
+          "asset": "Asphalt Substance 003",
+          "url": "https://ambientcg.com/view?id=AsphaltSubstance003",
+          "creator": "ambientCG",
+          "format": "Procedural asphalt",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models wet asphalt puddle patch grunge roughness mask downloadable",
+          "status": "blocked",
+          "fit": "18-triangle sample. Flat asphalt does not describe the modeled joints.",
+          "asset": "Asphalt Wet Flat - PBR Seamless",
+          "url": "https://sketchfab.com/3d-models/asphalt-wet-flat-pbr-seamless-9d95f96c46a44854a1cbc0e5a0b10543",
+          "creator": "-Arthur-",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      }
+    },
+    "glass": {
+      "target": "Reuse verified Leaking018A masks. Read warm shelves through one pane from both sides. Check at player height for stacked reflections and giveaway flat exterior light.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old window glass dirty rain streaks smudges free",
+          "refined": "site:fab.com/listings -Quixel \"rainy glass\" translucent material UE5",
+          "status": "blocked",
+          "fit": "Dynamic drops and inside/outside variants, no cleared free access.",
+          "asset": "Rainy Glass FX",
+          "url": "https://www.fab.com/listings/2f104ed3-1b86-4cdd-81fa-f3444e9db10c",
+          "creator": "EffectsCreator",
+          "format": "Unreal material",
+          "costUSD": null,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old window glass dirty rain streaks smudges",
+          "status": "blocked",
+          "fit": "Seepage brush better suited to masonry.",
+          "asset": "Leakage",
+          "url": "https://www.fab.com/listings/e78e6118-bac1-4330-9867-102209de5dbc",
+          "creator": "Quixel Megascans",
+          "format": "4 × 2 m brush",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old window glass dirty rain streaks smudges",
+          "status": "miss",
+          "fit": "No matching glazing surface. Returned an interior HDRI.",
+          "sample": "https://polyhaven.com/a/abandoned_tiled_room"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old window glass dirty rain streaks smudges",
+          "status": "candidate",
+          "fit": "Free water smears for dirt, weaker match to vertical runs than the verified local maps.",
+          "asset": "Surface Imperfections 001",
+          "url": "https://ambientcg.com/view?id=SurfaceImperfections001",
+          "creator": "ambientCG",
+          "format": "1K–4K PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old window glass dirty rain streaks smudges downloadable",
+          "status": "blocked",
+          "fit": "534 triangles. Hospital frame unsuitable for the shopfront.",
+          "asset": "Abandoned hospital window",
+          "url": "https://sketchfab.com/3d-models/abandoned-hospital-window-46b5dee7b46d44b6ae85bddfb2471c49",
+          "creator": "Corviera",
+          "format": null,
+          "costUSD": null,
+          "access": "No verified download or use rights",
+          "terms": "Unverified"
+        }
+      }
+    },
+    "shop": {
+      "target": "Fit the opening into the existing facade, retaining the clock and clue. Remove the separate exterior backdrop and redundant dark backing.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian wooden shop front glass storefront free",
+          "status": "blocked",
+          "fit": "Free AI-labelled stylized pack. 512 px textures lack roughness, metallic and AO.",
+          "asset": "Victorian General Store — Stained Glass (2 Assets, Blueprints)",
+          "url": "https://www.fab.com/listings/903de282-3026-4e70-b43b-7c27dbf90be8",
+          "creator": null,
+          "format": "GLB, FBX, UE 5.8",
+          "costUSD": 0,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian wooden shop front glass storefront",
+          "status": "blocked",
+          "fit": "Western window cannot replace a 150 cm passage.",
+          "asset": "Historic Western Town Window Mixed Old",
+          "url": "https://www.fab.com/listings/162134cf-6d92-4493-b2e1-9d9f471996c9",
+          "creator": "Quixel Megascans",
+          "format": "100 × 180 × 22 cm open FBX/glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian wooden shop front glass storefront",
+          "status": "miss",
+          "fit": "Architecture indexes only. No fitted Victorian shop.",
+          "sample": "https://polyhaven.com/models/architecture?material=wood"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian wooden shop front glass storefront",
+          "status": "candidate",
+          "fit": "Modern office curtain wall fails the period.",
+          "asset": "Facade 021 A",
+          "url": "https://ambientcg.com/view",
+          "creator": "ambientCG",
+          "format": "Facade surface",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian wooden shop front glass storefront downloadable",
+          "status": "blocked",
+          "fit": "12k triangles. Period shape, no verified accessible interior or license.",
+          "asset": "Victorian Storefront",
+          "url": "https://sketchfab.com/3d-models/victorian-storefront-be129f1e51b94f37b760fbad8f1f8766",
+          "creator": "David Phoenix",
+          "format": null,
+          "costUSD": null,
+          "access": "No verified download or use rights",
+          "terms": "Unverified"
+        }
+      }
+    },
+    "light": {
+      "target": "Place warm light behind the glass and retain cooler reflected sky. Confirm the dials remain legible through the glow.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian gas wall lantern brass shop lamp free",
+          "status": "blocked",
+          "fit": "Period wall gas lamps with 4532–8002 triangles. Listing shows purchase flow.",
+          "asset": "Victorian British Wall-Mounted Gas Lamps",
+          "url": "https://www.fab.com/listings/205a1448-87e3-492c-8d89-c04bd7febd5d",
+          "creator": "AndriiYS",
+          "format": "Blend, FBX, PNG",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian gas wall lantern brass shop lamp",
+          "status": "blocked",
+          "fit": "Efficient scale for a single wall light. Interior and emitter uncertain.",
+          "asset": "Urban Miscellaneous Lantern Wall Metal Old",
+          "url": "https://www.fab.com/listings/d760c233-77a1-4a6f-aa2e-62d66a321e6a",
+          "creator": "Quixel Megascans",
+          "format": "28 × 45 × 25 cm closed mesh, FBX/glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian gas wall lantern brass shop lamp",
+          "status": "downloaded",
+          "fit": "Victorian bracket and frosted glass. Check bulb style before adoption.",
+          "asset": "Street Lamp 02 Model",
+          "url": "https://polyhaven.com/a/street_lamp_02",
+          "creator": "Josh Dean",
+          "format": "2K glTF",
+          "costUSD": 0,
+          "access": "Verified private files",
+          "terms": "CC0",
+          "download": "street_lamp_02"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian gas wall lantern brass shop lamp",
+          "status": "miss",
+          "fit": "No usable fixture in material results.",
+          "sample": "https://ambientcg.com/view"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian gas wall lantern brass shop lamp downloadable",
+          "status": "blocked",
+          "fit": "233.7k triangles for one fixture. High cost relative to selected CC0 mesh.",
+          "asset": "Antique Victorian Wall Lamp",
+          "url": "https://sketchfab.com/3d-models/antique-victorian-wall-lamp-ab2b0416467247ad89c02794bd6e6628",
+          "creator": "Galinha",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "Free Standard"
+        }
+      }
+    },
+    "arch": {
+      "target": "Retain the fitted 616 cm span and 314 cm vault in tools/DC018/Bridge/bridge.py. Let cooler street depth show between the piers.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old stone bridge arch tunnel archway free",
+          "refined": "site:fab.com/listings -Quixel \"stone bridge\" medieval modular game ready Unreal",
+          "status": "blocked",
+          "fit": "Rothenburg bridge. Listing copy indicates free but direct view shows license selection and purchase flow. Fit and collision unverified.",
+          "asset": "Medieval Stone Bridge - Nanite Game-Ready (Rothenburg Medieval City Series)",
+          "url": "https://www.fab.com/listings/4c64ce34-195b-4b45-8e14-70273cc984b5",
+          "creator": "Pierogi3",
+          "format": "UE static mesh and Blueprint",
+          "costUSD": 0,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old stone bridge arch tunnel archway",
+          "status": "blocked",
+          "fit": "A flat arch motif adds no passage depth.",
+          "asset": "Stone Arch",
+          "url": "https://www.fab.com/listings/e7fec13a-1e13-42dc-a6c9-d45ab3bad2a1",
+          "creator": "Quixel Megascans",
+          "format": "2 m square texture set and glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old stone bridge arch tunnel archway",
+          "status": "miss",
+          "fit": "Bridge and cloister HDRIs only. No walkable geometry.",
+          "sample": "https://polyhaven.com/ko/a/adams_place_bridge"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old stone bridge arch tunnel archway",
+          "status": "miss",
+          "fit": "Arched paving pattern, no vault.",
+          "sample": "https://ambientcg.com/view?id=PavingStones147"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old stone bridge arch tunnel archway downloadable",
+          "status": "blocked",
+          "fit": "6.7k triangles. German bridge, unmatched span and contact points.",
+          "asset": "Old stone bridge",
+          "url": "https://sketchfab.com/3d-models/old-stone-bridge-ecba230600694cde9d1abd5dae4a18a2",
+          "creator": "el_cerilla",
+          "format": null,
+          "costUSD": null,
+          "access": "No verified download or use rights",
+          "terms": "Unverified"
+        }
+      }
+    },
+    "stone": {
+      "target": "Keep existing curved voussoirs. Add soot at the springing, uneven damp lower courses and a cooler, darker soffit. Avoid a second joint grid.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans weathered dark sandstone ashlar stone blocks wall free",
+          "status": "blocked",
+          "fit": "Weathered ashlar with visible cement patchwork. High texture demand.",
+          "asset": "Aged sandstone ashlar wall",
+          "url": "https://www.fab.com/listings/c53ffd66-06c4-48dc-83c4-a63df845fbcf",
+          "creator": null,
+          "format": "8K scan FBX",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" weathered dark sandstone ashlar stone blocks wall",
+          "status": "blocked",
+          "fit": "Existing private masonry and fitted blocks avoid a new tile scale.",
+          "asset": "Stone Wall",
+          "url": "https://www.fab.com/listings/af06683d-9176-4577-b8e8-6c0830b0be67",
+          "creator": "Quixel Megascans",
+          "format": "4 × 2 m texture set and glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ weathered dark sandstone ashlar stone blocks wall",
+          "status": "candidate",
+          "fit": "Chiselled faces and heavy mortar. Difficult to align with the radial stone ring.",
+          "asset": "Stone Brick Wall 001 Texture",
+          "url": "https://polyhaven.com/a/stone_brick_wall_001",
+          "creator": "Dimitrios Savva and Rico Cilliers",
+          "format": "2.5 m, up to 16K PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view weathered dark sandstone ashlar stone blocks wall",
+          "status": "candidate",
+          "fit": "Flat church masonry lacks damp soot and variable relief.",
+          "asset": "Bricks 008",
+          "url": "https://ambientcg.com/view?id=Bricks008",
+          "creator": "ambientCG",
+          "format": "Sandstone PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models weathered dark sandstone ashlar stone blocks wall downloadable",
+          "status": "blocked",
+          "fit": "60k triangles. Photographic wall still needs cutting around vault.",
+          "asset": "Stone Block Wall",
+          "url": "https://sketchfab.com/3d-models/stone-block-wall-cad6adac08604281863e8383a0bc77e6",
+          "creator": "Mikhail Volkov",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      }
+    },
+    "threshold": {
+      "target": "Make the threshold and swept collision agree at Z2. Retain the curb break and check both jambs on foot.",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans worn stone step threshold curb pavement slab free",
+          "refined": "site:fab.com/listings -Quixel \"stone steps\" game ready stone stair modular",
+          "status": "blocked",
+          "fit": "Mid-distance steps risk a visible lip and collision mismatch.",
+          "asset": "Stone Steps 10 - Single Asset",
+          "url": "https://www.fab.com/listings/ecc689fc-ca1e-43f6-83ad-3a2d97108416",
+          "creator": "John Bolton",
+          "format": "Mid-poly PBR mesh",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" worn stone step threshold curb pavement slab",
+          "status": "blocked",
+          "fit": "No individual sill. Use fitted stone.",
+          "asset": "Stone Pavement",
+          "url": "https://www.fab.com/listings/f940e867-f9f4-4385-95af-a20ee8be2827",
+          "creator": "Quixel Megascans",
+          "format": "2 m square texture set and glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ worn stone step threshold curb pavement slab",
+          "status": "candidate",
+          "fit": "Concrete units and terracotta tones clash with dark local stone.",
+          "asset": "Pavement 02 Texture",
+          "url": "https://polyhaven.com/a/pavement_02",
+          "creator": "Charlotte Baglioni and Dario Barresi",
+          "format": "2.1 m, up to 8K PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view worn stone step threshold curb pavement slab",
+          "status": "candidate",
+          "fit": "Interlocking paving adds unrelated seams.",
+          "asset": "Paving Stones 152",
+          "url": "https://ambientcg.com/view?id=PavingStones152",
+          "creator": "ambientCG",
+          "format": "Photogrammetry",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models worn stone step threshold curb pavement slab downloadable",
+          "status": "excluded",
+          "fit": "76.3k triangles. NonCommercial restriction excludes this model.",
+          "asset": "Stone steps",
+          "url": "https://sketchfab.com/3d-models/stone-steps-1f33c5675bc04f23b0edbd3f835ee033",
+          "creator": "leeprobert",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution-NonCommercial-ShareAlike"
+        }
+      }
+    }
+  },
+  "baseline": {
+    "register": "tools/DC024/Scans/coverage.json",
+    "priorUse": "docs/Edinburgh/DC024/README.md",
+    "groups": {
+      "bench": {
+        "ref": "coverage.bench",
+        "sources": {
+          "fab": "https://www.fab.com/listings/566d6806-cafd-406a-9fa0-8a33f96070d3",
+          "quixel": "https://www.fab.com/listings/b8e61e9a-8856-4045-9484-12c7b0da56aa",
+          "polyhaven": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+          "ambientCG": "https://ambientcg.com/view?id=Wood090A",
+          "sketchfab": "https://sketchfab.com/3d-models/old-work-bench-9fbc30ba31a546fe9370e6de2dcc0707"
+        }
+      },
+      "loupe": {
+        "ref": "coverage.loupe",
+        "sources": {
+          "fab": "https://www.fab.com/listings/1399e1de-c183-4cf2-840f-8a7242ed333e",
+          "quixel": "miss",
+          "polyhaven": "https://polyhaven.com/a/magnifying_glass_01",
+          "ambientCG": "miss",
+          "sketchfab": "https://sketchfab.com/3d-models/realistic-magnifying-glass-c601cb15bf794fcc920ddd3b24342dfb"
+        }
+      },
+      "clock": {
+        "ref": "coverage.clock",
+        "sources": {
+          "fab": "https://www.fab.com/listings/0d56dc57-1166-4912-8a71-1f4bba8a8f81",
+          "quixel": "https://www.fab.com/listings/9e3c20e3-ff5e-4904-945a-fec86c4c271f",
+          "polyhaven": "https://polyhaven.com/a/mantel_clock_01",
+          "ambientCG": "miss",
+          "sketchfab": "https://sketchfab.com/3d-models/antique-wall-clock-174a3fc826414bfc9693d9b00f43fe57"
+        }
+      },
+      "key": {
+        "ref": "coverage.key",
+        "sources": {
+          "fab": "https://www.fab.com/listings/42a330bb-9d76-45ae-8a88-a4d49f81b6a5",
+          "quixel": "miss",
+          "polyhaven": "miss",
+          "ambientCG": "miss",
+          "sketchfab": "https://sketchfab.com/3d-models/vintage-ornamental-skeleton-key-62b40f33a3c24fe78883c624e7571dba"
+        }
+      },
+      "glass": {
+        "ref": "coverage.glass",
+        "sources": {
+          "fab": "https://www.fab.com/listings/2f104ed3-1b86-4cdd-81fa-f3444e9db10c",
+          "quixel": "https://www.fab.com/listings/0b7b5fab-b9b6-4fe2-974a-6c2142edce8b",
+          "polyhaven": "miss",
+          "ambientCG": "https://ambientcg.com/view?id=Leaking018A",
+          "sketchfab": "https://sketchfab.com/3d-models/glass-window-78304a59c24a433894140dbe43ff66bc"
+        }
+      },
+      "tools": {
+        "ref": "coverage.tools",
+        "sources": {
+          "fab": "https://www.fab.com/listings/3bdf0da4-e4d4-4869-9ca7-413cb99f583a",
+          "quixel": "https://www.fab.com/listings/6c354963-2249-4692-8848-f3e28d2f00c1",
+          "polyhaven": "https://polyhaven.com/a/flathead_screwdriver",
+          "ambientCG": "https://ambientcg.com/view?id=ScrewSet001",
+          "sketchfab": "https://sketchfab.com/3d-models/screwdriver-set-15-05-mm-a6a11d9e2e2a46b59440d7e6aa5188d5"
+        }
+      },
+      "chair": {
+        "ref": "coverage.chair",
+        "sources": {
+          "fab": "https://www.fab.com/listings/20588b8c-3716-4e96-ba35-2806ea3f187f",
+          "quixel": "https://www.fab.com/listings/da4e3c2a-beb4-4f18-8f8b-ecd2f3579e4d",
+          "polyhaven": "https://polyhaven.com/a/wooden_stool_01",
+          "ambientCG": "https://ambientcg.com/view?id=Wood091B",
+          "sketchfab": "https://sketchfab.com/3d-models/wooden-stool-a58ae667aa1b43e789211047b8aae27c"
+        }
+      },
+      "door": {
+        "ref": "coverage.door",
+        "sources": {
+          "fab": "https://www.fab.com/listings/008496eb-04cc-41ca-83e9-ade747af29b8",
+          "quixel": "https://www.fab.com/listings/df0f97f7-8482-4a67-b31c-a4c9fb5db017",
+          "polyhaven": "https://polyhaven.com/a/rough_pine_door",
+          "ambientCG": "https://ambientcg.com/view?id=Door001",
+          "sketchfab": "https://sketchfab.com/3d-models/door-wooden-old-9mb-77815b3a55504037aa4641eb9650e9de"
+        }
+      },
+      "walk": {
+        "ref": "coverage.walk",
+        "sources": {
+          "fab": "https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016",
+          "quixel": "miss",
+          "polyhaven": "miss",
+          "ambientCG": "miss",
+          "sketchfab": "https://sketchfab.com/3d-models/basic-walk-free-animation-30-frames-loop-7355f0617d144c018c190175429de1c6"
+        }
+      },
+      "watch": {
+        "ref": "coverage.watch",
+        "sources": {
+          "fab": "https://www.fab.com/listings/369c0927-6425-4a2d-95e4-f904354b84ae",
+          "quixel": "miss",
+          "polyhaven": "https://polyhaven.com/a/pocket_watch",
+          "ambientCG": "miss",
+          "sketchfab": "https://sketchfab.com/3d-models/pocket-watch-47718ea7476e413daa1938acdf6ae045"
+        }
+      },
+      "wall": {
+        "ref": "coverage.wall",
+        "sources": {
+          "fab": "https://www.fab.com/listings/4c91ccce-946c-4f42-acc3-6da3443681a5",
+          "quixel": "https://www.fab.com/listings/4243507b-2396-4363-b618-d9473c242779",
+          "ambientCG": "https://ambientcg.com/view?id=Bricks096",
+          "polyhaven": "https://polyhaven.com/uk/a/old_stone_wall_03",
+          "sketchfab": "https://sketchfab.com/3d-models/undone-brick-wall-8f03ab0869e64d618a05b478ff0ec243"
+        }
+      },
+      "timber": {
+        "ref": "coverage.timber",
+        "sources": {
+          "fab": "miss",
+          "quixel": "https://www.fab.com/listings/3b30abfe-7cd3-40bf-b721-f377c06c83c9",
+          "polyhaven": "https://polyhaven.com/a/weathered_planks",
+          "ambientCG": "https://ambientcg.com/view?id=Planks010",
+          "sketchfab": "https://sketchfab.com/3d-models/wood-plank-rotten-2789f8f420f243a9a3e41e9f7f1933ee"
+        }
+      },
+      "joinery": {
+        "ref": "coverage.joinery",
+        "sources": {
+          "fab": "miss",
+          "quixel": "https://www.fab.com/listings/7456cb85-e79a-4f3c-8bb1-c1443f5723fc",
+          "polyhaven": "miss",
+          "ambientCG": "https://ambientcg.com/view?id=Facade010",
+          "sketchfab": "https://sketchfab.com/3d-models/old-painted-wooden-windows-c60a6fe181e1482d96f9412a20c4a390"
+        }
+      },
+      "hardware": {
+        "ref": "coverage.hardware",
+        "sources": {
+          "fab": "miss",
+          "quixel": "https://www.fab.com/listings/d760c233-77a1-4a6f-aa2e-62d66a321e6a",
+          "polyhaven": "https://polyhaven.com/a/Lantern_01",
+          "ambientCG": "https://ambientcg.com/view?id=Metal013",
+          "sketchfab": "https://sketchfab.com/3d-models/police-lantern-victorian-7466d909ec8c49ea89ab19f09762dcd9"
+        }
+      },
+      "books": {
+        "ref": "coverage.books",
+        "sources": {
+          "fab": "https://www.fab.com/listings/30b7ac46-cbf2-42c0-b9ef-cc7eb110594c?lang=en",
+          "quixel": "https://www.fab.com/listings/8351d3fa-79e4-4860-aa4d-cbeb15561868?lang=en",
+          "polyhaven": "https://polyhaven.com/a/book_encyclopedia_set_01",
+          "ambientCG": "https://ambientcg.com/view?id=Leather007",
+          "sketchfab": "https://sketchfab.com/3d-models/old-book-84145cf4a3984ff59867f8abfe9138ad"
+        }
+      },
+      "floor": {
+        "ref": "coverage.floor",
+        "sources": {
+          "fab": "miss",
+          "quixel": "https://www.fab.com/listings/9cd1d969-e039-4f26-81bb-6314980d5476",
+          "polyhaven": "https://polyhaven.com/a/cobblestone_pavement",
+          "ambientCG": "https://ambientcg.com/view?id=PavingStones151",
+          "sketchfab": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69"
+        }
+      },
+      "rain": {
+        "ref": "coverage.rain",
+        "sources": {
+          "fab": "https://www.fab.com/listings/c996b6a7-b9d8-4b5c-9c18-14f07ffaf054?lang=en",
+          "quixel": "miss",
+          "polyhaven": "miss",
+          "ambientCG": "miss",
+          "sketchfab": "miss"
+        }
+      }
+    }
+  }
+}

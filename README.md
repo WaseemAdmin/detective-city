@@ -1,5 +1,11 @@
 # Detective City
 
+## DC-025 · Walk into Andrew Sutherland’s workshop
+
+The [1890 neighborhood preview](tools/DC025/Art/README.md) connects the street and workshop through an open doorway in one Unreal level. Walk uphill, turn right before the horse and enter. Turn left inside, then face the window to inspect the watch between the stools with F. Press F again and walk back outside. R recenters the camera in place. Tab has no action.
+
+The [controller test](tools/DC025/Movement/README.md) recorded 2,068 samples over 34.92 m on Shadow. Muir stopped against each jamb, crossed the threshold in both directions and stayed visible through the folded doors. The test covered straight crossings. Oblique views, foot contact and full visual parity with C remain open. The next proposed milestone is DC-026 movement, camera and investigation interaction refinement.
+
 **1890 controls.** WASD moves relative to the camera. A and D turn Muir's body into the walk while the camera stays independent. Use the mouse to look around and + or − to adjust sensitivity. The simulated controls test on Shadow verified camera response, body movement, rapid reversals and reset behavior.
 
 **DC-024 playable preview.** [Launch and controls](docs/Edinburgh/DC024/README.md) · [Production plan](docs/GAME_DESIGN.md#playable-milestones). The corrected 1890 build passed simulated walking, turning, two obstacle stops, workshop camera limits and watch inspection with movement resuming. Desktop opened the interactive preview on Shadow. Tab switches locations. The next proposed milestone connects the neighborhood route. The 1880 cinematic is deferred.

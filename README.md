@@ -2,9 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Rainy Close · Edinburgh 1890 · DC-017
+## Bell Close · Edinburgh 1890 · DC-018
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+An original Blender bridge frames the wet street. A lantern lights the left stair, and the distant bell stands clear above the stonework. The same 11-second route cuts to the watchmaker’s sealed door and Daniel’s face.
+
+![Bell Close in the rain, looking uphill past a delivery cart to a lit stair and an open stone arch](docs/Edinburgh/DC018/Approach.png)
+
+[Open Bell Close on Shadow](docs/Edinburgh/DC018/README.md#open-the-map) · [Before](docs/Edinburgh/DC017/Approach.png) · [Threshold](docs/Edinburgh/DC018/Threshold.png) · [Portrait](docs/Edinburgh/DC018/Portrait.png) · [Graphics study](docs/Edinburgh/DC018/README.md#renderer-checks)
+
+**Verified on Shadow, 24 December 2026.** Unreal 5.9 reopened `/Game/BellClose` (`7dc7de89e3fb`) in game mode with Direct3D 12 and Shader Model 6. Four 1920 × 1080 captures show the open arch, the red wax S, both eyes and changes in rain at a fixed camera pose. The camera ends its approach 18 m short of the arch.
+
+**Next check** — Inspect the full loop in motion and profile the persistent virtual shadow map marking queue warning. Frame time and peak VRAM remain unmeasured.
+
+## Rainy Close · Edinburgh 1890 · DC-017
 
 Rain falls over Clockmaker Street at dusk. The 11-second camera route approaches a delivery cart and a bookseller, then cuts to the sealed watch shop and Daniel’s face.
 
@@ -14,7 +26,7 @@ Rain falls over Clockmaker Street at dusk. The 11-second camera route approaches
 
 **Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 reopened the selected `/Game/RainyClose` map (`44bc4162d352`) in game mode with Direct3D 12 and Shader Model 6. Four 1920 × 1080 frames show the lifted masonry, broken wet highlights, visible bell, red seal and both eyes. [The comparison](docs/Edinburgh/DC017/README.md) documents the fixed-camera rain check, source credits, review and limitations.
 
-**Next check** — Inspect the rain in motion across the full loop and both camera cuts. The people and cart remain stationary. Runtime performance has not been measured.
+The people and cart remain stationary. The stills leave motion smoothness and runtime performance unverified.
 
 ## Old Town · Edinburgh 1890 · DC-016
 

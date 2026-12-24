@@ -1,0 +1,1281 @@
+{
+  "revision": "DC024 / Detective Muir / 2026-12-24",
+  "canon": {
+    "originMain": "91b223e",
+    "workspaceHEAD": "32d2675",
+    "path": "docs/Edinburgh/Detective-City-The-Last-Bell-Expanded-AR.html",
+    "checkedLocal": "C:/Hackathon/DC023/The-Last-Bell-AR.html",
+    "matchingGitBlob": "54f2405b17b1c4c1e5e789e2781a2e0f2fe09ba5",
+    "scope": "Scene 1 is the 1880 memory of a thirteen-year-old. Preserve the names in the script. Adult Detective Muir appears only in the separate 1890 preview. Badge reads Daniel Muir."
+  },
+  "visual": {
+    "reference": "docs/Edinburgh/C.png",
+    "baseline": "C:/Hackathon/DC023/Stage/Views/Correction/Hero.png",
+    "observation": "The corrected rear view retains a rigid coat and bag. C shows a softer moving hem and a lifted foot. #54 passed an idle correction only. Sleeve gap, rigid shirt, rear white edge and up to 1.01 cm of tread penetration remained. Walking, performance and final acceptance were withheld.",
+    "composition": "C uses warm pools behind a cool, wet street. Keep glass highlights clear of the watch and lens at eye height. The lid needs centred MUIR lettering and two nearby small rim nicks. Seat father beside the child, leave a key inside the front door and use a distinct far wall clock. These are story constraints, not evidence that the scene plays.",
+    "layout": "Art plan, UE cm. Workshop X [-400,400], Y [2500,3500], Z 0. Front and rear passages centre on X -170, each 150 wide. Keep X [-245,-95] free along the route. Bench X [60,310], Y [2510,2600]. Leave an inspection approach from +Y, avoiding stool collision. Test stops against the bench, both jambs and street curb. Measurements from the plan only."
+  },
+  "method": "One domain-limited search per new category and source. Additional general Fab door filter excluded Quixel results. Existing checks point to earlier source registers. Indexed means the catalog returned evidence. Blocked means access or rights remain unverified. A miss applies only to the bounded search. Prices are USD, zero indicates a free listing, null indicates unknown. Listed costs and runtime characteristics are unprofiled. No accounts, payments, remote processing or raw uploads. Reused status and access refer to the source milestone. A null query on a carried item means the earlier register recorded a specific listing without the search string. Null publishers were unavailable in returned text. Catalog dimensions and polycount describe the source. Placement uses measured exported geometry, including the smaller static mantel clock. SHA-256 values for the three rain maps are local fingerprints. All 22 model files matched provider size and MD5.",
+  "rights": {
+    "fab": "https://www.fab.com/eula — no new entitlement assumed. If covered by Standard, adaptation within a project is permitted, credit optional, standalone distribution prohibited. Check listing terms before any use.",
+    "polyhaven": "https://polyhaven.com/license — CC0 assets. Credit optional, adaptation and redistribution allowed. Keep sources private.",
+    "ambientCG": "https://docs.ambientcg.com/license/ — CC0 1.0 assets. Credit optional, adaptation and redistribution allowed. Keep sources private.",
+    "sketchfab": "https://sketchfab.com/developers/download-api/guidelines — acquisition requires account verification. Indexed CC Attribution requires title, creator, URL, verified license link and changes on sharing adaptations. NonCommercial excluded. Free Standard or unknown terms require separate verification."
+  },
+  "handoff": "Only files in downloads were acquired this pass. Imported and visible are null for all categories until Art records use against reopened actors, materials and captures in docs/Edinburgh/DC024. Prior local availability is separate. All private paths refer to Shadow.",
+  "local": {
+    "movement": "UE_5.9/Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Walk_*.uasset. Confirmed F/B/LR/RL loop, start and stop files. Prefer installed Epic assets. Binding, foot sliding and clothing deformation require game checks.",
+    "rain": "tools/DC022/Rain/ and the preserved street. Existing Niagara evidence covers falling rain outdoors. Test occlusion and pane response separately.",
+    "workshop": "tools/DC021/Shop/display.py has original case, dial, wheel and tray builders. The holder is nearly 20 cm across. Use it as workshop equipment only. Match original bench and door geometry to Art's collision plan.",
+    "timber": "D:/Hackathon/Assets/DC021/weathered_planks_*_4k.jpg. See tools/DC021/Scans/scans.json for CC0 artist, 2 m tile, normal convention and hashes. Use along the grain.",
+    "books": "D:/Hackathon/Assets/DC022/Books/book_encyclopedia_set_01_2k.gltf. Use individual volumes if needed.",
+    "character": "/Game/DC023WearFit/BP_DanielFit, private existing 1890 assembly. See tools/DC023/Scans/coverage.json for prior searches and docs/Edinburgh/DC023 for the later actual build. No replacement character search."
+  },
+  "coverage": {
+    "bench": {
+      "target": "Fitted bench 250 × 90 cm with a clear working edge and drawers away from knees.",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel old wooden workbench desk drawers free",
+          "status": "blocked",
+          "fit": "Free indexed desk with unverified working height.",
+          "asset": "Old Desk",
+          "url": "https://www.fab.com/listings/566d6806-cafd-406a-9fa0-8a33f96070d3",
+          "creator": null,
+          "format": "FBX, OBJ",
+          "costUSD": 0,
+          "access": "Indexed, direct listing inaccessible",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old wooden workbench desk drawers",
+          "status": "blocked",
+          "fit": "Closed 81 × 134 × 70 cm desk, short for two seated places.",
+          "asset": "Historic Mansion Furniture Desk Wood Old 02",
+          "url": "https://www.fab.com/listings/b8e61e9a-8856-4045-9484-12c7b0da56aa",
+          "creator": "Quixel Megascans",
+          "format": "FBX, glTF",
+          "costUSD": null,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old wooden workbench desk drawers",
+          "status": "candidate",
+          "fit": "Brass pulls and six drawers, lacks foot space.",
+          "asset": "Vintage Wooden Drawer 01 Model",
+          "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+          "creator": {
+            "James Ray Cock": "All"
+          },
+          "format": "Vintage cabinet, 8K",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            1715.11,
+            1006.91,
+            1090.84
+          ],
+          "catalogPolycount": 5184
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old wooden workbench desk drawers",
+          "status": "candidate",
+          "fit": "Clean birch needs workshop wear.",
+          "asset": "Wood 090 A",
+          "url": "https://ambientcg.com/view?id=Wood090A",
+          "creator": "ambientCG",
+          "format": "Wood surface",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old wooden workbench desk drawers downloadable",
+          "status": "blocked",
+          "fit": "Good age, drawer and knee clearance unknown.",
+          "asset": "Old Work Bench",
+          "url": "https://sketchfab.com/3d-models/old-work-bench-9fbc30ba31a546fe9370e6de2dcc0707",
+          "creator": "Oliver Triplett",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "24.9k"
+        }
+      }
+    },
+    "loupe": {
+      "target": "Keep the handle off the lid and allow inspection of both nicks.",
+      "downloaded": [
+        "magnifying_glass_01"
+      ],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel magnifying glass watchmaker loupe lens free",
+          "status": "blocked",
+          "fit": "Brass and turned wood suit the period. Lens transmission unknown.",
+          "asset": "Antique Brass Magnifying Glass",
+          "url": "https://www.fab.com/listings/1399e1de-c183-4cf2-840f-8a7242ed333e",
+          "creator": "Bruno Heusi",
+          "format": "Blend, GLB",
+          "costUSD": null,
+          "access": "Indexed, direct listing inaccessible",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" magnifying glass watchmaker loupe lens",
+          "status": "miss",
+          "fit": "Fibreglass and scratches only.",
+          "sample": "https://www.fab.com/sellers/Quixel%20Megascans/about"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ magnifying glass watchmaker loupe lens",
+          "status": "downloaded",
+          "fit": "Try uniform 0.4 scale for a roughly 5.3 cm rim. Verify lens refraction separately.",
+          "asset": "Magnifying Glass 01 Model",
+          "url": "https://polyhaven.com/a/magnifying_glass_01",
+          "creator": {
+            "Nazar Borodavka": "All"
+          },
+          "format": "glTF",
+          "costUSD": 0,
+          "access": "Verified local files",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            132.14,
+            26.72,
+            271.57
+          ],
+          "catalogPolycount": 7240
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view magnifying glass watchmaker loupe lens",
+          "status": "miss",
+          "fit": "Facade surfaces only.",
+          "sample": "https://ambientcg.com/view"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models magnifying glass watchmaker loupe lens downloadable",
+          "status": "blocked",
+          "fit": "Higher mesh cost than the CC0 glass.",
+          "asset": "Realistic Magnifying Glass",
+          "url": "https://sketchfab.com/3d-models/realistic-magnifying-glass-c601cb15bf794fcc920ddd3b24342dfb",
+          "creator": "rikugo.studio",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "14.1k"
+        }
+      }
+    },
+    "clock": {
+      "target": "Keep the far wall clock independent. The acquired carved clock belongs on a shelf.",
+      "downloaded": [
+        "mantel_clock_01"
+      ],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel antique wall pendulum clock free",
+          "status": "blocked",
+          "fit": "Colonial style, no verified fall pivot.",
+          "asset": "Antique Clock",
+          "url": "https://www.fab.com/listings/0d56dc57-1166-4912-8a71-1f4bba8a8f81",
+          "creator": "M.A.ZULUETA",
+          "format": "FBX, GLB",
+          "costUSD": 0,
+          "access": "Indexed, direct listing inaccessible",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique wall pendulum clock",
+          "status": "blocked",
+          "fit": "2.08 m mansion clock is unsuitable on the wall.",
+          "asset": "Historic Mansion Decorative Clock Mixed Old",
+          "url": "https://www.fab.com/listings/9e3c20e3-ff5e-4904-945a-fec86c4c271f",
+          "creator": "Quixel Megascans",
+          "format": "FBX, glTF",
+          "costUSD": null,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique wall pendulum clock",
+          "status": "downloaded",
+          "fit": "Use as shelf stock. The separate Wall Clock listing has modern styling and a red sweep hand.",
+          "asset": "Mantel Clock 01 Model",
+          "url": "https://polyhaven.com/a/mantel_clock_01",
+          "creator": {
+            "Yann Kervran": "Rigging",
+            "Rico Cilliers": "Modeling & Texturing"
+          },
+          "format": "glTF",
+          "costUSD": 0,
+          "access": "Verified local files",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            483.66,
+            250.8,
+            160.95
+          ],
+          "catalogPolycount": 29742,
+          "rejectedWallClock": "https://polyhaven.com/a/wall_clock"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique wall pendulum clock",
+          "status": "miss",
+          "fit": "Brick textures only.",
+          "sample": "https://ambientcg.com/view?id=Bricks094"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique wall pendulum clock downloadable",
+          "status": "blocked",
+          "fit": "1K dial is better suited to distance.",
+          "asset": "Antique Wall Clock",
+          "url": "https://sketchfab.com/3d-models/antique-wall-clock-174a3fc826414bfc9693d9b00f43fe57",
+          "creator": "3DGunsmith",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "2k"
+        }
+      }
+    },
+    "key": {
+      "target": "Leave one recognisable iron bow visible inside the street door. Keep tower keys separate.",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel antique skeleton door key free",
+          "status": "blocked",
+          "fit": "About 4704 triangles. AI label and excess ornament.",
+          "asset": "Ornate Wrought-Iron Key - Free",
+          "url": "https://www.fab.com/listings/42a330bb-9d76-45ae-8a88-a4d49f81b6a5",
+          "creator": "WonderFuel",
+          "format": "FBX, GLB",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique skeleton door key",
+          "status": "miss",
+          "fit": "Doors and lids, no key.",
+          "sample": "https://www.fab.com/listings/0623f21d-f868-47e5-9e43-c18738a63585"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique skeleton door key",
+          "status": "miss",
+          "fit": "Castle door without a loose key.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique skeleton door key",
+          "status": "miss",
+          "fit": "Door surface without a key.",
+          "sample": "https://ambientcg.com/view?id=Door001"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique skeleton door key downloadable",
+          "status": "blocked",
+          "fit": "Ornament competes with the small watch clue.",
+          "asset": "Vintage Ornamental Skeleton Key",
+          "url": "https://sketchfab.com/3d-models/vintage-ornamental-skeleton-key-62b40f33a3c24fe78883c624e7571dba",
+          "creator": "DOM",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "12.4k"
+        }
+      }
+    },
+    "glass": {
+      "target": "Cool raindrop highlights outside. Preserve clear sightlines through the working part of the window.",
+      "downloaded": [
+        "Leaking018A"
+      ],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel rain droplets glass window wet material free",
+          "status": "blocked",
+          "fit": "Two-sided viewing options and moving streaks. Purchase flow.",
+          "asset": "Rainy Glass FX",
+          "url": "https://www.fab.com/listings/2f104ed3-1b86-4cdd-81fa-f3444e9db10c",
+          "creator": "EffectsCreator",
+          "format": "Unreal material",
+          "costUSD": null,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" rain droplets glass window wet material",
+          "status": "blocked",
+          "fit": "50 cm window stains lack active drops.",
+          "asset": "Window Stains",
+          "url": "https://www.fab.com/listings/0b7b5fab-b9b6-4fe2-974a-6c2142edce8b",
+          "creator": "Quixel Megascans",
+          "format": "Image, glTF",
+          "costUSD": null,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ rain droplets glass window wet material",
+          "status": "miss",
+          "fit": "HDRI and generic pages.",
+          "sample": "https://polyhaven.com/"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view rain droplets glass window wet material",
+          "status": "downloaded",
+          "fit": "Rain droplets and runs. Surface data only.",
+          "asset": "Leaking 018 A",
+          "url": "https://ambientcg.com/view?id=Leaking018A",
+          "creator": "ambientCG",
+          "format": "Procedural PNG",
+          "costUSD": 0,
+          "access": "Verified local files",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models rain droplets glass window wet material downloadable",
+          "status": "blocked",
+          "fit": "White frame, no dynamic wet pane verified.",
+          "asset": "glass window",
+          "url": "https://sketchfab.com/3d-models/glass-window-78304a59c24a433894140dbe43ff66bc",
+          "creator": "Noboa",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "3.8k"
+        }
+      }
+    },
+    "tools": {
+      "target": "Use fine drivers and tweezers next to the watch. Keep full-size repair tools on the rack.",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel small workshop hand tools screwdriver pliers free",
+          "status": "blocked",
+          "fit": "Contemporary tape measure and mixed tools.",
+          "asset": "Basic Tools Pack",
+          "url": "https://www.fab.com/listings/3bdf0da4-e4d4-4869-9ca7-413cb99f583a",
+          "creator": "ilyagum",
+          "format": "Blend, FBX, OBJ",
+          "costUSD": null,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" small workshop hand tools screwdriver pliers",
+          "status": "blocked",
+          "fit": "28 cm corroded driver too large for watch screws.",
+          "asset": "Rusty Screwdriver",
+          "url": "https://www.fab.com/listings/6c354963-2249-4692-8848-f3e28d2f00c1",
+          "creator": "Quixel Megascans",
+          "format": "FBX, glTF",
+          "costUSD": null,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ small workshop hand tools screwdriver pliers",
+          "status": "candidate",
+          "fit": "26 cm shaft and handle. Suitable for cabinet work only.",
+          "asset": "Flathead Screwdriver Model",
+          "url": "https://polyhaven.com/a/flathead_screwdriver",
+          "creator": {
+            "Dylan Detwiller": "All"
+          },
+          "format": "Wood-handled driver",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            30.03,
+            30.03,
+            261.29
+          ],
+          "catalogPolycount": 2300
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view small workshop hand tools screwdriver pliers",
+          "status": "candidate",
+          "fit": "Tip and thread scale unresolved.",
+          "asset": "Screw Set 001",
+          "url": "https://ambientcg.com/view?id=ScrewSet001",
+          "creator": "ambientCG",
+          "format": "Metal screw set",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models small workshop hand tools screwdriver pliers downloadable",
+          "status": "blocked",
+          "fit": "0.5–1.5 mm precision tips, handle period uncertain.",
+          "asset": "Screwdriver Set 1.5 - 0.5 mm",
+          "url": "https://sketchfab.com/3d-models/screwdriver-set-15-05-mm-a6a11d9e2e2a46b59440d7e6aa5188d5",
+          "creator": "yarankepang",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "4.5k"
+        }
+      }
+    },
+    "chair": {
+      "target": "Stagger the stools beside each other and keep the approach open.",
+      "downloaded": [
+        "wooden_stool_01"
+      ],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel old wooden stool workshop chair free",
+          "status": "blocked",
+          "fit": "Uneven legs require floor checks.",
+          "asset": "Wooden Stool",
+          "url": "https://www.fab.com/listings/20588b8c-3716-4e96-ba35-2806ea3f187f",
+          "creator": null,
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, direct listing inaccessible",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old wooden stool workshop chair",
+          "status": "blocked",
+          "fit": "74 cm high, taller than the CC0 stool.",
+          "asset": "Old Wooden Stool",
+          "url": "https://www.fab.com/listings/da4e3c2a-beb4-4f18-8f8b-ecd2f3579e4d",
+          "creator": "Quixel Megascans",
+          "format": "Closed mesh",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old wooden stool workshop chair",
+          "status": "downloaded",
+          "fit": "Turned legs and worn grain. Measured height 43.74 cm. Check reach to the bench.",
+          "asset": "Wooden Stool 01 Model",
+          "url": "https://polyhaven.com/a/wooden_stool_01",
+          "creator": {
+            "Kuutti Siitonen": "All"
+          },
+          "format": "glTF",
+          "costUSD": 0,
+          "access": "Verified local files",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            425.36,
+            442.36,
+            437.35
+          ],
+          "catalogPolycount": 10946
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old wooden stool workshop chair",
+          "status": "candidate",
+          "fit": "Material only.",
+          "asset": "Wood 091 B",
+          "url": "https://ambientcg.com/view?id=Wood091B",
+          "creator": "ambientCG",
+          "format": "Birch texture",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old wooden stool workshop chair downloadable",
+          "status": "rejected",
+          "fit": "Exclude NonCommercial licensing.",
+          "asset": "Wooden Stool",
+          "url": "https://sketchfab.com/3d-models/wooden-stool-a58ae667aa1b43e789211047b8aae27c",
+          "creator": "RachelC",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution-NonCommercial",
+          "listedTriangles": "1.7k"
+        }
+      }
+    },
+    "door": {
+      "target": "Keep both openings 150 cm clear and match blockers to jambs. No false passage behind a solid leaf.",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel old wooden door frame free",
+          "refined": "site:fab.com/listings \"Victorian\" wooden door pack game ready -Megascans -Quixel",
+          "status": "blocked",
+          "fit": "Period plank door. Verify pivot and actual aperture.",
+          "asset": "VIC - Door 01 - PBR Game Ready",
+          "url": "https://www.fab.com/listings/008496eb-04cc-41ca-83e9-ade747af29b8",
+          "creator": "Dekogon Studios",
+          "format": "FBX, 4K PBR",
+          "costUSD": null,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old wooden door frame",
+          "status": "blocked",
+          "fit": "Open mesh, 120 cm wide by 243 high. Narrower than the planned passage.",
+          "asset": "Old Wooden Door",
+          "url": "https://www.fab.com/listings/df0f97f7-8482-4a67-b31c-a4c9fb5db017",
+          "creator": "Quixel Megascans",
+          "format": "FBX, glTF",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old wooden door frame",
+          "status": "candidate",
+          "fit": "Nail holes and split boards fit rear access only.",
+          "asset": "Rough Pine Door Texture",
+          "url": "https://polyhaven.com/a/rough_pine_door",
+          "creator": "Poly Haven",
+          "format": "8K texture",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old wooden door frame",
+          "status": "candidate",
+          "fit": "About 80 × 200 cm. Narrow red shed appearance.",
+          "asset": "Door 001",
+          "url": "https://ambientcg.com/view?id=Door001",
+          "creator": "ambientCG",
+          "format": "Painted shed surface",
+          "costUSD": 0,
+          "access": "CC0 listing only",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old wooden door frame downloadable",
+          "status": "blocked",
+          "fit": "Leaf width and hinge unknown.",
+          "asset": "Door_Wooden_Old -9MB",
+          "url": "https://sketchfab.com/3d-models/door-wooden-old-9mb-77815b3a55504037aa4641eb9650e9de",
+          "creator": "Mehdi Shahsavan",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "10.6k"
+        }
+      }
+    },
+    "walk": {
+      "target": "Use installed directional walk clips. Test turn, stop and collision in both spaces.",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel male walking locomotion animation walk stop UE5 free",
+          "status": "blocked",
+          "fit": "Free Game Animation Sample requires separate project acquisition.",
+          "asset": "Game Animation Sample",
+          "url": "https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016",
+          "creator": "Epic Games",
+          "format": "Unreal project",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" male walking locomotion animation walk stop UE5",
+          "status": "miss",
+          "fit": "Village and environment assets only.",
+          "sample": "https://www.fab.com/listings/2e11a225-a6ea-4781-a3e1-fe975b461894"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ male walking locomotion animation walk stop UE5",
+          "status": "miss",
+          "fit": "No skeletal walk clip.",
+          "sample": "https://polyhaven.com/"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view male walking locomotion animation walk stop UE5",
+          "status": "miss",
+          "fit": "Road markings and walkways only.",
+          "sample": "https://ambientcg.com/view?id=RoadLines018"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models male walking locomotion animation walk stop UE5 downloadable",
+          "status": "blocked",
+          "fit": "30 frames, retarget required. No confirmed transitions.",
+          "asset": "Basic Walk Free Animation (30 frames loop)",
+          "url": "https://sketchfab.com/3d-models/basic-walk-free-animation-30-frames-loop-7355f0617d144c018c190175429de1c6",
+          "creator": "Denys Almaral",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "Free Standard, terms unverified",
+          "listedTriangles": "1.6k"
+        }
+      }
+    },
+    "watch": {
+      "target": "Close the lid, centre MUIR and preserve two small adjacent nicks. Confirm at inspection distance.",
+      "downloaded": [
+        "pocket_watch"
+      ],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel antique pocket watch hunter lid free",
+          "status": "blocked",
+          "fit": "4200–10598 triangles per piece. AI-labelled hunter set, purchase flow.",
+          "asset": "Ornate Pocket Watch Pack",
+          "url": "https://www.fab.com/listings/369c0927-6425-4a2d-95e4-f904354b84ae",
+          "creator": "WonderFuel",
+          "format": "FBX, GLB",
+          "costUSD": null,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique pocket watch hunter lid",
+          "status": "miss",
+          "fit": "Wood lids only.",
+          "sample": "https://www.fab.com/listings/ea73c134-7c31-417b-b5ae-ce4cec13b74f"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique pocket watch hunter lid",
+          "status": "downloaded",
+          "fit": "Separate hands, no lid node. Add an original closed cover for the script.",
+          "asset": "Pocket Watch Model",
+          "url": "https://polyhaven.com/a/pocket_watch",
+          "creator": {
+            "PierreB3D": "All"
+          },
+          "format": "glTF",
+          "costUSD": 0,
+          "access": "Verified local files",
+          "terms": "CC0",
+          "catalogDimensionsMm": [
+            57.68,
+            15.63,
+            75.59
+          ],
+          "catalogPolycount": 15615
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique pocket watch hunter lid",
+          "status": "miss",
+          "fit": "Facades and leather, no watch.",
+          "sample": "https://ambientcg.com/view"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique pocket watch hunter lid downloadable",
+          "status": "blocked",
+          "fit": "Related artist listing points to the CC0 source. Avoid a duplicate download.",
+          "asset": "Pocket Watch",
+          "url": "https://sketchfab.com/3d-models/pocket-watch-47718ea7476e413daa1938acdf6ae045",
+          "creator": "pierreB3D",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account access",
+          "terms": "CC Attribution, version unverified",
+          "listedTriangles": "18.6k"
+        }
+      }
+    },
+    "wall": {
+      "target": "Reuse masonry on the exterior. Avoid wet lichen indoors.",
+      "reused": "tools/DC021/Scans/coverage.json / coverage.wall",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -quixel -megascans old stone wall bricks free",
+          "asset": "Undone brick wall",
+          "url": "https://www.fab.com/listings/4c91ccce-946c-4f42-acc3-6da3443681a5",
+          "creator": null,
+          "status": "blocked",
+          "access": "Linked from the Sketchfab creator. Fab listing inaccessible.",
+          "terms": null,
+          "fit": "Entitlement and Fab publisher unverified."
+        },
+        "quixel": {
+          "query": null,
+          "asset": "Stone Wall",
+          "url": "https://www.fab.com/listings/4243507b-2396-4363-b618-d9473c242779",
+          "creator": "Quixel Megascans",
+          "status": "local",
+          "access": "Owner-supplied private ZIP, inspected in memory",
+          "terms": "Fab EULA accepted by owner. No standalone redistribution.",
+          "fit": "Candidate for a weathered retaining wall. Restrict to a continuous face inside bounds. Avoid doubling geometric mortar."
+        },
+        "ambientCG": {
+          "query": null,
+          "asset": "Bricks096",
+          "url": "https://ambientcg.com/view?id=Bricks096",
+          "creator": "ambientCG",
+          "status": "local",
+          "access": "Verified local JPGs",
+          "terms": "CC0, credit optional",
+          "fit": "Downloaded candidate. Uneven lichen and mortar for a rough wall. Prefer the owner-supplied wall when measured dimensions are needed."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old stone wall bricks",
+          "asset": "Old Stone Wall 03 Texture",
+          "url": "https://polyhaven.com/uk/a/old_stone_wall_03",
+          "creator": "Poly Haven",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional",
+          "fit": "Pitted beige blocks, lighter than the desired wet stone."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old stone wall bricks scan photogrammetry",
+          "asset": "Undone brick wall",
+          "url": "https://sketchfab.com/3d-models/undone-brick-wall-8f03ab0869e64d618a05b478ff0ec243",
+          "creator": "matousekfoto",
+          "status": "candidate",
+          "access": "No direct Sketchfab download verified",
+          "terms": "Not shown",
+          "fit": "Rough unfinished brickwork. Fab link blocked."
+        }
+      }
+    },
+    "timber": {
+      "target": "Weathered planks for wood grain. Keep plank seams off the watch pad.",
+      "reused": "tools/DC021/Scans/coverage.json / coverage.timber",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -quixel -megascans weathered wood planks free",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualified candidate",
+          "terms": null,
+          "fit": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" weathered wood planks",
+          "asset": "Wooden Planks",
+          "url": "https://www.fab.com/listings/3b30abfe-7cd3-40bf-b721-f377c06c83c9",
+          "creator": "Quixel Megascans",
+          "status": "candidate",
+          "access": "Listed free, no entitlement verified",
+          "terms": "Listing-specific terms unconfirmed",
+          "fit": "1 m square tile repeats twice as often as selected timber."
+        },
+        "polyhaven": {
+          "query": null,
+          "asset": "weathered_planks",
+          "url": "https://polyhaven.com/a/weathered_planks",
+          "creator": "Poly Haven",
+          "status": "local",
+          "access": "Verified local JPGs",
+          "terms": "CC0, credit optional",
+          "fit": "Worn dark wood for exposed boards, distinct from existing weathered_peeling_timber, weathered_brown_planks and Wood080. Align grain to the length of the joinery and keep plank seams off narrow mouldings."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view weathered wood planks",
+          "asset": "Planks 010",
+          "url": "https://ambientcg.com/view?id=Planks010",
+          "creator": "ambientCG",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional",
+          "fit": "Rough painted boards. Keep the existing grain-aligned wood."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models weathered wood planks scan photogrammetry",
+          "asset": "Wood plank rotten",
+          "url": "https://sketchfab.com/3d-models/wood-plank-rotten-2789f8f420f243a9a3e41e9f7f1933ee",
+          "creator": "Jordan Whincup",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "Free Standard, NoAI. No use authorised here.",
+          "fit": "Phone scan of rotten wood, unsuitable for fitted display timber."
+        }
+      }
+    },
+    "joinery": {
+      "target": "Use fitted muntins around the rain glass.",
+      "reused": "tools/DC021/Scans/coverage.json / coverage.joinery",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -quixel -megascans old wooden window frame glass free",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualified candidate",
+          "terms": null,
+          "fit": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+        },
+        "quixel": {
+          "query": null,
+          "asset": "Old Wooden Window",
+          "url": "https://www.fab.com/listings/7456cb85-e79a-4f3c-8bb1-c1443f5723fc",
+          "creator": "Quixel Megascans",
+          "status": "candidate",
+          "access": "Listed free, no entitlement verified",
+          "terms": "Listing-specific terms unconfirmed",
+          "fit": "Open mesh, 1.72 m wide compared with 1.175 m shop bays."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old wooden window frame glass",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualified candidate",
+          "terms": null,
+          "fit": "Window search returned wood and lanterns, no suitable fitted casement or glass."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old wooden window frame glass",
+          "asset": "Facade 010",
+          "url": "https://ambientcg.com/view?id=Facade010",
+          "creator": "ambientCG",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional",
+          "fit": "Night facade material only. No independent glazing or joinery."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old wooden window frame glass scan photogrammetry",
+          "asset": "OLD PAINTED WOODEN WINDOWS",
+          "url": "https://sketchfab.com/3d-models/old-painted-wooden-windows-c60a6fe181e1482d96f9412a20c4a390",
+          "creator": "Colin.Greenall",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC BY, attribution required. Verify version before use.",
+          "fit": "Photo-based Maya model with chipped paint. No verified scan."
+        }
+      }
+    },
+    "hardware": {
+      "target": "Brass lantern and metal fittings. Compare the original lamp mount before substitutions.",
+      "reused": "tools/DC021/Scans/coverage.json / coverage.hardware",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -quixel -megascans antique brass lantern free",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualified candidate",
+          "terms": null,
+          "fit": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique brass lantern",
+          "asset": "Urban Miscellaneous Lantern Wall Metal Old",
+          "url": "https://www.fab.com/listings/d760c233-77a1-4a6f-aa2e-62d66a321e6a",
+          "creator": "Quixel Megascans",
+          "status": "candidate",
+          "access": "Listed free, no entitlement verified",
+          "terms": "Listing-specific terms unconfirmed",
+          "fit": "45 cm wall fixture. The existing display uses a hanging fixture."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique brass lantern",
+          "asset": "Lantern 01 Model",
+          "url": "https://polyhaven.com/a/Lantern_01",
+          "creator": "Poly Haven",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional",
+          "fit": "Brass hurricane lantern with glass, different fitting from a suspended gas lamp."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique brass lantern",
+          "asset": "Metal 013",
+          "url": "https://ambientcg.com/view?id=Metal013",
+          "creator": "ambientCG",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional",
+          "fit": "Eroded bronze finish only, no lantern geometry."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique brass lantern scan photogrammetry",
+          "asset": "Police lantern (Victorian)",
+          "url": "https://sketchfab.com/3d-models/police-lantern-victorian-7466d909ec8c49ea89ab19f09762dcd9",
+          "creator": "Andy Woodhead",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC BY, attribution required. Verify version before use.",
+          "fit": "Era-appropriate hand lamp modelled in ZBrush, wrong mounting."
+        }
+      }
+    },
+    "books": {
+      "target": "Reuse separate ledgers on shelves if needed.",
+      "reused": "tools/DC022/Scans/coverage.json / coverage.books",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel old books leather books antique book free",
+          "asset": "Antique leather book (aged, low-poly)",
+          "url": "https://www.fab.com/listings/30b7ac46-cbf2-42c0-b9ef-cc7eb110594c?lang=en",
+          "creator": "Teej.FBX",
+          "status": "candidate",
+          "access": "Free shown, no licence selection",
+          "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+          "fit": "Single binding, less variation than the acquired set."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old books leather books antique book",
+          "asset": "Historic Miscellaneous Book Mixed Old 09",
+          "url": "https://www.fab.com/listings/8351d3fa-79e4-4860-aa4d-cbeb15561868?lang=en",
+          "creator": "Quixel Megascans",
+          "status": "blocked",
+          "access": "Indexed licence selector. Direct listing unavailable to scout.",
+          "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+          "fit": "One historic book, no verified entitlement."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old books leather books antique book",
+          "asset": "Book Encyclopedia Set 01",
+          "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+          "creator": "John Malcolm",
+          "status": "acquired",
+          "access": "Public provider file index and CDN. Eight files verified.",
+          "terms": "CC0, credit optional.",
+          "fit": "20 separate volumes, 67,306 triangles total. Local glTF axes X row, Y height, Z depth. Handed off to Story."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old books leather books antique book",
+          "asset": "Leather 007",
+          "url": "https://ambientcg.com/view?id=Leather007",
+          "creator": "ambientCG",
+          "status": "partial",
+          "access": "Free PBR archive listed",
+          "terms": "CC0, credit optional.",
+          "fit": "Possible binding finish only."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old books leather books antique book free download CC0",
+          "asset": "Old Book",
+          "url": "https://sketchfab.com/3d-models/old-book-84145cf4a3984ff59867f8abfe9138ad",
+          "creator": "Mike Rowley",
+          "status": "candidate",
+          "access": "Free download advertised, access unverified",
+          "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+          "fit": "Single weathered volume. Prefer confirmed CC0 source."
+        }
+      }
+    },
+    "floor": {
+      "target": "Retain the street paving and grade. Use timber for workshop floor.",
+      "reused": "tools/DC022/Scans/coverage.json / coverage.floor",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -quixel -megascans cobblestone pavement setts free",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualified candidate",
+          "terms": null,
+          "fit": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+        },
+        "quixel": {
+          "query": null,
+          "asset": "Cobblestone",
+          "url": "https://www.fab.com/listings/9cd1d969-e039-4f26-81bb-6314980d5476",
+          "creator": "Quixel Megascans",
+          "status": "local",
+          "access": "Owner-supplied private ZIP, inspected in memory",
+          "terms": "Owner-supplied private package, owner accepted Fab EULA. No standalone redistribution. Credit optional under Fab Standard.",
+          "fit": "Candidate only. Frequent repeats and extra joints on modeled setts. Existing 2.5 m paving is preferable."
+        },
+        "polyhaven": {
+          "query": null,
+          "asset": "cobblestone_pavement",
+          "url": "https://polyhaven.com/a/cobblestone_pavement",
+          "creator": "Charlotte Baglioni",
+          "status": "local",
+          "access": "Verified local JPGs",
+          "terms": "CC0, credit optional.",
+          "fit": "Weathered paving with narrow joints. DC016 used cobblestone_floor_02 at 2K with a project tile of 2.4 m. This distinct source has a measured 2.5 m tile. Apply wetness separately."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view cobblestone pavement setts",
+          "asset": "Paving Stones 151",
+          "url": "https://ambientcg.com/view?id=PavingStones151",
+          "creator": "ambientCG",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC0, credit optional.",
+          "fit": "Surface photogrammetry. Alternative to the 2.5 m Poly Haven set."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models cobblestone pavement setts scan photogrammetry",
+          "asset": "Granite parkway paving",
+          "url": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69",
+          "creator": "333DDD",
+          "status": "candidate",
+          "access": "Free listing, no acquisition",
+          "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+          "fit": "Photogrammetric modern grass-grid pavement, poor period fit."
+        }
+      }
+    },
+    "rain": {
+      "target": "Use existing outdoor Niagara rain and test indoor shelter separately.",
+      "reused": "tools/DC022/Scans/coverage.json / coverage.rain",
+      "downloaded": [],
+      "imported": null,
+      "visible": null,
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel Niagara rain UE5 rain particle effect free",
+          "asset": "UE5 Rain VFX – Niagara Rain, Collision & Splash Effects",
+          "url": "https://www.fab.com/listings/c996b6a7-b9d8-4b5c-9c18-14f07ffaf054?lang=en",
+          "creator": "FERAMMZDEV",
+          "status": "blocked",
+          "access": "Licence selection and Buy now. No verified free access.",
+          "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+          "fit": "No package or Blueprint imported. Use local Unreal Niagara."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Wet soil and leak textures are not Niagara particle systems."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "No Unreal Niagara system returned."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Leaking surface maps only. No Niagara system."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Niagara rain UE5 rain particle effect free download CC0",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Animated scenes and general particles only. No saved UE Niagara system verified."
+        }
+      }
+    }
+  },
+  "downloads": {
+    "pocket_watch": {
+      "source": "https://polyhaven.com/a/pocket_watch",
+      "author": {
+        "PierreB3D": "All"
+      },
+      "license": "CC0",
+      "local": "D:/Hackathon/Assets/DC024/pocket_watch/pocket_watch_2k.gltf",
+      "providerManifest": "https://api.polyhaven.com/files/pocket_watch",
+      "format": "glTF, 2K JPEG, OpenGL normals",
+      "measuredXYZcmYUp": [
+        5.77,
+        7.56,
+        1.56
+      ],
+      "triangles": 15615,
+      "materials": [
+        "pocket_watch",
+        "pocket_watch_glass"
+      ],
+      "nodes": [
+        "pocket_watch_button",
+        "pocket_watch_frame",
+        "pocket_watch_hand_hours",
+        "pocket_watch_ring",
+        "pocket_watch_hand_secondes",
+        "pocket_watch_hand_minutes"
+      ],
+      "md5": {
+        "pocket_watch_2k.gltf": "d67b349af872e7230eec10806f421b9b",
+        "textures/pocket_watch_nor_gl_2k.jpg": "42dddb6fafa6af5c1106bd6e9d78809f",
+        "textures/pocket_watch_diff_2k.jpg": "a9e138e31c3d5c2c992a7a6d5ee74c76",
+        "textures/pocket_watch_arm_2k.jpg": "86d3cfbae9997324d2441854a54976ec",
+        "textures/pocket_watch_glass_rough_2k.jpg": "2da9ef4451682b9a3176c1a2c05ba222",
+        "pocket_watch.bin": "251eceb2b83339a68ce2c7203e03a775"
+      }
+    },
+    "wooden_stool_01": {
+      "source": "https://polyhaven.com/a/wooden_stool_01",
+      "author": {
+        "Kuutti Siitonen": "All"
+      },
+      "license": "CC0",
+      "local": "D:/Hackathon/Assets/DC024/wooden_stool_01/wooden_stool_01_2k.gltf",
+      "providerManifest": "https://api.polyhaven.com/files/wooden_stool_01",
+      "format": "glTF, 2K JPEG, OpenGL normals",
+      "measuredXYZcmYUp": [
+        42.54,
+        43.74,
+        44.24
+      ],
+      "triangles": 10946,
+      "materials": [
+        "wooden_stool_01"
+      ],
+      "nodes": [
+        "wooden_stool_01"
+      ],
+      "md5": {
+        "wooden_stool_01_2k.gltf": "c02502685cece3b0418bea9e9f7c0861",
+        "wooden_stool_01.bin": "883e9617a69e90be7e19447dca83041c",
+        "textures/wooden_stool_01_rough_2k.jpg": "f22525d65238293e60ef7abc720cd5f5",
+        "textures/wooden_stool_01_diff_2k.jpg": "ee6190745468180c358e2f0c39da8871",
+        "textures/wooden_stool_01_nor_gl_2k.jpg": "cdaccb09cc95589de6de34a8e0e3f224"
+      }
+    },
+    "mantel_clock_01": {
+      "source": "https://polyhaven.com/a/mantel_clock_01",
+      "author": {
+        "Yann Kervran": "Rigging",
+        "Rico Cilliers": "Modeling & Texturing"
+      },
+      "license": "CC0",
+      "local": "D:/Hackathon/Assets/DC024/mantel_clock_01/mantel_clock_01_2k.gltf",
+      "providerManifest": "https://api.polyhaven.com/files/mantel_clock_01",
+      "format": "glTF, 2K JPEG, OpenGL normals",
+      "measuredXYZcmYUp": [
+        34.23,
+        16.05,
+        12.62
+      ],
+      "triangles": 25721,
+      "materials": [
+        "mantel_clock_01",
+        "mantel_clock_01_glass"
+      ],
+      "nodes": [
+        "mantel_clock_01",
+        "mantel_clock_01_glass"
+      ],
+      "md5": {
+        "mantel_clock_01_2k.gltf": "fbaa413aa76ce09f60fb939e9d936e0b",
+        "textures/mantel_clock_01_nor_gl_2k.jpg": "b4e18656156891c1750a5cd52f375fc0",
+        "textures/mantel_clock_01_arm_2k.jpg": "d899112c43726237f548bc53e5555a46",
+        "textures/mantel_clock_01_diff_2k.jpg": "46ef16af0abbf676a9c1cdea9346cbc5",
+        "mantel_clock_01.bin": "200740e20c08d0c370b608af6a17e9f9"
+      }
+    },
+    "magnifying_glass_01": {
+      "source": "https://polyhaven.com/a/magnifying_glass_01",
+      "author": {
+        "Nazar Borodavka": "All"
+      },
+      "license": "CC0",
+      "local": "D:/Hackathon/Assets/DC024/magnifying_glass_01/magnifying_glass_01_2k.gltf",
+      "providerManifest": "https://api.polyhaven.com/files/magnifying_glass_01",
+      "format": "glTF, 2K JPEG, OpenGL normals",
+      "measuredXYZcmYUp": [
+        13.21,
+        27.16,
+        2.67
+      ],
+      "triangles": 7240,
+      "materials": [
+        "magnifying_glass_01",
+        "magnifying_glass_01_lense"
+      ],
+      "nodes": [
+        "magnifying_glass_01"
+      ],
+      "md5": {
+        "magnifying_glass_01_2k.gltf": "a6f573c0381a88957d25baf780a45772",
+        "textures/magnifying_glass_01_rough_2k.jpg": "7078892e66bdc2f499793236752aea1e",
+        "textures/magnifying_glass_01_diff_2k.jpg": "ba26ad3ed918faf39ac4da96eaae7069",
+        "magnifying_glass_01.bin": "26b09b8afbfef0965f85b08483afabef",
+        "textures/magnifying_glass_01_arm_2k.jpg": "f47e8d2fc4b12c23443ac112e74ff7b6",
+        "textures/magnifying_glass_01_nor_gl_2k.jpg": "2972338c082799e69fdc5a7b9c86fb38"
+      }
+    },
+    "Leaking018A": {
+      "source": "https://ambientcg.com/view?id=Leaking018A",
+      "author": "ambientCG",
+      "license": "CC0 1.0",
+      "local": "D:/Hackathon/Assets/DC024/Leaking018A/",
+      "providerArchive": "https://ambientcg.com/get?file=Leaking018A_2K-PNG.zip",
+      "format": "2048 square PNG, procedural PBR, no opacity map",
+      "check": "34969 sampled pixels per image, red in 8-bit view. Displacement 0–23, NormalDX 124–132, Roughness 5–41. Read as linear data. Low displacement suggests amplifying a derived mask in a material instance.",
+      "sha256": {
+        "Leaking018A_2K-PNG_Displacement.png": "B247CF6D0E839A88A458CDF5B42EFB931F3E03088FA356397D079285BAE326FC",
+        "Leaking018A_2K-PNG_NormalDX.png": "C8C76D4ABAB6B8DCB6158F8E9E6A95FD06A2E98911E73CD4F0D8B24C9663348F",
+        "Leaking018A_2K-PNG_Roughness.png": "BCB47E42CE82860D15894C6AF8F6A1951337ED05FF6A6569F0E22451630B1414"
+      }
+    }
+  },
+  "summary": {
+    "categories": 17,
+    "sources": 5,
+    "newCells": 50,
+    "reusedCells": 35,
+    "newPrivateFiles": 25,
+    "acquiredSets": 5,
+    "engineStatus": "Pending Art and Gameplay evidence. No editor or game launched by Design."
+  }
+}

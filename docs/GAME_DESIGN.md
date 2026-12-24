@@ -2,6 +2,21 @@
 
 **Story continuity**
 
+Use the [expanded Arabic manuscript](Edinburgh/Detective-City-The-Last-Bell-Expanded-AR.html) at revision `91b223e` for names, evidence and chronology. The owner approved Option C. Play begins with 23-year-old Detective Daniel Muir in the Edinburgh neighborhood in 1890. Preserve Maggie's note, the first-wages photograph, the newspaper and the notebook when placing the opening interactions.
+
+Defer the 1880 fire to a later hybrid cinematic using Unreal Sequencer and Blender. Reuse the finished neighborhood. Preserve the watch marks, silent bell, two pulls and partial witness view. Decide how the boot or carrying choice returns in the ending before producing the cinematic. No child gameplay or video generation is scheduled for DC-024.
+
+## Playable milestones
+
+DC-024 tests adult movement, turning, stopping, camera clearance and collisions in the workshop and street preview. Record whether the transition is continuous or uses a shortcut. Keep each follow-up subject to a separate playable review.
+
+1. DC-025 expands the neighborhood along the first investigation route.
+2. DC-026 refines locomotion, camera and object interaction.
+3. DC-027 adds period pedestrian and carriage routines.
+4. DC-028 connects inspection, evidence and notebook entries.
+5. DC-029 delivers the first playable investigation.
+6. DC-030 revisits the 1880 cinematic after the locations and cast are available.
+
 The protagonist of *The Last Bell* is Detective Daniel Muir. The [DC-013 portrait](Edinburgh/DC013/after-BellFace.png) records his earlier appearance. His Unreal asset uses the first name Daniel. The target is a nine-hour story built in smaller playable sections. Current character and street studies establish visual continuity. Their duration does not measure completed campaign time. Preserve approved clues, identities and chronology. Confirm the latest story outline before assigning scenes to chapters.
 
 **Status** The living-city detective concept is approved. The first case has been revised after a solo paper walkthrough. The demo scope and play time remain design targets. See the [verified event brief](HACKATHON.md#1-challenge).

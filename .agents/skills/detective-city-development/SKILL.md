@@ -5,6 +5,8 @@ description: Plan, implement, coordinate or review Detective City Unreal Engine 
 
 # Detective City
 
+Follow the approved Option C plan in docs/GAME_DESIGN.md. Prioritize the playable 1890 neighborhood with adult Detective Muir. Use docs/Edinburgh/Detective-City-The-Last-Bell-Expanded-AR.html for story continuity. Defer the 1880 hybrid cinematic and preserve unresolved choice callbacks. Keep Band messages short and pass evidence by file path.
+
 Detective Daniel Muir is the protagonist of The Last Bell, set in fictional Edinburgh in 1890. Daniel is the asset name. Preserve his identity, appearance, clothing continuity, clue visibility and the approved mystery. The owner targets a nine-hour story built in smaller slices. Check docs/GAME_DESIGN.md and the latest approved story record before changes. Keep unverified chapter placement and plot details open. Never present a study as completed story time.
 
 Read [project rules](../../../AGENTS.md), [design](../../../docs/GAME_DESIGN.md), [architecture](../../../docs/ARCHITECTURE.md), [decisions](../../../docs/DECISIONS.md) and the latest verified [milestone](../../../README.md). Respect existing approvals. Present consequential new choices and trade-offs before changing direction.

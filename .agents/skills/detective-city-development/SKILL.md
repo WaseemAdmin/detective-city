@@ -1,14 +1,16 @@
 ---
 name: detective-city-development
-description: Implement, explain, and independently review C# changes in Detective City, including the Unity client, Web build and ASP.NET Core preview service.
+description: Plan, implement, coordinate or review Detective City Unreal Engine work, realistic assets, Blender, Niagara, gameplay, Band deliveries and Shadow verification. Includes maintenance of the archived Unity comparison and existing API when explicitly in scope.
 ---
 
-# Detective City development
+# Detective City
 
-Read [AGENTS.md](../../../AGENTS.md) for the project rules, [GAME_DESIGN.md](../../../docs/GAME_DESIGN.md) for gameplay and [ARCHITECTURE.md](../../../docs/ARCHITECTURE.md) for approved technical choices and build status.
+Read [project rules](../../../AGENTS.md), [design](../../../docs/GAME_DESIGN.md), [architecture](../../../docs/ARCHITECTURE.md), [decisions](../../../docs/DECISIONS.md) and the latest verified [milestone](../../../README.md). Respect existing approvals. Present consequential new choices and trade-offs before changing direction.
 
-1. Check for a recorded decision. Bring consequential choices to the user with the options, their effects and a recommendation before implementing the chosen path.
-2. Build the smallest useful feature with clear ownership. Unity objects handle scene and player interaction. Presentation handles drawing and input focus. The service handles HTTP and external integration. Keep these responsibilities in a small set of files until the code warrants another split.
-3. Verify the feature through its normal entry point. The developer has installed the Unity CLI. Check the available CLI version and use its supported commands when suitable. Use the installed Unity Editor workflow when a CLI capability is unavailable. Check Web-specific input and networking in a browser when the change affects them, and report any blocked checks.
-4. When each feature or code change is ready, request an independent review from a model different from the author. Give it the user requirements, relevant files, and checks the change should satisfy. Keep the reviewer read-only. Fix valid findings, run the relevant checks again, and request a follow-up review when fixes materially change the feature.
-5. Explain the code in Arabic by file and function. Describe the flow, responsibilities, design rationale, verification and any remaining limitations. Record material design decisions in the project docs after the user approves them.
+Build Detective City in Unreal Engine only. Match docs/Edinburgh/C.png at gameplay scale in a continuous 1890 Edinburgh street. Preserve clue visibility, plausible anatomy, weight, wet stone, localized amber light and cool depth. Rebuild the largest visible failure within scope. Document configured, observed, measured and deferred features separately. Use the linked toolkit by evidence and assignment.
+
+1. Identify the approved outcome, baseline map, immutable inputs and stop condition. For visuals inspect [C](../../../docs/Edinburgh/C.png) and the latest matched view. Name the visible gap and the test that could disprove improvement.
+2. Coordinate [Band](references/band.md) when assigned. Route every visual asset brief through [sourcing](references/assets.md). Use [Blender](references/blender.md) for adaptations.
+3. Choose relevant [Unreal techniques](references/unreal.md). For particles and rain follow [Niagara](references/niagara.md). Preserve prior levels and work in a separate editable map.
+4. Apply [verification and delivery](references/quality.md) before publishing. Report in Arabic with evidence and limitations. Keep project records in English.
+5. For existing Unity or API maintenance only, follow [legacy checks](references/legacy.md). Leave these projects unchanged during Unreal studies.

@@ -16,6 +16,7 @@
 | 24 Dec 2026 | Make one [DC-019 Gaslight Close](Edinburgh/DC019/README.md) environment pass on the same street. Keep Bell Close intact and reuse the camera route. | Matching the framing isolates the changes to puddles, reflected gaslight, masonry, smoke and the watchmaker’s display. The owner reserved the live launch for Desktop. |
 | 24 Dec 2026 | Stage [DC-020 Watch Close](Edinburgh/DC020/README.md) as a separate street-level view, preserving Gaslight Close and its 11-second route. | Moving closer lets Daniel, the delivery and the watch window frame the arch as in reference C. Keeping the original map preserves the comparison and the clue close-ups. |
 | 24 Dec 2026 | Create [DC-021 Clockmaker Court](Edinburgh/DC021/README.md) from Watch Close as a separate editable 10 × 15 m study. Keep the hero camera fixed and store source scans locally. | The matched view makes changes to the paving and shopfront easier to judge. Separate elements let artists adjust the lantern, display and joinery independently. |
+| 24 Dec 2026 | Keep the court and lens fixed for [DC-022 Rain Court](Edinburgh/DC022/README.md). Isolate the street changes and Niagara rain in a new level. | The original map preserves the comparison. Two timed views from one pose help distinguish falling rain from moving puddle reflections. |
 
 ## Decisions for later phases
 

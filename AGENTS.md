@@ -12,3 +12,9 @@
 - Use object-oriented design around real responsibilities. Keep each class and function focused. Separate game behavior, presentation and external I/O where they change independently.
 - Keep files and methods short enough to read comfortably. Start with a few clear files, then split when the code grows or a responsibility becomes independently useful. Use straightforward names and reuse existing code.
 - After each feature or code change, request an independent review from a different model. Address valid findings, verify the updated behavior and report the review result. If a different model is unavailable, report the review as pending.
+
+## Unreal production
+
+Build Detective City in Unreal Engine only. Match docs/Edinburgh/C.png at gameplay scale in a continuous 1890 Edinburgh street. Preserve clue visibility, plausible anatomy, weight, wet stone, localized amber light and cool depth. Rebuild the largest visible failure within scope. Follow .agents/skills/detective-city-development/SKILL.md and its relevant references. Document configured, observed, measured and deferred features separately. Use the [Unreal toolkit](.agents/skills/detective-city-development/references/unreal.md) by evidence and assignment.
+
+For every visual asset category, share one search across all five sources including general Fab, Quixel Megascans, Poly Haven, ambientCG and Sketchfab. Compare free licensed assets, adapt copies in Blender and verify results in the reopened game. Preserve previous maps. Follow the project skill for Band coordination, Niagara evidence, review and delivery.

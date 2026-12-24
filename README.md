@@ -2,9 +2,17 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Clockmaker Court · Edinburgh 1890 · DC-021
+## Rain Court · Edinburgh 1890 · DC-022
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+The [Rain Court study](docs/Edinburgh/DC022/README.md) reopened in Unreal 5.9 DX12 SM6 with the Clockmaker Court camera and street dimensions unchanged. The bookseller’s new bindings, fitted harness and shallow puddles are visible in the [seven inspection frames](docs/Edinburgh/DC022/README.md#reopened-game-views). A [controlled comparison](docs/Edinburgh/DC022/README.md#isolating-the-rain) confirmed that moving rain streaks disappeared when Niagara sprite rendering was disabled.
+
+![Rain Court with the bookstall, delivery cart and illuminated watch window](docs/Edinburgh/DC022/Hero.png)
+
+The [side view](docs/Edinburgh/DC022/Cast.png) exposes the older bright book blocks behind the two men. The figures remain static. The next proposed check is a continuous walk past the stall to assess shelf coverage, foot contact and rain under cover. [Launch and verification](docs/Edinburgh/DC022/README.md#launch-on-shadow)
+
+## Clockmaker Court · Edinburgh 1890 · DC-021
 
 Clockmaker Court keeps the Watch Close camera fixed. In the 10 × 15 m court, wet paving catches the shop light, a brass lantern hangs above the display and weathered stone surrounds the upstairs window.
 

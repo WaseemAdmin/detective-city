@@ -1,0 +1,55 @@
+{
+  "RainSetts": {
+    "changed": 1060,
+    "pools": 11,
+    "source_sha256": "1b18545813a08882995d88dd8ccd064f9b41182cedd80993801eaeaa24e19a9f",
+    "bounds": [
+      -1502.313,
+      -299.8,
+      -67.239,
+      4602.391,
+      299.796,
+      184.653
+    ],
+    "slots": [
+      "Road_Damp",
+      "Road_Rain",
+      "Road_Water",
+      "Road_Basalt"
+    ],
+    "triangles": 374852,
+    "sha256": "eb5567182d2d1a1fe5517cc97f16be4a090667257b7ca8fce5233216ef550d31",
+    "protected_vertices": 195843
+  },
+  "Innes": {
+    "bound": 394,
+    "encyclopedia": 20,
+    "licence": "CC0",
+    "creator": "John Malcolm",
+    "source": "https://polyhaven.com/a/book_encyclopedia_set_01",
+    "bounds": [
+      -65.0,
+      -424.8,
+      -2.9,
+      575.0,
+      -391.8,
+      248.4
+    ],
+    "slots": [
+      "Edition",
+      "Paper",
+      "Walnut",
+      "Trim",
+      "Leaves",
+      "Bottle",
+      "Gilt",
+      "Rub",
+      "Calf",
+      "Umber",
+      "Oxblood",
+      "Indigo"
+    ],
+    "triangles": 118130,
+    "sha256": "66d79d01b452cce89dcba7ad011cf3fb93d2b89e8f2e885cf9f854bfc1135ed9"
+  }
+}

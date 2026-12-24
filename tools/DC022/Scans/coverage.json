@@ -1,0 +1,519 @@
+{
+  "revision": "DC022 r1 / 766ac3c",
+  "scope": "RainCourt hero, 15 by 10 m. Official listing checks only. Miss means no qualifying result in the bounded query. Unknown measurements are null. Fab and Quixel occupy distinct columns. Floor checks reused from DC021. See the integration log for rendered use.",
+  "comparison": "DC021 Hero has bright repeated book ends on the left, faint rain, narrow wet highlights and a harness already fitted to the cart. Prioritize individual gilt spines, real moving droplets and broken reflections without changing the boot or hoof supports.",
+  "licenses": {
+    "fab": "https://www.fab.com/eula",
+    "polyhaven": "https://polyhaven.com/license",
+    "ambientCG": "https://docs.ambientcg.com/license/",
+    "sketchfab": "Per listing. Indexed CC Attribution labels require credit and version verification before acquisition."
+  },
+  "coverage": {
+    "people": {
+      "fab": {
+        "query": "site:fab.com/listings -Quixel Victorian man 19th century clothing scanned people realistic free",
+        "status": "blocked",
+        "asset": "Victorian Era Working Class Men",
+        "url": "https://www.fab.com/listings/833854f8-ad74-4588-818a-840cc7ac679d",
+        "id": "833854f8-ad74-4588-818a-840cc7ac679d",
+        "creator": "Paul N",
+        "scale_m": null,
+        "technique": "Modular character, no verified scan",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Select a license / Buy now",
+        "fit": "Work clothing fits the period but purchase is outside scope.",
+        "used": null
+      },
+      "quixel": {
+        "query": "site:fab.com/listings \"Quixel Megascans\" Victorian man 19th century clothing scanned people realistic",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "Historical tools, harness and books only. No dressed human scan.",
+        "used": null
+      },
+      "polyhaven": {
+        "query": "site:polyhaven.com/a/ Victorian man 19th century clothing scanned people realistic",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "No matching period figure found.",
+        "used": null
+      },
+      "ambientCG": {
+        "query": "site:ambientcg.com/view Victorian man 19th century clothing scanned people realistic",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "Materials and gallery results, no human scan.",
+        "used": null
+      },
+      "sketchfab": {
+        "query": "site:sketchfab.com/3d-models Victorian man 19th century clothing scanned people realistic free download CC0",
+        "status": "partial",
+        "asset": "1830s Frock Coat (Unbuttoned)",
+        "url": "https://sketchfab.com/3d-models/1830s-frock-coat-unbuttoned-bb2d52721c394447904afa41f70ca56c",
+        "id": "bb2d52721c394447904afa41f70ca56c",
+        "creator": "Digital Dressmaker",
+        "scale_m": null,
+        "technique": "Clothing model, scan unverified",
+        "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+        "access": "Download advertised, access unverified",
+        "fit": "Earlier garment alone does not provide an 1890 resident.",
+        "used": null
+      }
+    },
+    "horse": {
+      "fab": {
+        "query": "site:fab.com/listings -Quixel horse realistic horse draft free",
+        "status": "blocked",
+        "asset": "Horse",
+        "url": "https://www.fab.com/listings/cf6a905e-4272-41a9-ba6a-56773a2069d6",
+        "id": "cf6a905e-4272-41a9-ba6a-56773a2069d6",
+        "creator": "Kamilla Kraus",
+        "scale_m": null,
+        "technique": "AI-generated flag on listing, no verified scan",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Free shown. No account actions.",
+        "fit": "No draft-horse dimensions or connection to the existing harness verified.",
+        "used": null
+      },
+      "quixel": {
+        "query": "site:fab.com/listings \"Quixel Megascans\" horse realistic horse draft",
+        "status": "partial",
+        "asset": "European Horse - Chestnut",
+        "url": "https://www.fab.com/listings/b49e8a4c-287b-4bed-8b38-0b70b210c164?lang=en",
+        "id": "b49e8a4c-287b-4bed-8b38-0b70b210c164",
+        "creator": "Quixel Megascans",
+        "scale_m": [
+          0.39,
+          0.39
+        ],
+        "technique": "Texture scan area",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Indexed purchase flow. Direct listing unavailable to scout.",
+        "fit": "A small texture tile cannot replace equine anatomy.",
+        "used": null
+      },
+      "polyhaven": {
+        "query": "site:polyhaven.com/a/ horse realistic horse draft",
+        "status": "partial",
+        "asset": "Horse Head",
+        "url": "https://polyhaven.com/a/horse_head",
+        "id": "horse_head",
+        "creator": "Tina",
+        "scale_m": {
+          "height": 0.4
+        },
+        "technique": "Bronze bust model",
+        "terms": "CC0, credit optional.",
+        "access": "Free listing",
+        "fit": "Sculpture only.",
+        "used": null
+      },
+      "ambientCG": {
+        "query": "site:ambientcg.com/view horse realistic horse draft",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "No full horse geometry returned.",
+        "used": null
+      },
+      "sketchfab": {
+        "query": "site:sketchfab.com/3d-models horse realistic horse draft free download CC0",
+        "status": "blocked",
+        "asset": "Realistic Heavy Draft Horse - Feathered Legs",
+        "url": "https://sketchfab.com/3d-models/realistic-heavy-draft-horse-feathered-legs-5d405ae9ba7c4067aa8868b46a0f2610",
+        "id": "5d405ae9ba7c4067aa8868b46a0f2610",
+        "creator": "Pigcraft",
+        "scale_m": null,
+        "technique": "Standing mesh, approximately 1.9 million triangles. Scan unverified.",
+        "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+        "access": "Free download listed, rights and download access not established.",
+        "fit": "Good silhouette, requires reduction and harness fitting. Retain the CC0 Clydesdale.",
+        "used": null
+      }
+    },
+    "books": {
+      "fab": {
+        "query": "site:fab.com/listings -Quixel old books leather books antique book free",
+        "status": "candidate",
+        "asset": "Antique leather book (aged, low-poly)",
+        "url": "https://www.fab.com/listings/30b7ac46-cbf2-42c0-b9ef-cc7eb110594c?lang=en",
+        "id": "30b7ac46-cbf2-42c0-b9ef-cc7eb110594c",
+        "creator": "Teej.FBX",
+        "scale_m": null,
+        "technique": "Low-poly model with sculpted detail",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Free shown, no licence selection",
+        "fit": "Single binding, less variation than the acquired set.",
+        "used": null
+      },
+      "quixel": {
+        "query": "site:fab.com/listings \"Quixel Megascans\" old books leather books antique book",
+        "status": "blocked",
+        "asset": "Historic Miscellaneous Book Mixed Old 09",
+        "url": "https://www.fab.com/listings/8351d3fa-79e4-4860-aa4d-cbeb15561868?lang=en",
+        "id": "8351d3fa-79e4-4860-aa4d-cbeb15561868",
+        "creator": "Quixel Megascans",
+        "scale_m": [
+          0.18,
+          0.26,
+          0.05
+        ],
+        "technique": "Photogrammetry per indexed listing",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Indexed licence selector. Direct listing unavailable to scout.",
+        "fit": "One historic book, no verified entitlement.",
+        "used": null
+      },
+      "polyhaven": {
+        "query": "site:polyhaven.com/a/ old books leather books antique book",
+        "status": "acquired",
+        "asset": "Book Encyclopedia Set 01",
+        "url": "https://polyhaven.com/a/book_encyclopedia_set_01",
+        "id": "book_encyclopedia_set_01",
+        "creator": "John Malcolm",
+        "scale_m": {
+          "listed_width": 0.6,
+          "measured_xyz": [
+            0.551297,
+            0.237418,
+            0.163062
+          ]
+        },
+        "technique": "Blender-exported glTF 2.0. Scan method unspecified.",
+        "terms": "CC0, credit optional.",
+        "access": "Public provider file index and CDN. Eight files verified.",
+        "fit": "20 separate volumes, 67,306 triangles total. Local glTF axes X row, Y height, Z depth. Handed off to Story.",
+        "used": null
+      },
+      "ambientCG": {
+        "query": "site:ambientcg.com/view old books leather books antique book",
+        "status": "partial",
+        "asset": "Leather 007",
+        "url": "https://ambientcg.com/view?id=Leather007",
+        "id": "Leather007",
+        "creator": "ambientCG",
+        "scale_m": null,
+        "technique": "Procedural leather",
+        "terms": "CC0, credit optional.",
+        "access": "Free PBR archive listed",
+        "fit": "Possible binding finish only.",
+        "used": null
+      },
+      "sketchfab": {
+        "query": "site:sketchfab.com/3d-models old books leather books antique book free download CC0",
+        "status": "candidate",
+        "asset": "Old Book",
+        "url": "https://sketchfab.com/3d-models/old-book-84145cf4a3984ff59867f8abfe9138ad",
+        "id": "84145cf4a3984ff59867f8abfe9138ad",
+        "creator": "Mike Rowley",
+        "scale_m": null,
+        "technique": "Blender model, 19.4k triangles",
+        "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+        "access": "Free download advertised, access unverified",
+        "fit": "Single weathered volume. Prefer confirmed CC0 source.",
+        "used": null
+      }
+    },
+    "floor": {
+      "fab": {
+        "query": "site:fab.com/listings -quixel -megascans cobblestone pavement setts free",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualified candidate",
+        "fit": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified.",
+        "used": null,
+        "reused": "tools/DC021/Scans/coverage.json / road"
+      },
+      "quixel": {
+        "query": null,
+        "status": "local",
+        "asset": "Cobblestone",
+        "url": "https://www.fab.com/listings/9cd1d969-e039-4f26-81bb-6314980d5476",
+        "id": "9cd1d969-e039-4f26-81bb-6314980d5476",
+        "creator": "Quixel Megascans",
+        "scale_m": [
+          1,
+          1
+        ],
+        "technique": "Scanned material, specific method unconfirmed",
+        "terms": "Owner-supplied private package, owner accepted Fab EULA. No standalone redistribution. Credit optional under Fab Standard.",
+        "access": "Owner-supplied private ZIP, inspected in memory",
+        "fit": "Candidate only. Frequent repeats and extra joints on modeled setts. Existing 2.5 m paving is preferable.",
+        "used": null,
+        "reused": "tools/DC021/Scans/coverage.json / road"
+      },
+      "polyhaven": {
+        "query": null,
+        "status": "local",
+        "asset": "cobblestone_pavement",
+        "url": "https://polyhaven.com/a/cobblestone_pavement",
+        "id": "cobblestone_pavement",
+        "creator": "Charlotte Baglioni",
+        "scale_m": [
+          2.5,
+          2.5
+        ],
+        "technique": "Photographic material, individual method unspecified",
+        "terms": "CC0, credit optional.",
+        "access": "Verified local JPGs",
+        "fit": "Weathered paving with narrow joints. DC016 used cobblestone_floor_02 at 2K with a project tile of 2.4 m. This distinct source has a measured 2.5 m tile. Apply wetness separately.",
+        "used": null,
+        "reused": "tools/DC021/Scans/coverage.json / road"
+      },
+      "ambientCG": {
+        "query": "site:ambientcg.com/view cobblestone pavement setts",
+        "status": "candidate",
+        "asset": "Paving Stones 151",
+        "url": "https://ambientcg.com/view?id=PavingStones151",
+        "id": "PavingStones151",
+        "creator": "ambientCG",
+        "scale_m": null,
+        "technique": "Surface photogrammetry",
+        "terms": "CC0, credit optional.",
+        "access": "Free listing, no acquisition",
+        "fit": "Surface photogrammetry. Alternative to the 2.5 m Poly Haven set.",
+        "used": null,
+        "reused": "tools/DC021/Scans/coverage.json / road"
+      },
+      "sketchfab": {
+        "query": "site:sketchfab.com/3d-models cobblestone pavement setts scan photogrammetry",
+        "status": "candidate",
+        "asset": "Granite parkway paving",
+        "url": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69",
+        "id": "c8386177175e4e94a7362a6baa437d69",
+        "creator": "333DDD",
+        "scale_m": null,
+        "technique": "Photogrammetry",
+        "terms": "CC BY label. Credit creator, title, source, applicable licence and modifications. Verify licence version before use.",
+        "access": "Free listing, no acquisition",
+        "fit": "Photogrammetric modern grass-grid pavement, poor period fit.",
+        "used": null,
+        "reused": "tools/DC021/Scans/coverage.json / road"
+      }
+    },
+    "rain": {
+      "fab": {
+        "query": "site:fab.com/listings -Quixel Niagara rain UE5 rain particle effect free",
+        "status": "blocked",
+        "asset": "UE5 Rain VFX – Niagara Rain, Collision & Splash Effects",
+        "url": "https://www.fab.com/listings/c996b6a7-b9d8-4b5c-9c18-14f07ffaf054?lang=en",
+        "id": "c996b6a7-b9d8-4b5c-9c18-14f07ffaf054",
+        "creator": "FERAMMZDEV",
+        "scale_m": null,
+        "technique": "Niagara particles, collision, splash and Blueprint controls",
+        "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+        "access": "Licence selection and Buy now. No verified free access.",
+        "fit": "No package or Blueprint imported. Use local Unreal Niagara.",
+        "used": null
+      },
+      "quixel": {
+        "query": "site:fab.com/listings \"Quixel Megascans\" Niagara rain UE5 rain particle effect",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "Wet soil and leak textures are not Niagara particle systems.",
+        "used": null
+      },
+      "polyhaven": {
+        "query": "site:polyhaven.com/a/ Niagara rain UE5 rain particle effect",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "No Unreal Niagara system returned.",
+        "used": null
+      },
+      "ambientCG": {
+        "query": "site:ambientcg.com/view Niagara rain UE5 rain particle effect",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "Leaking surface maps only. No Niagara system.",
+        "used": null
+      },
+      "sketchfab": {
+        "query": "site:sketchfab.com/3d-models Niagara rain UE5 rain particle effect free download CC0",
+        "status": "miss",
+        "asset": null,
+        "url": null,
+        "id": null,
+        "creator": null,
+        "scale_m": null,
+        "technique": null,
+        "terms": null,
+        "access": "No qualifying listing verified.",
+        "fit": "Animated scenes and general particles only. No saved UE Niagara system verified.",
+        "used": null
+      }
+    }
+  },
+  "acquired": [
+    {
+      "id": "book_encyclopedia_set_01",
+      "phase": "DC022",
+      "source": "https://api.polyhaven.com/files/book_encyclopedia_set_01",
+      "verification": "All sizes and MD5 matched the provider manifest. Mesh indices and buffer bounds checked. Six JPEGs decoded at 2048 by 2048. Normal maps GL +Y. Cover ARM is packed ambient occlusion, roughness and metallic.",
+      "files": [
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/book_encyclopedia_set_01.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin",
+          "bytes": 2547932,
+          "provider_md5": "ac617be6503e537c5d1a16a94313e866",
+          "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_paper_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_2k.jpg",
+          "bytes": 302108,
+          "provider_md5": "a19a5200b59c288f7b753d57db5f0506",
+          "sha256": "507a75738825e1d9dd78dfc8f32441db67c0b1e7b116c044b47c7b9116194241"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_paper_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_2k.jpg",
+          "bytes": 566133,
+          "provider_md5": "07765c22d4bc7626f93f2432c4137e78",
+          "sha256": "5fdcfc21365bb9ef26e0822cdb27b5add3b4a55fe36a975a2f0fce3d061219d3"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_paper_roughness_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_2k.jpg",
+          "bytes": 49548,
+          "provider_md5": "8ee25a87fbcc4d46dd5985e37b5ec99e",
+          "sha256": "8415728143b9270913ae3d79351400fbd5295bb56e6571ea8c829b68792d9ae4"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_cover_arm_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_2k.jpg",
+          "bytes": 663503,
+          "provider_md5": "f851bc2c9998fa116044a6462a78d4c2",
+          "sha256": "a8586332a573a522619b65ac709f4f513660878d543510c7adf634736cf8dfa9"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_cover_nor_gl_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_2k.jpg",
+          "bytes": 75257,
+          "provider_md5": "d0b3c80e2d4c6735e2d53d2f9de81b4f",
+          "sha256": "7585385f842380949303eba7250d2ffc23aeeb7e3928dff567d532e9b9452276"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/textures/book_encyclopedia_set_01_cover_diff_2k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_2k.jpg",
+          "bytes": 423488,
+          "provider_md5": "5bdc3656803da131709b8459d7cc2622",
+          "sha256": "b75dd3ba7b39bc57cc3c7118b24c18f2b99a298c72c1955084bc5845ac6f4092"
+        },
+        {
+          "path": "D:/Hackathon/Assets/DC022/Books/book_encyclopedia_set_01_2k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/book_encyclopedia_set_01/book_encyclopedia_set_01_2k.gltf",
+          "bytes": 55011,
+          "provider_md5": "b5c1936b6b9b0883b7e817ff49f03388",
+          "sha256": "6c8c76560ca8e3c28516c0831545db903111bea069ce569579c2848a2e781bed"
+        }
+      ]
+    },
+    {
+      "phase": "DC021",
+      "id": "cobblestone_pavement",
+      "source": "https://polyhaven.com/a/cobblestone_pavement",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "tile_m": [
+        2.5,
+        2.5
+      ],
+      "color": "D:/Hackathon/Assets/DC021/cobblestone_pavement_diff_4k.jpg",
+      "normal": "D:/Hackathon/Assets/DC021/cobblestone_pavement_nor_dx_4k.jpg",
+      "roughness": "D:/Hackathon/Assets/DC021/cobblestone_pavement_rough_4k.jpg",
+      "sha256": {
+        "color": "4e90ddeb2d2a80499917f0833fd6e293127aa051b2223a1f77aafd99032bd175",
+        "normal": "b02567da3247f70750d7516bde0d605c4c08b6fcd62cdbe89dee48361a43b293",
+        "roughness": "1d0013429d4b2bcce454d63131b10ddf3f4c5d802ecb140f516819cc6f8f14b1"
+      },
+      "technique": "Poly Haven confirms photographic capture. Neither the asset page nor the asset record distinguishes photogrammetry from photometric stereo for this asset.",
+      "verification": "Three original 4K SHA-256 values rechecked, DX normal and separate roughness."
+    }
+  ],
+  "localAlternatives": [
+    {
+      "path": "game/Assets/StationStreet/BellClyde/Clydesdale.fbx",
+      "sha256": "88f95688575a2233ab7f08f603e9c08e050a93390be314bf16485326206130ce",
+      "source": "https://mint.gg/free-3d-models/clydesdale-horse",
+      "basis": "Mint CC0 per docs/StreetAssets.md"
+    },
+    {
+      "path": "game/Assets/StationStreet/Lead/Investigator.fbx",
+      "sha256": "7d262069c36d4181809ccd96128b4be2a7e15bcf2d0755148e179257d8be3e26",
+      "source": "https://grab3d.com/models/characters/man/",
+      "basis": "Grab3D CC0 per docs/StreetAssets.md"
+    },
+    {
+      "path": "tools/DC020/Life/WatchMarket.glb",
+      "sha256": "ca63defecf94b8ead89b9e187fdc7b9e29b94fc8fe895fd3c744dc7d02195cd5",
+      "source": "tools/DC020/Life/build_market.py",
+      "basis": "Project derivative, anchored team and residents. Keep as local input."
+    },
+    {
+      "path": "C:/Users/Shadow/Downloads/cobblestone_tbjjai0s_4k_ue_high.zip",
+      "sha256": "a79ce4090a89c630700dabe8c351ff6945bd63cfba68d53f12598cc2ed5d0779",
+      "source": "tools/DC021/Scans/supplemental.json",
+      "basis": "Quixel tbjjai0s, private owner ZIP. No new extraction."
+    },
+    {
+      "path": "C:/Users/Shadow/Epic Games/UE_5.9/Engine/Plugins/FX/Niagara/Niagara.uplugin",
+      "sha256": "c719837e3542eab8ff412bbe5ce45b94615cae634720186b93d1775f846a0350",
+      "basis": "Installed engine plugin descriptor only. Runtime system and motion verification belong to #49 and #52."
+    }
+  ]
+}

@@ -2,9 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Old Town · Edinburgh 1890 · DC-016
+## Rainy Close · Edinburgh 1890 · DC-017
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+Rain falls over Clockmaker Street at dusk. The 11-second camera route approaches a delivery cart and a bookseller, then cuts to the sealed watch shop and Daniel’s face.
+
+![A delivery cart and three residents beside wet stone paving, with the distant bell visible through blue-grey mist](docs/Edinburgh/DC017/Approach.png)
+
+[Open Rainy Close on Shadow](docs/Edinburgh/DC017/README.md#open-the-selected-map) · [Threshold](docs/Edinburgh/DC017/Threshold.png) · [Portrait](docs/Edinburgh/DC017/Portrait.png) · [Same street view later in the rain](docs/Edinburgh/DC017/GreyCard.png)
+
+**Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 reopened the selected `/Game/RainyClose` map (`44bc4162d352`) in game mode with Direct3D 12 and Shader Model 6. Four 1920 × 1080 frames show the lifted masonry, broken wet highlights, visible bell, red seal and both eyes. [The comparison](docs/Edinburgh/DC017/README.md) documents the fixed-camera rain check, source credits, review and limitations.
+
+**Next check** — Inspect the rain in motion across the full loop and both camera cuts. The people and cart remain stationary. Runtime performance has not been measured.
+
+## Old Town · Edinburgh 1890 · DC-016
 
 The Old Town visual pass revisits Clockmaker Street on the same 11-second camera route. Wet stone joints break up the road reflections. A line of tenements leads uphill to a steeple. The camera cuts to the wax seal on Andrew’s door, then to Daniel’s face.
 
@@ -13,8 +25,6 @@ The Old Town visual pass revisits Clockmaker Street on the same 11-second camera
 [Approach](docs/Edinburgh/DC016/Final/Approach.png) · [Threshold](docs/Edinburgh/DC016/Final/Threshold.png) · [Portrait](docs/Edinburgh/DC016/Final/Portrait.png) · [Launch instructions, source credits and comparison](docs/Edinburgh/DC016/README.md)
 
 **Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 loaded the corrected `/Game/OldTown` map in game mode using Direct3D 12 and Shader Model 6. Three matched 1920 × 1080 captures show the smaller uphill cobbles and a single Daniel. The embossed S and both eyes remain visible. A slight transition remains where the road sections meet.
-
-**Next milestone** — Review the full loop in motion on Shadow, particularly the paving transition and the two camera cuts.
 
 ## Clockmaker Street rendering study · DC-015
 

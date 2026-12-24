@@ -1,12 +1,68 @@
 # Daniel in 1890 · DC-023
 
-**Core Data passed the installation check. None of the 29 local presets is ready for offline assembly.** Every preset lacks the high-resolution texture sources that UE 5.9.0 requires. Desktop completed the free installation after the first check found the optional data missing. The owner selected option B and limited this pass to local inspection and reporting. No new character, wardrobe binding, level or render exists for this revision. [Rain Court](../DC022/README.md) remains the last verified scene.
+## Option A · Daniel in isolated staging
 
-## Offline boundary
+The owner resumed DC-023 at `75e6d1d` and authorized Epic’s official MetaHuman rigging and texture synthesis for one fictional Daniel derived from a stock UE 5.9 male preset. This supersedes the earlier offline restriction for those two operations only. No personal photographs, additional character or project submissions, credential handling, new terms or paid services are authorized. Desktop handles any sign-in.
 
-The shortest route to a future fitting is a private UE 5.9 project or migrated character folder with an assembled MetaHuman Daniel, all shared dependencies, bound face and body, skeleton, groom and an exportable rest mesh. Keep source assets outside the public repository.
+The UE lead owns the private project under `C:\Hackathon\DC023\Stage`. The Blender specialist owns the separate wardrobe work area. The team reused the [45 catalog checks](#source-report) and built original adjustable garments. No catalog asset was downloaded, imported or used. Bruce came from the locally installed Creator presets.
 
-Band did not launch the editor, request a rig, synthesize textures, submit character or project data to a service, install software or accept terms. The source register distinguishes earlier catalog searches from the subsequent offline checks.
+### Editable character saved, authentication interrupted
+
+The [staging launcher](../../../tools/DC023/Character/stage.py) verified the Rain Court hash and created a separate UE 5.9 project. The [Creator script](../../../tools/DC023/Character/daniel.py) copied the stock Bruce preset into `/Game/Characters/Daniel`. The saved `Content/Characters/Daniel.uasset` is 9,562,065 bytes, SHA-256 `34bdf397fe6c4d9e9431db91f371ffa5d7e03b2c4bebee28b2547e565a67f423`. This is an editable starting character. No fitted or assembled Daniel has been verified.
+
+| Private record | Verified event |
+| --- | --- |
+| `Creator.log` line 2881 | The Bruce copy was saved before rigging. |
+| Line 2932 | The editor entered the auto-rig workflow for joints and blend shapes. |
+| Lines 2975 and 2978–2979 | Epic authentication required browser continuation. Desktop reported that the editor exited during authentication. |
+| Line 3063, the last entry | `authorization_pending` at the end of the session. No completed rig was verified. |
+| Stage directory | `AutoRig.started` exists. The script creates it before calling the API. It cannot prove a remote job was accepted. No texture request marker was present. |
+
+**Hold sign-in and service retries.** Under the installed `MetaHumanSDK/Source/MetaHumanSDKEditor/Private/Cloud` folder, `MetaHumanARServiceRequest.cpp` lines 215–219 and 234–237 show the network path and POST payload. `MetaHumanServiceRequest.cpp` lines 356–360 and 417–434 show that the engine may send the request before login and reissue it after authentication. The local log does not establish whether Epic accepted a job. An interrupted login is insufficient evidence of zero submission.
+
+Keep the log, markers and character private. Do not reuse the previous login link, rerun the initial launcher, duplicate Daniel, delete a marker or trigger a service from the editor. If a job exists, reconcile its existing result. A retry requires confirmation that no previous submission occurred and explicit coordination with Desktop.
+
+The [offline diagnostic](../../../tools/DC023/Character/reconcile.py) matched the original hashes for the project, character, invocation marker and private log. It found six pending events and no rig save, texture request, texture save or assembly save. An exit code of zero confirms the evidence snapshot only. The [recovery guide](../../../tools/DC023/Character/Recovery.md) separates offline checks, visible inspection and conditional future steps.
+
+### Visible inspection only
+
+After coordination with Desktop, the project can be opened in a visible editor without executing either script. Select **Content → Characters → Daniel**. Leave rigging, texture download and assembly untouched.
+
+```powershell
+& 'C:/Users/Shadow/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe' 'C:/Hackathon/DC023/Stage/DanielStage.uproject' -NoLiveCoding -nop4 -NoAnalytics
+```
+
+Independent GPT-5 Codex review of `stage.py` (`8008d60d3d32`) and `daniel.py` (`81a88ea5b491`) passed manual inspection only. Script reruns and service retries remain blocked. There is no assembled-character launch command.
+
+### Adjustable wardrobe
+
+The [Blender construction notes](../../../tools/DC023/Wardrobe/README.md) cover the ten centimetre inputs, pattern rules and test command. The shirt, waistcoat, vented greatcoat, high-rise trousers, ankle boots, felt bowler and gusseted bag are adjustable. The strap runs from the right shoulder to the left hip as in [C](../C.png).
+
+The wardrobe specialist ran [two garment-only tests](../../../tools/DC023/Wardrobe/check_pattern.py) in Blender 5.3.1. Each generated 148 parts, 36 double-skin shells, 98,488 triangles and 13 preview finishes. The four sleeve cap seams matched within 0.01 mm. The tests detected no crossings within individual parts. Neither set of measurements represents Daniel. Layer clearance, fit, skin weights and Unreal materials remain unverified.
+
+### Independent review and preservation
+
+The GPT-5 Codex reviewer passed the GPT-6 authors’ offline recovery check (`reconcile.py` at `da472190bdb4` and `Recovery.md` at `357a383d9233`) and six wardrobe scripts for construction only. Service actions and character acceptance remain blocked. The coordinator verified that missing or changed evidence returns a hold without exposing private text, that the measurement validator rejects seven invalid cases and that all nine Python files compile. All 593 protected baseline files matched.
+
+### Fit and view checks
+
+These are the remaining acceptance checks. There is no verified rest mesh, fitted outfit, portrait, full body or matched street capture for DC-023.
+
+| Evidence | What it establishes |
+| --- | --- |
+| Editable Creator asset, preset identity and service results | The character derives from a single stock preset. Record the rig and texture outcomes independently of saving the editable asset. |
+| Assembled character, skeleton and rest mesh | Record the actual face, body and groom bindings. Measure in centimetres and retain the reference pose, axes and scale with the measurements. |
+| Neutral portrait and full body after reopen | Check eye highlights, skin, hairline and brim fit. Check coat seams, collar clearance, satchel strap, trouser break and planted boots. |
+| Rest and test poses | Check shoulder weights, hand clearance, cloth intersections and the way the coat hem separates. A successful pattern test alone cannot establish fit. |
+| Matched street view | Compare the dressed figure with C and the existing hero frame at the original court scale, camera and exposure. Report runtime and cinematic evidence separately. |
+
+## Option B · earlier offline preflight
+
+**Core Data passed the installation check. None of the 29 local presets was ready for offline assembly.** Every preset lacked the high-resolution texture sources that UE 5.9.0 requires. Desktop completed the free installation after the first check found the optional data missing. No character or wardrobe was assembled during this earlier check. [Rain Court](../DC022/README.md) was the last verified scene.
+
+The offline route would have required an existing assembled MetaHuman with dependencies and an exportable rest mesh. No such character was located. Option A now uses the saved Bruce-derived Daniel.
+
+During option B, Band did not launch the editor, request a rig, synthesize textures, submit character or project data to a service, install software or accept terms. The source register distinguishes earlier catalog searches from the subsequent offline checks.
 
 ## Evidence from the installation
 
@@ -88,8 +144,6 @@ The table gives one result per catalog search. Download, import and use counts c
 
 The scout consulted [John Patrick’s Edinburgh High Street, about 1890](https://www.nationalgalleries.org/art-and-artists/29868/high-street-edinburgh-about-1890) for street context and the [Fashion Institute of Technology menswear survey](https://fashionhistory.fitnyc.edu/1890-1899/) for the upright collar, waistcoat and trouser silhouette. C guides the soft shoulders, compact brim, half-belt and strap from right shoulder to left hip. The previous view reverses the strap. Both figures occupy roughly three-fifths of the frame height, so preserve the lens when testing fit.
 
-## Acceptance still outstanding
+## Offline preflight review
 
-1. In a separate staging project, verify the actual assembled asset path, shared dependencies, face and body bindings, skeleton, groom and rest mesh. Measure shoulders, chest, waist, hips, sleeve, inseam, head and feet on that body.
-2. Fit period clothing to a copy. Inspect the collar and lapels, seams, weights, hand clearance, shoulder deformation, satchel strap, hat and boot contact at rest and in a test pose. No original clothing or substitute body was altered.
-3. Save and reopen the dressed MetaHuman in Unreal. Record a neutral portrait, full body and matched rear street view. Compare runtime and cinematic detail separately. The current preflight provides no visual acceptance, runtime measurement or character launch command.
+The read-only review covered the report, source register, [project instructions](../../../AGENTS.md), [Unreal-only skill](../../../.agents/skills/detective-city-development/SKILL.md) and [character checks](../../../.agents/skills/detective-city-development/references/characters.md). The first reviewer reported GPT-6, the authors’ family. A separate GPT-5 Codex reviewer confirmed the offline findings. **The preflight passed.** The review covered option B only.

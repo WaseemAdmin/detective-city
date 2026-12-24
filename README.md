@@ -6,7 +6,9 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 
 ## Daniel · Edinburgh 1890 · DC-023
 
-Desktop installed MetaHuman Creator Core Data for UE 5.9 on Shadow. The [offline character check](docs/Edinburgh/DC023/README.md) found that all 29 presets lack the high-resolution texture sources required for assembly. The [five-catalog search](docs/Edinburgh/DC023/README.md#source-report) produced no downloads or imports. A future fitting needs a private assembled MetaHuman with a measurable rest mesh, face, body and rig. Rain Court remains the last verified view.
+The [Daniel study](docs/Edinburgh/DC023/README.md) saved an editable MetaHuman from the Bruce preset in isolated staging. Epic sign-in ended before the editor confirmed a rig. **Keep sign-in and retries on hold.** The [offline check](tools/DC023/Character/Recovery.md#offline-check) verifies the saved evidence. Only Desktop can coordinate recovery once the original submission status is known.
+
+The [Victorian wardrobe](tools/DC023/Wardrobe/README.md) passed two garment construction tests in Blender. Fitting requires Daniel’s assembled body and skeleton. Rain Court remains the last verified street view.
 
 ## Rain Court · Edinburgh 1890 · DC-022
 

@@ -6,7 +6,7 @@
 
 namespace
 {
-// The mode retains all three sequences for the lifetime of the preview.
+// The mode retains idle, walk, reverse and run for the lifetime of the preview.
 struct FGaitSample
 {
     UAnimSequence* Sequence = nullptr;
@@ -17,7 +17,7 @@ struct FGaitSample
 struct FMuirGaitProxy final : FAnimInstanceProxy
 {
     using FAnimInstanceProxy::FAnimInstanceProxy;
-    FGaitSample Samples[3];
+    FGaitSample Samples[4];
 
     bool Evaluate(FPoseContext& Output) override
     {

@@ -27,15 +27,19 @@ private:
     UPROPERTY() TObjectPtr<USkeletalMeshComponent> Body;
     UPROPERTY() TObjectPtr<UAnimSequence> Idle;
     UPROPERTY() TObjectPtr<UAnimSequence> Walk;
+    UPROPERTY() TObjectPtr<UAnimSequence> Run;
     UPROPERTY() TObjectPtr<UAnimSequence> Reverse;
     UPROPERTY() TObjectPtr<UAnimSequence> Current;
 
     FCollisionQueryParams Obstacles;
     FVector Feet = FVector::ZeroVector;
     FVector LocalDirection = FVector::ZeroVector;
+    FVector WorldDirection = FVector::ZeroVector;
     FVector2D PendingLook = FVector2D::ZeroVector;
     int32 Sensitivity = 10;
     double BodyYaw = 0;
+    static constexpr double RunSpeed = 320.;
+    double Boom = -1., SafeBoom = -1.;
     bool bPivoting = false;
     double Heading = 0, Pitch = 0, MeshOffset = 0, Speed = 0, Phase = 0;
     bool bInspect = false, bBlocked = false;
@@ -45,9 +49,9 @@ private:
     void ReadControls(float Dt);
     void Look(float Dt);
     void Face(double TargetYaw, float Dt);
-    void Travel(float Dt, float WalkAxis, float SideAxis);
+    void Travel(float Dt, float WalkAxis, float SideAxis, bool bRun);
     void Present(double Distance, float Dt);
-    void UpdateCamera(bool bMatched = false);
+    void UpdateCamera(float Dt = 0.f, bool bMatched = false);
     bool Sweep(const FVector& Start, const FVector& End, bool bLens, FHitResult& Hit) const;
 
     double InteriorBlend() const;
@@ -69,4 +73,10 @@ private:
     void Record(float Dt);
     void Advance(const TCHAR* Photo = nullptr);
     void FinishChecks(bool bPass);
+    bool bTestRun = false, bRunPass = true;
+    int32 RunTrial = -1, SentKeys = 0, RunShots = 0;
+    FString RunRows;
+    void CheckRun(float Dt);
+    void SendRunKeys(int32 Keys);
+    void RecordRun(float Dt, const TCHAR* Label, int32 Down);
 };

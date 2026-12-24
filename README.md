@@ -2,6 +2,8 @@
 
 ## DC-025 · Walk into Andrew Sutherland’s workshop
 
+Hold either Shift key with W, W+A or W+D to run. Release Shift to walk. The native controller test measured 3.20 m/s running and 1.42 m/s walking forward. A simulated 180° mouse reversal preserved the braking direction. Camera recovery after the cart was smoother on the recorded route. The owner prioritizes visual review against C before further investigation mechanics.
+
 The [1890 neighborhood preview](tools/DC025/Art/README.md) connects the street and workshop through an open doorway in one Unreal level. Walk uphill, turn right before the horse and enter. Turn left inside, then face the window to inspect the watch between the stools with F. Press F again and walk back outside. R recenters the camera in place. Tab has no action.
 
 The [controller test](tools/DC025/Movement/README.md) recorded 2,068 samples over 34.92 m on Shadow. Muir stopped against each jamb, crossed the threshold in both directions and stayed visible through the folded doors. The test covered straight crossings. Oblique views, foot contact and full visual parity with C remain open. The next proposed milestone is DC-026 movement, camera and investigation interaction refinement.

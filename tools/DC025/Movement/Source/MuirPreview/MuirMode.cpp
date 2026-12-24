@@ -22,7 +22,8 @@ void AMuirMode::BeginPlay()
 {
     Super::BeginPlay();
     const TCHAR* Args = FCommandLine::Get();
-    bTest = FParse::Param(Args, TEXT("MuirPassageTest"));
+    bTestRun = FParse::Param(Args, TEXT("MuirRunTest"));
+    bTest = bTestRun || FParse::Param(Args, TEXT("MuirPassageTest"));
     Player = GetWorld()->GetFirstPlayerController();
     Camera = GetWorld()->SpawnActor<ACameraActor>();
     if (!Player || !Camera || !SpawnDetective())
@@ -66,7 +67,8 @@ void AMuirMode::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     if (!bReady) return;
     const float Dt = FMath::Min(DeltaSeconds, .10f);
-    if (bTest) CheckRoute(Dt);
+    if (RunTrial >= 0) CheckRun(Dt);
+    else if (bTest) CheckRoute(Dt);
     else ReadControls(Dt);
 }
 
@@ -78,7 +80,7 @@ void AMuirMode::ReadControls(float Dt)
         Heading = BodyYaw;
         Pitch = -6.;
         bInspect = false;
-        UpdateCamera();
+        UpdateCamera(Dt);
         return;
     }
     if (Player->WasInputKeyJustPressed(EKeys::F) && (bInspect || CanInspect()))
@@ -90,8 +92,9 @@ void AMuirMode::ReadControls(float Dt)
     const float Side = float(D) - float(A);
     // Explicit cancellation is immediate. Ordinary key release still brakes.
     if (bInspect || (Forward == 0 && Side == 0 && (W || A))) Speed = 0;
-    Travel(Dt, bInspect ? 0 : Forward, bInspect ? 0 : Side);
-    UpdateCamera();
+    const bool bShift = Player->IsInputKeyDown(EKeys::LeftShift) || Player->IsInputKeyDown(EKeys::RightShift);
+    Travel(Dt, bInspect ? 0 : Forward, bInspect ? 0 : Side, !bInspect && Forward > 0 && bShift);
+    UpdateCamera(Dt);
 }
 
 void AMuirMode::Look(float Dt)
@@ -135,28 +138,40 @@ void AMuirMode::Face(double TargetYaw, float Dt)
     BodyYaw = FRotator::NormalizeAxis(BodyYaw + Turn);
 }
 
-void AMuirMode::Travel(float Dt, float WalkAxis, float SideAxis)
+void AMuirMode::Travel(float Dt, float WalkAxis, float SideAxis, bool bRun)
 {
     const FVector Input(WalkAxis, SideAxis, 0);
     const bool bMoving = !Input.IsZero();
     const double DesiredYaw = Heading + Input.Rotation().Yaw + (WalkAxis < 0 ? 180. : 0.);
     const double Gap = FMath::Abs(FRotator::NormalizeAxis(DesiredYaw - BodyYaw));
+    // Include the unconsumed part of this mouse impulse. A high frame rate may
+    // otherwise split a reversal into several small turns before we can brake.
+    const bool bSprintTurn = Speed > 142. && WalkAxis > 0 &&
+        FMath::Abs(FRotator::NormalizeAxis(DesiredYaw + PendingLook.X - WorldDirection.Rotation().Yaw)) > 90.;
     // On a U-turn brake along the old path, then plant until facing the new one.
-    bPivoting = bMoving && (Gap > 100. || (bPivoting && (Speed > 0 || Gap > 70.)));
+    bPivoting = bMoving && (bSprintTurn || Gap > 100. || (bPivoting && (Speed > 0 || Gap > 70.)));
     if (bPivoting)
     {
-        Face(DesiredYaw, Dt);
         Speed = FMath::Max(0., Speed - 1420. * Dt);
+        if (Speed <= 142.) Face(DesiredYaw, Dt);
     }
     else
     {
-        if (bMoving) LocalDirection = Input.GetSafeNormal();
-        const double Target = bMoving ? (WalkAxis < 0 ? 93. : 142.) : 0.;
+        if (bMoving)
+        {
+            LocalDirection = Input.GetSafeNormal();
+            WorldDirection = FRotator(0, Heading, 0).RotateVector(LocalDirection);
+        }
+        const double WalkSpeed = WalkAxis < 0 ? 93. : 142.;
+        const double Target = bRun ? RunSpeed : bMoving ? WalkSpeed : 0.;
+        // Do not redirect running momentum into a sideways or backward sprint.
+        if (bMoving && WalkAxis <= 0.) Speed = FMath::Min(Speed, WalkSpeed);
         Speed = FMath::FInterpConstantTo(Speed, Target, double(Dt), 670.);
     }
     const FVector Origin = Feet;
     const FVector Waist(0,0,90);
-    FVector Delta = FRotator(0, Heading, 0).RotateVector(LocalDirection) * Speed * Dt;
+    // The camera is free to orbit while the previous world velocity decays.
+    FVector Delta = WorldDirection * Speed * Dt;
     bBlocked = false;
     Obstacle = NAME_None;
     for (int32 Pass = 0; Pass < 2 && !Delta.IsNearlyZero(); ++Pass)
@@ -202,7 +217,7 @@ bool AMuirMode::CanInspect() const
     return Feet.Y > 642. && FVector::Dist2D(Feet, FVector(405,620,96)) < 185.;
 }
 
-void AMuirMode::UpdateCamera(bool bMatched)
+void AMuirMode::UpdateCamera(float Dt, bool bMatched)
 {
     auto* Lens = Camera->GetCameraComponent();
     Lens->SetFieldOfView(bInspect ? 28.f : 84.342018f);
@@ -238,7 +253,17 @@ void AMuirMode::UpdateCamera(bool bMatched)
         const double Offset = FMath::Lerp(23.,54.,FMath::Max(Across,Along));
         const FVector Desired = Pivot - Forward*Arm + FRotationMatrix(Aim).GetUnitAxis(EAxis::Y)*Offset;
         FHitResult Hit;
-        Eye = Sweep(Pivot, Desired, true, Hit) ? Hit.Location : Desired;
+        const FVector ClearEnd = Sweep(Pivot, Desired, true, Hit) ? Hit.Location : Desired;
+        SafeBoom = FVector::Dist(Pivot, ClearEnd);
+        // Retract on this frame. Recover along the newly swept ray, never across a corner.
+        if (Boom < 0. || SafeBoom <= Boom) Boom = SafeBoom;
+        else
+        {
+            const double Gap = SafeBoom - Boom;
+            const double Ease = Gap * (1. - FMath::Exp(-12. * Dt));
+            Boom += FMath::Min(Ease, FMath::Min(300. * Dt, 10.));
+        }
+        Eye = SafeBoom > .001 ? Pivot + (ClearEnd - Pivot) * (Boom / SafeBoom) : Pivot;
     }
     if (Detective)
         Detective->SetActorHiddenInGame(bInspect || FVector::Dist2D(Feet, Eye) < 70.);

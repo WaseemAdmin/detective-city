@@ -18,8 +18,9 @@ bool AMuirMode::SpawnDetective()
     UClass* Fit = LoadClass<AActor>(nullptr, TEXT("/Game/DC023WearFit/BP_DanielFit.BP_DanielFit_C"));
     Idle = Sequence(TEXT("AS_MH_Neutral_Stand_Idle_Loop"));
     Walk = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_F"));
+    Run = Sequence(TEXT("AS_MH_Neutral_Run_Loop_F"));
     Reverse = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_B"));
-    if (!Fit || !Idle || !Walk || !Reverse) return false;
+    if (!Fit || !Idle || !Walk || !Run || !Reverse) return false;
     Detective = GetWorld()->SpawnActor<AActor>(Fit, FVector::ZeroVector, FRotator::ZeroRotator);
     if (!Detective) return false;
     Detective->SetActorEnableCollision(false);
@@ -50,10 +51,12 @@ void AMuirMode::Present(double Distance, float Dt)
     UAnimSequence* Clip = Idle.Get();
     if (Distance >= .001)
     {
-        Clip = LocalDirection.X < 0 ? Reverse.Get() : Walk.Get();
+        const bool bRunning = LocalDirection.X > 0 && Speed > (142. + RunSpeed) * .5;
+        Clip = LocalDirection.X < 0 ? Reverse.Get() : bRunning ? Run.Get() : Walk.Get();
     }
     Current = Clip;
     // Travel after the sweep drives gait. A blocked step cannot advance the loop.
-    const double AdvanceTime = Clip == Idle ? 0. : Distance / (Clip == Reverse ? 93. : 142.);
+    const double Cadence = Clip == Run ? RunSpeed : Clip == Reverse ? 93. : 142.;
+    const double AdvanceTime = Clip == Idle ? 0. : Distance / Cadence;
     Phase = CastChecked<UMuirGait>(Body->GetAnimInstance())->Drive(Clip, AdvanceTime, Dt);
 }

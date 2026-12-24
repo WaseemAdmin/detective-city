@@ -14,8 +14,8 @@ void AMuirMode::StartChecks()
     IFileManager::Get().MakeDirectory(*Output, true);
     UE_LOG(LogTemp, Display, TEXT("DC025 output=%s"), *Output);
     Rows = TEXT("frame,t,dt,step,actor,x,y,z,body_yaw,speed,blocked,obstacle,inspect,hidden,")
-           TEXT("eye_x,eye_y,eye_z,yaw,pitch,hfov,foot_x,foot_y,foot_z,phase\n");
-    UpdateCamera(true);
+           TEXT("eye_x,eye_y,eye_z,yaw,pitch,hfov,foot_x,foot_y,foot_z,phase,safe_boom,boom\n");
+    UpdateCamera(0.f,true);
 }
 
 void AMuirMode::Record(float Dt)
@@ -24,10 +24,10 @@ void AMuirMode::Record(float Dt)
     const FRotator Aim = Camera->GetActorRotation();
     const FVector Foot = Body->GetSocketTransform(TEXT("foot_l"),RTS_Component).GetLocation();
     Rows += FString::Printf(TEXT("%d,%.5f,%.6f,%d,%u,%.3f,%.3f,%.3f,%.2f,%.3f,%d,%s,%d,%d,")
-        TEXT("%.3f,%.3f,%.3f,%.3f,%.3f,%.4f,%.3f,%.3f,%.3f,%.4f\n"),
+        TEXT("%.3f,%.3f,%.3f,%.3f,%.3f,%.4f,%.3f,%.3f,%.3f,%.4f,%.4f,%.4f\n"),
         Frames++,RouteTime,Dt,Step,Detective->GetUniqueID(),Feet.X,Feet.Y,Feet.Z,BodyYaw,Speed,
         bBlocked,*Obstacle.ToString(),bInspect,Detective->IsHidden(),Eye.X,Eye.Y,Eye.Z,Aim.Yaw,Aim.Pitch,
-        Camera->GetCameraComponent()->FieldOfView,Foot.X,Foot.Y,Foot.Z,Phase);
+        Camera->GetCameraComponent()->FieldOfView,Foot.X,Foot.Y,Foot.Z,Phase,SafeBoom,Boom);
 }
 
 void AMuirMode::Advance(const TCHAR* Photo)
@@ -47,6 +47,13 @@ void AMuirMode::Advance(const TCHAR* Photo)
 
 void AMuirMode::FinishChecks(bool bPass)
 {
+    if (bPass && bTestRun && RunTrial < 0)
+    {
+        RunTrial = 0;
+        Elapsed = 0;
+        bSent = false;
+        return;
+    }
     bReady = false;
     Hold(FKey());
     const bool bSaved = FFileHelper::SaveStringToFile(Rows, *(Output/TEXT("route.csv")),

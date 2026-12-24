@@ -4,11 +4,17 @@ Detective City is an original 3D investigation game for Starfield Labs' Ultimate
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
 
-## Daniel · Edinburgh 1890 · DC-023
+## The Last Bell · Story continuity
 
-The [Daniel study](docs/Edinburgh/DC023/README.md) saved an editable MetaHuman from the Bruce preset in isolated staging. Epic sign-in ended before the editor confirmed a rig. **Keep sign-in and retries on hold.** The [offline check](tools/DC023/Character/Recovery.md#offline-check) verifies the saved evidence. Only Desktop can coordinate recovery once the original submission status is known.
+**Detective Daniel Muir** is the protagonist of *The Last Bell*, set in fictional Edinburgh in 1890. The [DC-013 portrait](docs/Edinburgh/DC013/after-BellFace.png) records his earlier appearance. His editable Unreal asset remains `/Game/Characters/Daniel`.
 
-The [Victorian wardrobe](tools/DC023/Wardrobe/README.md) passed two garment construction tests in Blender. Fitting requires Daniel’s assembled body and skeleton. Rain Court remains the last verified street view.
+The owner’s goal is a **nine-hour story**. The [approved outline](docs/DECISIONS.md#the-last-bell-story-record) covers a prologue, seven chapters and an epilogue. The current playable slices cover only part of that story. Character and street studies provide visual evidence only. Campaign playtime remains unmeasured.
+
+## Detective Daniel Muir · Edinburgh 1890 · DC-023
+
+The [UE Optimized High assembly](docs/Edinburgh/DC023/README.md#local-assembly-and-reopened-body) of Daniel reopened in the isolated UE 5.9 editor on Entry with DX12 and SM6. The spawned blueprint had a body, face and five bound grooms. All 20 checked body landmarks matched the exported reference within 0.000001 cm. The original Creator package remained unchanged.
+
+The [corrected outfit](docs/Edinburgh/DC023/README.md#corrected-unreal-views) reopened in `/Game/DanielStreetFit` and `/Game/DanielStudioFit`. **The idle correction passed independent review. Final character acceptance remains blocked.** In five matched 1080p views, the shirt no longer shows through the waistcoat, the strap follows the shoulder and the boots appear planted. A dark triangular gap remains at the underarm, the shirt looks stiff and a thin white edge shows at the rear collar. Desktop can inspect the saved maps locally. The first revision and [Rain Court](docs/Edinburgh/DC022/README.md) remain unchanged. No further iteration is scheduled.
 
 ## Rain Court · Edinburgh 1890 · DC-022
 

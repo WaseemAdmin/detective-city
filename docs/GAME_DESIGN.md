@@ -1,5 +1,9 @@
 # Detective City Game Design
 
+**Story continuity**
+
+The protagonist of *The Last Bell* is Detective Daniel Muir. The [DC-013 portrait](Edinburgh/DC013/after-BellFace.png) records his earlier appearance. His Unreal asset uses the first name Daniel. The target is a nine-hour story built in smaller playable sections. Current character and street studies establish visual continuity. Their duration does not measure completed campaign time. Preserve approved clues, identities and chronology. Confirm the latest story outline before assigning scenes to chapters.
+
 **Status** The living-city detective concept is approved. The first case has been revised after a solo paper walkthrough. The demo scope and play time remain design targets. See the [verified event brief](HACKATHON.md#1-challenge).
 
 ## Approved visual direction

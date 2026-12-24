@@ -20,6 +20,22 @@
 | 24 Dec 2026 | Require a genuine MetaHuman for [DC-023 Daniel](Edinburgh/DC023/README.md). The owner chose option B. Desktop installed free Creator Core Data and limited Band to local inspection and reporting. | Core Data supplies presets. Fitting a Victorian wardrobe needs the actual body and skeleton. Keep Rain Court intact and stop before rig requests, texture synthesis, cloud transfers or any substitute. |
 | 24 Dec 2026 | Resume [DC-023](Edinburgh/DC023/README.md) under option A at `75e6d1d`. Permit only official Epic MetaHuman rigging and texture synthesis for one fictional Daniel based on a stock male preset. | All 29 presets lacked the sources required for offline assembly. Use an isolated project and fit original clothing to the measured body. Desktop handles authentication. No other uploads, purchases, credential handling or new terms are authorized. |
 | 24 Dec 2026 | [Hold sign-in and any retry](../tools/DC023/Character/Recovery.md) after the editor exited during authentication. Preserve Daniel and all evidence. | UE can transmit before sign-in and resend afterward. Reconcile any existing job first. A retry requires positive evidence of no previous submission and explicit Desktop coordination. Continue garment construction separately. |
+| 24 Dec 2026 | At `32d2675`, the owner superseded the sign-in hold for Desktop only. Reduce staging RAM and continue Full Rig with fresh Epic login for the saved Daniel. | Keep the exact character and first log. Desktop checks existing work and handles the editor and services. No agent attempts, photos, new terms or costs. [Fitting](Edinburgh/DC023/README.md#private-fitting-handoff) requires the actual rig and rest mesh. |
+| 24 Dec 2026 | After Desktop reported Epic returned DNA, assign [local assembly and export](../tools/DC023/Character/Recovery.md) to Art once Desktop explicitly releases the closed project. | Desktop saves Daniel and downloads the texture sources. Preserve the Full Rig, face and groom. No agent network actions or first-run scripts. Fit the wardrobe to the verified rest body before integration. |
+| 24 Dec 2026 | Desktop released the closed DanielStage project at package `7a95c2a0b315`. Use Entry, DX12 and SM6 for local UE Optimized High assembly. | Desktop verified the full rig in Creator, finished both texture downloads and retained a private backup. Verify the saved input and bindings on reopen. Service work has ended. |
+| 24 Dec 2026 | Preserve the [first dressed views](Edinburgh/DC023/README.md#first-unreal-views) and their source. The owner approved one offline garment correction on Daniel’s actual idle pose in isolated copies. Stop after the five matched views and independent review. | The [correction](Edinburgh/DC023/README.md#corrected-unreal-views) improved shirt coverage, underarm coverage, the strap and boot contact. The remaining sleeve gap and rigid shirt block final character acceptance. |
+| 24 Dec 2026 | Use **Detective Daniel Muir** for the protagonist of *The Last Bell*. Keep `/Game/Characters/Daniel` unchanged. The owner’s current goal is a nine-hour story. | The [DC-013 portrait](Edinburgh/DC013/after-BellFace.png) and the [Band story record](#the-last-bell-story-record) establish continuity. The playable slices are partial. DC-023 remains a character study. |
+
+## The Last Bell story record
+
+The owner approved a prologue, Chapters I–VII and an epilogue in the Detective City Build Room on 23 December 2026. The earlier outline estimated 590 minutes. The owner’s 24 December reminder sets the current nine-hour goal. Neither figure measures delivered gameplay. This record leaves the plot, scene order and implementation scope unchanged.
+
+| Band source | What it establishes |
+| --- | --- |
+| 23 Dec, 07:35 UTC · DC-011, *The Last Bell*, Full Continuation (`94ed0207`) | The owner-selected opening identifies Daniel Muir as a detective. |
+| 23 Dec, 11:10 UTC · DC-011.2, *Story Expansion & Narrative Refinement*, owner-approved kickoff (`8b22d01f`) | The approved outline and original timing estimate. The 11:11 UTC source correction (`ab52ba6e`) points to the opening above. |
+| 23 Dec, 11:13 UTC · DC-011.2, *Exact continuity anchors* (`95ae473e`) | The owner’s opening and ending constraints for the story team. |
+| 24 Dec, 14:16 UTC · Owner continuity reminder (`c3f8a1be`) | Full name, nine-hour goal, partial delivery and unchanged Unreal asset name. |
 
 ## Decisions for later phases
 

@@ -1,14 +1,32 @@
 # Detective City
 
-Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened in the first case. We are building the game in Unity and C# with AI assistance for design, implementation and independent code review. The planned AI dialogue lets players ask questions in their own words, while the case rules control what characters know and which clues the game records. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
+Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
+
+## Old Town · Edinburgh 1890 · DC-016
+
+**Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+The Old Town visual pass revisits Clockmaker Street on the same 11-second camera route. Wet stone joints break up the road reflections. A line of tenements leads uphill to a steeple. The camera cuts to the wax seal on Andrew’s door, then to Daniel’s face.
+
+![The wet cobbles and sandstone tenements of Clockmaker Street, looking uphill toward the steeple](docs/Edinburgh/DC016/Final/Approach.png)
+
+[Approach](docs/Edinburgh/DC016/Final/Approach.png) · [Threshold](docs/Edinburgh/DC016/Final/Threshold.png) · [Portrait](docs/Edinburgh/DC016/Final/Portrait.png) · [Launch instructions, source credits and comparison](docs/Edinburgh/DC016/README.md)
+
+**Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 loaded the corrected `/Game/OldTown` map in game mode using Direct3D 12 and Shader Model 6. Three matched 1920 × 1080 captures show the smaller uphill cobbles and a single Daniel. The embossed S and both eyes remain visible. A slight transition remains where the road sections meet.
+
+**Next milestone** — Review the full loop in motion on Shadow, particularly the paving transition and the two camera cuts.
+
+## Clockmaker Street rendering study · DC-015
+
+The [30 × 30 m study](tools/DC015) uses a 6 m road, 2 m pavements, a 4% grade and a 0.45 m doorway recess. Blender 5.3.1 generated the shared static GLB on Shadow. The 11-second route moves the camera around a stationary Daniel.
+
+The corrected paving appears in the preserved UE 5.9 `StreetPaved` and `MorningLightPaved` maps and the Unity HDRP Player2 build. The team verified eight Unreal and four Unity 1080p captures. The control lost shadow detail, the beauty map added geometry, and the engines sampled different frame events. These results do not establish comparative performance or equivalent exposure.
 
 ## Workshop rendering comparison · DC-014
 
 [Comparison kit and verification procedure](tools/DC014/README.md) · [Lighting and transfer limits](tools/DC014/Unreal/Lighting.json)
 
-A separate Unity export now captures the shop, Daniel and a wide street view. The Windows reference player reproduced all three shared camera images byte for byte on a GTX 1050. The GLB and camera data passed offline checks. Unreal automation has been checked with a simulated API only.
-
-**Next milestone** — Import the static scene in Unreal Engine 5, confirm scale and framing, and collect the matching screenshots before assessing visual quality. The playable Unity street is unchanged.
+A separate Unity export captures the shop, Daniel and a wide street view. The Windows reference player reproduced all three shared camera images byte for byte on a GTX 1050. On Shadow, the fresh export passed offline checks. UE 5.9 imported the merged mesh at 100 units per metre. The initial render lost major geometry. Disabling Nanite on this imported mesh restored the figures, horses and clocks in three 1080p captures after a clean import and reopen. Exposure and shading remain unmatched.
 
 ## The Last Bell · Edinburgh 1890 · DC-013
 
@@ -151,12 +169,13 @@ Open the [local demo](http://localhost:5180/) after starting the preview host an
 
 | Path | What it contains |
 | --- | --- |
+| [tools/DC016](tools/DC016) | Unreal Old Town scene assembly, period details and material source records. |
 | [game/Assets/Scripts](game/Assets/Scripts) | Station and neighborhood layout, prop construction, witness routines, input, case UI and API clients. |
 | [game/Assets/Editor](game/Assets/Editor) | Unity menu and batch commands that prepare the station scene and export the Web build. |
 | [game/Preview](game/Preview) | A small ASP.NET Core host for the local Web player and authored test replies. |
 | [docs](docs) | Official hackathon research, case design, architecture, plan and progress. |
 
-## Run locally
+## Run the preserved Unity prototypes locally
 
 ### Neighborhood case
 

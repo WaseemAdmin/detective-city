@@ -10,6 +10,7 @@
 | 20 Dec 2026 | The user approved the Detective City concept. | Exploration and character routines are part of solving the case. Witness confrontation fits as one investigation technique in the wider city. |
 | 21 Dec 2026 | The user chose the exhibition hall as the hub for the first neighborhood. | Separate passages to the café and office give the first player a clear landmark and preserve both investigation routes. [Blockout sketch](PLAN.md#blockout-sketch) |
 | 22 Dec 2026 | DC-007 adopts all three [Edinburgh studies](Edinburgh/README.md) for The Last Bell. Start on Clockmaker Street with horse-drawn transport. Preserve the existing Web case and harbour separately. | The player can follow the clock tower, market and closes through one fictional city. Test the first street on the 4 GiB GTX 1050 before expanding. |
+| 24 Dec 2026 | Use Unreal Engine 5.9 exclusively for new development, starting with [DC-016 Old Town](Edinburgh/DC016/README.md). Preserve prior Unity work and both engines’ comparison evidence. | The owner selected one production engine. DC-015 left exposure and timing differences unresolved, so this decision carries no comparative benchmark claim. |
 
 ## Decisions for later phases
 
@@ -17,7 +18,7 @@
 | --- | --- |
 | Final case, minimum playable scope and time target | After the case paper playtest |
 | Runtime AI provider and ElevenLabs award entry | Technical feasibility and AI integration reviews |
-| Engine, client language, target platform, backend and delivery method | Technical feasibility review |
+| Client language, target platform, backend and delivery method | Technical feasibility review |
 | Durable storage | When a confirmed save or hosting requirement calls for it |
 | Project license and asset distribution approach | Before making the repository and demo public |
 

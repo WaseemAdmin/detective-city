@@ -1,0 +1,68 @@
+{
+  "cobble": {
+    "color": "game/Assets/StationStreet/Harbour/cobblestone_floor_02_diff_2k.jpg",
+    "normal": "game/Assets/StationStreet/Harbour/cobblestone_floor_02_nor_gl_2k.jpg",
+    "arm": "game/Assets/StationStreet/Harbour/cobblestone_floor_02_arm_2k.jpg",
+    "width_m": 2.4,
+    "width_basis": "Project tiling in game/Assets/Scripts/BellBlock.cs line 42",
+    "source": "https://polyhaven.com/a/cobblestone_floor_02",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_register": "docs/StreetAssets.md#photographic-materials--dc-006",
+    "asset_commit": "344f3924d61c64ec5522b73a0c2183d437ce62fc",
+    "size_px": [
+      2048,
+      2048
+    ],
+    "normal_orientation": "OpenGL +Y tangent space",
+    "ue_flip_green_channel": true,
+    "arm_channels": {
+      "R": "ambient_occlusion",
+      "G": "roughness",
+      "B": "metallic"
+    },
+    "srgb": {
+      "color": true,
+      "normal": false,
+      "arm": false
+    },
+    "sha256": {
+      "color": "1A2D1F21CCFF0F70CD181C28F529CE040C123B5C605CC0069F26450040BD6B40",
+      "normal": "3849D3D07B9DE564A3B50C0878CE752502FD071F9B63CB6B2ACEA5D16DE72606",
+      "arm": "741A616D8AA0B44392026BC3289CB44AA81708A7B248842BDB57501FE9E414F6"
+    }
+  },
+  "stone": {
+    "color": "game/Assets/StationStreet/Harbour/old_stone_wall_02_diff_2k.jpg",
+    "normal": "game/Assets/StationStreet/Harbour/old_stone_wall_02_nor_gl_2k.jpg",
+    "arm": "game/Assets/StationStreet/Harbour/old_stone_wall_02_arm_2k.jpg",
+    "width_m": 3.8,
+    "width_basis": "Project tiling in game/Assets/Scripts/BellBlock.cs line 44",
+    "source": "https://polyhaven.com/a/old_stone_wall_02",
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "asset_register": "docs/StreetAssets.md#photographic-materials--dc-006",
+    "asset_commit": "344f3924d61c64ec5522b73a0c2183d437ce62fc",
+    "size_px": [
+      2048,
+      2048
+    ],
+    "normal_orientation": "OpenGL +Y tangent space",
+    "ue_flip_green_channel": true,
+    "arm_channels": {
+      "R": "ambient_occlusion",
+      "G": "roughness",
+      "B": "metallic"
+    },
+    "srgb": {
+      "color": true,
+      "normal": false,
+      "arm": false
+    },
+    "sha256": {
+      "color": "E0F2D3A63AB21A33A88DBC58CF53A165D5C908AB8C18CAF3AEF709F25A925C07",
+      "normal": "1D48B89AD413E1F3B1FB3A5941D0B8FCBD896930AA289A6373013305D2814D66",
+      "arm": "7AFF137B9738AD0ED7A8179D0800E8702AA79E5C90973873A7A9DB948C45528D"
+    }
+  }
+}

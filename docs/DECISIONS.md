@@ -13,6 +13,7 @@
 | 24 Dec 2026 | Use Unreal Engine 5.9 exclusively for new development, starting with [DC-016 Old Town](Edinburgh/DC016/README.md). Preserve prior Unity work and both engines’ comparison evidence. | The owner selected one production engine. DC-015 left exposure and timing differences unresolved, so this decision carries no comparative benchmark claim. |
 | 24 Dec 2026 | Derive [DC-017 Rainy Close](Edinburgh/DC017/README.md) from the corrected Old Town map. Keep the 11-second camera route and preserve the original level. | The owner requested Clockmaker Street’s composition with the cool, rainy dusk of Old Town Alleys. Matching the camera poses makes it possible to judge the paving, glare and visibility of the seal and face. |
 | 24 Dec 2026 | Build [DC-018 Bell Close](Edinburgh/DC018/README.md) as a separate Unreal 5.9 level using an original Blender bridge. Preserve Rainy Close and the 1080p route. | The owner chose [Old Town Alleys](Edinburgh/C.png) as the target for the arch, side stair and bell silhouette. Use local lighting and material changes and check the existing renderer for visible benefits and cost. |
+| 24 Dec 2026 | Make one [DC-019 Gaslight Close](Edinburgh/DC019/README.md) environment pass on the same street. Keep Bell Close intact and reuse the camera route. | Matching the framing isolates the changes to puddles, reflected gaslight, masonry, smoke and the watchmaker’s display. The owner reserved the live launch for Desktop. |
 
 ## Decisions for later phases
 

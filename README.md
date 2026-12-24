@@ -2,9 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Bell Close · Edinburgh 1890 · DC-018
+## Gaslight Close · Edinburgh 1890 · DC-019
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+Gaslight breaks across the wet stone as the camera approaches the bridge. Smoke rises above the roofline. At the watchmaker’s window, a brass wheel and a small carriage clock sit behind the glass. The route finishes on Daniel’s face.
+
+![Gaslight reflected on the wet road beneath a bell tower, framed by the watchmaker’s shop and the delivery cart](docs/Edinburgh/DC019/Approach.png)
+
+[Open Gaslight Close on Shadow](docs/Edinburgh/DC019/README.md#open-the-map) · [Earlier street view](docs/Edinburgh/DC018/Approach.png) · [Threshold](docs/Edinburgh/DC019/Threshold.png) · [Portrait](docs/Edinburgh/DC019/Portrait.png) · [Later rain and smoke](docs/Edinburgh/DC019/GreyCard.png)
+
+**Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 saved and reopened `/Game/GaslightClose` (`1a2285742606`) in D3D12 SM6. QA verified four 1920 × 1080 captures and preservation of the prior maps. The [evidence and review](docs/Edinburgh/DC019/README.md#review-and-limits) cover the visible changes between samples.
+
+**Next checks** — Watch the complete 11-second loop to assess ripple and smoke motion. Profile the persistent shadow warning, frame times and peak VRAM on the 4 GB target before claiming performance readiness. Independent acceptance remains open on those points.
+
+## Bell Close · Edinburgh 1890 · DC-018
 
 An original Blender bridge frames the wet street. A lantern lights the left stair, and the distant bell stands clear above the stonework. The same 11-second route cuts to the watchmaker’s sealed door and Daniel’s face.
 
@@ -13,8 +25,6 @@ An original Blender bridge frames the wet street. A lantern lights the left stai
 [Open Bell Close on Shadow](docs/Edinburgh/DC018/README.md#open-the-map) · [Before](docs/Edinburgh/DC017/Approach.png) · [Threshold](docs/Edinburgh/DC018/Threshold.png) · [Portrait](docs/Edinburgh/DC018/Portrait.png) · [Graphics study](docs/Edinburgh/DC018/README.md#renderer-checks)
 
 **Verified on Shadow, 24 December 2026.** Unreal 5.9 reopened `/Game/BellClose` (`7dc7de89e3fb`) in game mode with Direct3D 12 and Shader Model 6. Four 1920 × 1080 captures show the open arch, the red wax S, both eyes and changes in rain at a fixed camera pose. The camera ends its approach 18 m short of the arch.
-
-**Next check** — Inspect the full loop in motion and profile the persistent virtual shadow map marking queue warning. Frame time and peak VRAM remain unmeasured.
 
 ## Rainy Close · Edinburgh 1890 · DC-017
 

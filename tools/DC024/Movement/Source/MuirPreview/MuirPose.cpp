@@ -1,4 +1,5 @@
 #include "MuirMode.h"
+#include "MuirGait.h"
 #include "Animation/AnimSequence.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/World.h"
@@ -18,9 +19,7 @@ bool AMuirMode::SpawnDetective()
     Idle = Sequence(TEXT("AS_MH_Neutral_Stand_Idle_Loop"));
     Walk = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_F"));
     Reverse = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_B"));
-    Left = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_LR"));
-    Right = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_RL"));
-    if (!Fit || !Idle || !Walk || !Reverse || !Left || !Right) return false;
+    if (!Fit || !Idle || !Walk || !Reverse) return false;
     Detective = GetWorld()->SpawnActor<AActor>(Fit, FVector::ZeroVector, FRotator::ZeroRotator);
     if (!Detective) return false;
     Detective->SetActorEnableCollision(false);
@@ -34,6 +33,8 @@ bool AMuirMode::SpawnDetective()
     }
     if (!Body || !Clothing || !Body->DoesSocketExist(TEXT("foot_l"))) return false;
     Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+    Body->SetAnimInstanceClass(UMuirGait::StaticClass());
+    if (!Cast<UMuirGait>(Body->GetAnimInstance())) return false;
     Clothing->SetLeaderPoseComponent(Body);
     MeshOffset = -90. - Body->GetComponentRotation().Yaw;
     UE_LOG(LogTemp, Display, TEXT("DC024 Detective Muir class=%s body=%s clothing=%s offset=%.1f walk=%.3fs"),
@@ -41,27 +42,19 @@ bool AMuirMode::SpawnDetective()
     return true;
 }
 
-void AMuirMode::Present(double Distance)
+void AMuirMode::Present(double Distance, float Dt)
 {
     if (!bAdult) return;
     // Keep the frame-zero sole correction from the two verified DC023 levels.
     const double Lift = bIndoor ? 2.85 : 3.465;
-    Detective->SetActorLocationAndRotation(Feet + FVector(0,0,Lift), FRotator(0,Heading+MeshOffset,0));
+    Detective->SetActorLocationAndRotation(Feet + FVector(0,0,Lift), FRotator(0,BodyYaw+MeshOffset,0));
     UAnimSequence* Clip = Idle.Get();
     if (Distance >= .001)
     {
-        if (LocalDirection.X == 0.) Clip = LocalDirection.Y < 0 ? Left.Get() : Right.Get();
-        else Clip = LocalDirection.X < 0 ? Reverse.Get() : Walk.Get();
+        Clip = LocalDirection.X < 0 ? Reverse.Get() : Walk.Get();
     }
-    if (Clip != Current)
-    {
-        Current = Clip;
-        Phase = 0;
-        Body->PlayAnimation(Clip, true);
-        Body->SetPlayRate(0.f);
-    }
+    Current = Clip;
     // Travel after the sweep drives gait. A blocked step cannot advance the loop.
-    if (Clip != Idle)
-        Phase = FMath::Fmod(Phase + Distance / (Clip == Reverse ? 93. : 142.), double(Clip->GetPlayLength()));
-    Body->SetPosition(float(Phase), false);
+    const double AdvanceTime = Clip == Idle ? 0. : Distance / (Clip == Reverse ? 93. : 142.);
+    Phase = CastChecked<UMuirGait>(Body->GetAnimInstance())->Drive(Clip, AdvanceTime, Dt);
 }

@@ -2,8 +2,10 @@
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Engine/World.h"
+#include "Engine/Engine.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerInput.h"
 #include "InputCoreTypes.h"
 #include "Misc/CommandLine.h"
 
@@ -71,33 +73,63 @@ void AMuirMode::Enter(bool bWorkshop)
     bIndoor = bWorkshop;
     Feet = bIndoor ? FVector(0,3020,0) : FVector(-165,-47,-7.305);
     Heading = bIndoor ? -90. : 0.;
+    BodyYaw = Heading;
+    PendingLook = FVector2D::ZeroVector;
     Pitch = bAdult ? -6. : -10.;
     Phase = Speed = 0;
     LocalDirection = FVector::ZeroVector;
-    bInspect = bBlocked = false;
-    Present(0);
+    bInspect = bBlocked = bPivoting = false;
+    Present(0,0);
     UpdateCamera();
 }
 
 void AMuirMode::ReadControls(float Dt)
 {
-    if (bAdult && Player->WasInputKeyJustPressed(EKeys::Tab))
-        Enter(!bIndoor);
-    if (Player->WasInputKeyJustPressed(EKeys::R)) Enter(bIndoor);
+    const bool bSwitch = bAdult && Player->WasInputKeyJustPressed(EKeys::Tab);
+    if (bSwitch || Player->WasInputKeyJustPressed(EKeys::R))
+    {
+        Enter(bSwitch ? !bIndoor : bIndoor);
+        return;
+    }
     if (bIndoor && Player->WasInputKeyJustPressed(EKeys::F) &&
         FVector::Dist2D(Feet, FVector(185,2580,0)) < 185.)
         bInspect = !bInspect;
-    float X = 0, Y = 0;
-    Player->GetInputMouseDelta(X,Y);
+    Look(Dt);
     const bool W = Player->IsInputKeyDown(EKeys::W), S = Player->IsInputKeyDown(EKeys::S);
     const bool A = Player->IsInputKeyDown(EKeys::A), D = Player->IsInputKeyDown(EKeys::D);
     const float Forward = float(W) - float(S);
     const float Side = float(D) - float(A);
     // Explicit cancellation is immediate. Ordinary key release still brakes.
     if (bInspect || (Forward == 0 && Side == 0 && (W || A))) Speed = 0;
-    if (!bInspect) Pitch = FMath::Clamp(Pitch + .16*Y, -64., 43.);
-    Travel(Dt, bInspect ? 0 : Forward, bInspect ? 0 : X*.16f, bInspect ? 0 : Side);
+    Travel(Dt, bInspect ? 0 : Forward, 0, bInspect ? 0 : Side);
     UpdateCamera();
+}
+
+void AMuirMode::Look(float Dt)
+{
+    const bool Faster = Player->WasInputKeyJustPressed(EKeys::Equals) || Player->WasInputKeyJustPressed(EKeys::Add);
+    const bool Slower = Player->WasInputKeyJustPressed(EKeys::Hyphen) || Player->WasInputKeyJustPressed(EKeys::Subtract);
+    if (Faster != Slower)
+    {
+        Sensitivity = FMath::Clamp(Sensitivity + (Faster ? 2 : -2), 4, 24);
+        if (GEngine && !bTest)
+            GEngine->AddOnScreenDebugMessage(240,1.4f,FColor::White,
+                FString::Printf(TEXT("Mouse sensitivity %d%%"), Sensitivity * 10));
+    }
+    if (bInspect || !Player->PlayerInput)
+    {
+        PendingLook = FVector2D::ZeroVector;
+        return;
+    }
+    // Mouse counts already integrate over the frame. Only the smoothing uses time.
+    const FVector2D Counts(Player->PlayerInput->GetRawKeyValue(EKeys::MouseX),
+        Player->PlayerInput->GetRawKeyValue(EKeys::MouseY));
+    PendingLook += Counts * (.01 * Sensitivity);
+    PendingLook.Y = FMath::Clamp(PendingLook.Y, -64. - Pitch, 43. - Pitch);
+    const FVector2D Applied = PendingLook * (1. - FMath::Exp(-double(Dt)/.012));
+    PendingLook -= Applied;
+    Heading = FRotator::NormalizeAxis(Heading + Applied.X);
+    Pitch += Applied.Y;
 }
 
 bool AMuirMode::Sweep(const FVector& Start, const FVector& End, bool bLens, FHitResult& Hit) const
@@ -106,14 +138,34 @@ bool AMuirMode::Sweep(const FVector& Start, const FVector& End, bool bLens, FHit
     return GetWorld()->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, ECC_Pawn, Shape, Obstacles);
 }
 
+void AMuirMode::Face(double TargetYaw, float Dt)
+{
+    const double Error = FRotator::NormalizeAxis(TargetYaw - BodyYaw);
+    const double Limit = 640. * Dt;
+    const double Turn = FMath::Clamp(Error * (1. - FMath::Exp(-18. * Dt)), -Limit, Limit);
+    BodyYaw = FRotator::NormalizeAxis(BodyYaw + Turn);
+}
+
 void AMuirMode::Travel(float Dt, float WalkAxis, float TurnDegrees, float SideAxis)
 {
     Heading = FRotator::NormalizeAxis(Heading + TurnDegrees);
     const FVector Input(WalkAxis, SideAxis, 0);
     const bool bMoving = !Input.IsZero();
-    if (bMoving) LocalDirection = Input.GetSafeNormal();
-    const double Target = bMoving ? (WalkAxis < 0 ? 93. : 142.) : 0.;
-    Speed = FMath::FInterpConstantTo(Speed, Target, double(Dt), 670.);
+    const double DesiredYaw = Heading + Input.Rotation().Yaw + (WalkAxis < 0 ? 180. : 0.);
+    const double Gap = FMath::Abs(FRotator::NormalizeAxis(DesiredYaw - BodyYaw));
+    // On a U-turn brake along the old path, then plant until facing the new one.
+    bPivoting = bMoving && (Gap > 100. || (bPivoting && (Speed > 0 || Gap > 70.)));
+    if (bPivoting)
+    {
+        Face(DesiredYaw, Dt);
+        Speed = FMath::Max(0., Speed - 1420. * Dt);
+    }
+    else
+    {
+        if (bMoving) LocalDirection = Input.GetSafeNormal();
+        const double Target = bMoving ? (WalkAxis < 0 ? 93. : 142.) : 0.;
+        Speed = FMath::FInterpConstantTo(Speed, Target, double(Dt), 670.);
+    }
     const FVector Origin = Feet;
     const FVector Waist(0,0,90);
     FVector Delta = FRotator(0, Heading, 0).RotateVector(LocalDirection) * Speed * Dt;
@@ -134,7 +186,16 @@ void AMuirMode::Travel(float Dt, float WalkAxis, float TurnDegrees, float SideAx
     Feet.Z = bIndoor ? 0. : .04*Feet.X-.015*FMath::Abs(Feet.Y);
     const double Distance = FVector::Dist2D(Feet, Origin);
     if (bBlocked && Distance < .02) Speed = 0;
-    Present(Distance);
+    if (!bPivoting && Distance >= .001)
+    {
+        const double TravelYaw = (Feet - Origin).Rotation().Yaw;
+        const double Facing = TravelYaw + (LocalDirection.X < 0 ? 180. : 0.);
+        const double Error = FRotator::NormalizeAxis(Facing - BodyYaw);
+        const double Limit = 640. * Dt;
+        const double Turn = FMath::Clamp(Error * (1. - FMath::Exp(-18. * Dt)), -Limit, Limit);
+        BodyYaw = FRotator::NormalizeAxis(BodyYaw + Turn);
+    }
+    Present(Distance,Dt);
 }
 
 void AMuirMode::UpdateCamera(bool bMatched)

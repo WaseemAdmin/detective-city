@@ -27,7 +27,9 @@ void AMuirMode::CheckControls(float Dt)
         {TEXT("WS"), EKeys::W, EKeys::S}, {TEXT("AD"), EKeys::A, EKeys::D},
         {TEXT("Mouse"), EKeys::MouseX, EKeys::MouseY},
         {TEXT("LookWalk"), EKeys::W, {}, 1}, {TEXT("Reset"), EKeys::R, {}},
-        {TEXT("Workshop"), EKeys::Tab, {}}, {TEXT("RoomRight"), EKeys::D, {}, 0,1}
+        {TEXT("Workshop"), EKeys::Tab, {}}, {TEXT("RoomRight"), EKeys::D, {}, 0,1},
+        {TEXT("Faster"), EKeys::Equals, {}}, {TEXT("FastMouse"), EKeys::MouseX, EKeys::MouseY},
+        {TEXT("Slower"), EKeys::Hyphen, {}}
     };
     if (TrialTime < 0.)
     {
@@ -37,6 +39,7 @@ void AMuirMode::CheckControls(float Dt)
     }
     if (Trial == UE_ARRAY_COUNT(Tests))
     {
+        if (!CheckReversals(Dt)) return;
         if (FScreenshotRequest::IsScreenshotRequested()) return;
         bControlsOK &= FFileHelper::SaveStringToFile(InputRows, *(Output/TEXT("inputs.csv")),
             FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
@@ -53,7 +56,7 @@ void AMuirMode::CheckControls(float Dt)
     };
     if (TrialTime == 0.)
     {
-        if (!Trial) InputRows = TEXT("trial,t,x,y,yaw,pitch,clip,phase,left_x,left_z,right_x,right_z\n");
+        LateralFrame = 0;
         // Keep the actual mouse heading for W, then exercise R and Tab without a staged reset.
         const bool bContinue = Trial > 0 && (Tests[Trial-1].Key == EKeys::MouseX ||
             Test.Key == EKeys::R || Test.Key == EKeys::Tab || Tests[Trial-1].Key == EKeys::Tab);
@@ -73,10 +76,7 @@ void AMuirMode::CheckControls(float Dt)
     ReadControls(Dt);
     TrialTime += Dt;
     Peak = FMath::Max(Peak, FVector::Dist2D(Feet, Before)/FMath::Max(.0001, double(Dt)));
-    const FVector L = Body->GetSocketTransform(TEXT("foot_l"),RTS_Component).GetLocation();
-    const FVector R = Body->GetSocketTransform(TEXT("foot_r"),RTS_Component).GetLocation();
-    InputRows += FString::Printf(TEXT("%s,%.4f,%.3f,%.3f,%.4f,%.4f,%s,%.3f,%.3f,%.3f,%.3f,%.3f\n"),
-        Test.Name,TrialTime,Feet.X,Feet.Y,Heading,Pitch,*GetNameSafe(Current.Get()),Phase,L.X,L.Z,R.X,R.Z);
+    RecordInput(Test.Name,Dt);
     if (TrialTime < (Trial < 2 ? 1.25 : .65)) return;
     if (!bMouse) Send(false);
 
@@ -84,7 +84,10 @@ void AMuirMode::CheckControls(float Dt)
     const FVector Expected = FVector(Test.Forward,Test.Side,0).GetSafeNormal();
     bool bOK = FMath::Abs(Heading-StartYaw) < .001 && FMath::Abs(Pitch-StartPitch) < .001;
     if (bMouse)
-        bOK = FMath::Abs(Heading-StartYaw) > .1 && FMath::Abs(Pitch-StartPitch) > .1 && Peak == 0.;
+        bOK = FMath::Abs(Heading-StartYaw-6.*Sensitivity) < .02 &&
+            FMath::Abs(Pitch-StartPitch-2.4*Sensitivity) < .02 && Peak == 0.;
+    else if (Test.Key == EKeys::Equals || Test.Key == EKeys::Hyphen)
+        bOK &= Sensitivity == (Test.Key == EKeys::Equals ? 12 : 10) && Peak == 0.;
     else if (Test.Key == EKeys::R)
         bOK = !bIndoor && StartFeet.X > -160 && Feet.Equals(FVector(-165,-47,-7.305), .01) && Heading == 0 && Pitch == -6;
     else if (Test.Key == EKeys::Tab)
@@ -93,12 +96,13 @@ void AMuirMode::CheckControls(float Dt)
         bOK &= Peak == 0. && Player->IsInputKeyDown(Test.Key) && Player->IsInputKeyDown(Test.Other);
     else
     {
-        const auto* Desired = Test.Forward ? (Test.Forward < 0 ? Reverse.Get() : Walk.Get())
-                                           : (Test.Side < 0 ? Left.Get() : Right.Get());
+        const auto* Desired = Test.Forward < 0 ? Reverse.Get() : Walk.Get();
+        const double TargetYaw = StartYaw + Expected.Rotation().Yaw + (Test.Forward < 0 ? 180. : 0.);
+        const double VisibleYaw = Body->GetComponentRotation().Yaw + 90.;
+        bOK &= FMath::Abs(FRotator::NormalizeAxis(VisibleYaw - TargetYaw)) < 1.;
         bOK &= Local.Size2D() > 25 && Local.GetSafeNormal2D().Equals(Expected,.001)
             && FMath::Abs(Peak - (Test.Forward < 0 ? 93. : 142.)) < .1 && Current.Get() == Desired;
-        if (Trial < 2)
-            FScreenshotRequest::RequestScreenshot(Output / (FString(Test.Name)+TEXT(".png")),false,false);
+        if (Trial < 2) bOK &= LateralFrame == 6;
     }
     const FRotator View = Camera->GetActorRotation();
     bOK &= FMath::Abs(View.Yaw-Heading) < .01 && FMath::Abs(View.Pitch-Pitch) < .01;

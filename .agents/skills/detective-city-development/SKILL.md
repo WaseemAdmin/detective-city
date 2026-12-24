@@ -1,6 +1,6 @@
 ---
 name: detective-city-development
-description: Plan, implement, coordinate or review Detective City Unreal Engine work, realistic assets, Blender, Niagara, gameplay, Band deliveries and Shadow verification. Includes maintenance of the archived Unity comparison and existing API when explicitly in scope.
+description: Plan, implement, coordinate or review Detective City Unreal Engine work, realistic assets, Blender, Niagara, gameplay, Band deliveries and Shadow verification.
 ---
 
 # Detective City
@@ -13,4 +13,5 @@ Build Detective City in Unreal Engine only. Match docs/Edinburgh/C.png at gamepl
 2. Coordinate [Band](references/band.md) when assigned. Route every visual asset brief through [sourcing](references/assets.md). Use [Blender](references/blender.md) for adaptations.
 3. Choose relevant [Unreal techniques](references/unreal.md). For particles and rain follow [Niagara](references/niagara.md). Preserve prior levels and work in a separate editable map.
 4. Apply [verification and delivery](references/quality.md) before publishing. Report in Arabic with evidence and limitations. Keep project records in English.
-5. For existing Unity or API maintenance only, follow [legacy checks](references/legacy.md). Leave these projects unchanged during Unreal studies.
+
+For every visual brief, seek replacements before retouching legacy assets and reject placeholder signoff. Apply the [replacement and character checks](references/characters.md) to hero work. Keep the approved vertical slice fixed and report gaps before any fallback.

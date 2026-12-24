@@ -1,0 +1,10 @@
+# Replacement and visual acceptance
+Keep the 10 x 15 m vertical slice fixed. Aim for AAA realism against C and real period references. Seek a professional replacement first. Compare fit, license, anatomy, surface response and runtime cost. Adapt surrounding pieces in Blender within scope before falling back. Never silently accept a placeholder or retouch an old model as a replacement. If no winner passes, show the gap and options to the owner. One shared scout, reuse the private library, test in isolation, then one integration and a focused correction for demonstrated defects. Stop at delivery or a real blocker. Use actual Unreal frames and label partial results. DC023 targets only Daniel as a genuine MetaHuman in 1890 Victorian clothing. No automatic next phase.
+
+## Daniel acceptance
+
+Inspect the installed engine, MetaHuman Creator plugin, core data, local assemblies, wardrobe, groom and rig dependencies. Verify availability before claiming any character. Use an isolated copy or staging project. Preserve the baseline and avoid credentials, spending, new terms and unapproved external data transfers. Escalate exact missing requirements early. Keep source assets private.
+
+For each required garment search all five catalogs. Check 1890 Edinburgh references for cut, cloth weight, collar, lapels, hat, waistcoat, shirt, trousers, boots and detective bag. Adapt licensed garments or make original fitted clothing. Inspect the actual skeleton, skin weights, seams, hands, shoulder deformation and intersections at rest and in a test pose. No unrelated gameplay work.
+
+Record the assembled MetaHuman asset path and body, face, groom and wardrobe bindings. Confirm the saved character reopens in Unreal. Capture a neutral portrait, full body and matched rear street view. Review eye highlights, skin, hairline, hat fit, silhouette, cloth, boot contact and scale. Compare runtime and cinematic detail separately. Evidence of an installed plugin or a substitute mesh cannot pass. Hold wider population, horse, street and animation work for later approval.

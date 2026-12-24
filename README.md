@@ -2,9 +2,13 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Rain Court · Edinburgh 1890 · DC-022
-
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+## Daniel · Edinburgh 1890 · DC-023
+
+Desktop installed MetaHuman Creator Core Data for UE 5.9 on Shadow. The [offline character check](docs/Edinburgh/DC023/README.md) found that all 29 presets lack the high-resolution texture sources required for assembly. The [five-catalog search](docs/Edinburgh/DC023/README.md#source-report) produced no downloads or imports. A future fitting needs a private assembled MetaHuman with a measurable rest mesh, face, body and rig. Rain Court remains the last verified view.
+
+## Rain Court · Edinburgh 1890 · DC-022
 
 The [Rain Court study](docs/Edinburgh/DC022/README.md) reopened in Unreal 5.9 DX12 SM6 with the Clockmaker Court camera and street dimensions unchanged. The bookseller’s new bindings, fitted harness and shallow puddles are visible in the [seven inspection frames](docs/Edinburgh/DC022/README.md#reopened-game-views). A [controlled comparison](docs/Edinburgh/DC022/README.md#isolating-the-rain) confirmed that moving rain streaks disappeared when Niagara sprite rendering was disabled.
 

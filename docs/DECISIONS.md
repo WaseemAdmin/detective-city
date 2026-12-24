@@ -17,6 +17,7 @@
 | 24 Dec 2026 | Stage [DC-020 Watch Close](Edinburgh/DC020/README.md) as a separate street-level view, preserving Gaslight Close and its 11-second route. | Moving closer lets Daniel, the delivery and the watch window frame the arch as in reference C. Keeping the original map preserves the comparison and the clue close-ups. |
 | 24 Dec 2026 | Create [DC-021 Clockmaker Court](Edinburgh/DC021/README.md) from Watch Close as a separate editable 10 × 15 m study. Keep the hero camera fixed and store source scans locally. | The matched view makes changes to the paving and shopfront easier to judge. Separate elements let artists adjust the lantern, display and joinery independently. |
 | 24 Dec 2026 | Keep the court and lens fixed for [DC-022 Rain Court](Edinburgh/DC022/README.md). Isolate the street changes and Niagara rain in a new level. | The original map preserves the comparison. Two timed views from one pose help distinguish falling rain from moving puddle reflections. |
+| 24 Dec 2026 | Require a genuine MetaHuman for [DC-023 Daniel](Edinburgh/DC023/README.md). The owner chose option B. Desktop installed free Creator Core Data and limited Band to local inspection and reporting. | Core Data supplies presets. Fitting a Victorian wardrobe needs the actual body and skeleton. Keep Rain Court intact and stop before rig requests, texture synthesis, cloud transfers or any substitute. |
 
 ## Decisions for later phases
 

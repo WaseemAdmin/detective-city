@@ -1,0 +1,901 @@
+{
+  "revision": "DC023 r1 / 9d755e1 / 2026-12-24",
+  "scope": "Daniel only. Owner option B ended all outside access after the 45 indexed queries. No source packages, meshes or textures downloaded. Metadata and search results only. Zero imports, assignments or frame appearances from this register.",
+  "method": "Each category records five independent domain-limited queries. Quixel requires the publisher on Fab. A miss refers only to the results reviewed. A blocked item has indexed evidence but lacks verified access. Details are from listing text or snippets. Null means unknown. A material supplies no geometry. Repeated IDs refer to the same asset in items. Dimensions in metres. Listed geometry and texture costs are unprofiled. Each category's downloaded, imported and used arrays refer solely to DC023. Sample URLs on misses identify incidental results. They are excluded from the shortlist.",
+  "summary": {
+    "categories": 9,
+    "indexQueriesReturned": 45,
+    "uncheckedQueries": 0,
+    "downloads": 0,
+    "used": 0,
+    "accepted": 0,
+    "items": 36,
+    "statusCounts": {
+      "blocked": 12,
+      "miss": 12,
+      "reject": 12,
+      "material": 9
+    }
+  },
+  "blocker": "Art reported missing Creator Core Data and no assembled local character in #55. A preset, template DNA or compatible mannequin cannot establish the face and body bindings. The minimum offline input is a private path to a rights-cleared assembled Daniel with UE 5.9 dependencies, face, body, groom, skeleton and an exportable rest mesh. Use only already-cleared local wardrobe files or fit original pieces against that body within approved scope.",
+  "comparison": {
+    "reference": "docs/Edinburgh/C.png",
+    "baseline": "docs/Edinburgh/DC022/Hero.png",
+    "observation": "C shows loose hair at the nape, a compact curved brim, soft shoulders, a short two-button back belt, uneven hem and a strap from the right shoulder to the left hip. DC022 shows a broader brim, cape-like yoke, angular sleeves and a bag near the centre-right with reversed strap.",
+    "estimate": "Manual screen-space estimate from hat to sole. C spans about 597/941 pixels (63%). DC022 spans about 665/1080 (62%). The main gap is silhouette and weight. Keep the camera and grade fixed.",
+    "test": "After assembly, compare the rear frame and isolate the front and side in neutral and stride poses. Check hair through felt, jacket and collar intersections, elbow folds, hand clearance at the bag, strap tension, heel contact and groom LOD. No fitted pose or Unreal test performed here."
+  },
+  "references": [
+    {
+      "url": "https://www.nationalgalleries.org/art-and-artists/29868/high-street-edinburgh-about-1890",
+      "source": "John Patrick, High Street, Edinburgh, about 1890. National Galleries of Scotland.",
+      "use": "Local street context. Catalog and date verified. No garment measurements derived from the photograph, no image reuse."
+    },
+    {
+      "url": "https://fashionhistory.fitnyc.edu/1890-1899/",
+      "source": "Fashion Institute of Technology, 1890–1899, Menswear",
+      "use": "Use the period's relatively narrow silhouette with ease at the legs, waistcoat, stiff upright collar and everyday bowler. Exact coat back, fabric weight and satchel treatment come from visual direction."
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/158277",
+      "source": "The Met, David Evins boots, historical commentary",
+      "use": "Elastic sides predate 1890. The catalogued modern pair is excluded as a cutting pattern."
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/metahuman/navigating-metahuman-creator-in-unreal-engine",
+      "source": "Epic Games, MetaHuman Creator",
+      "use": "Presets initialize characters. Assembly requires its own verification."
+    }
+  ],
+  "rights": {
+    "fab": {
+      "url": "https://www.fab.com/eula",
+      "terms": "Specific grant and entitlement unverified. Under Standard, project adaptation is allowed, standalone redistribution prohibited and credit optional. No grant assumed for any listing, including free items."
+    },
+    "polyhaven": {
+      "url": "https://polyhaven.com/license",
+      "terms": "CC0 asset. Modification and redistribution permitted, credit optional. Keep files private."
+    },
+    "ambientCG": {
+      "url": "https://docs.ambientcg.com/license/",
+      "terms": "CC0 1.0 asset. Modification and redistribution permitted, credit optional. Keep files private."
+    },
+    "by": {
+      "url": "https://sketchfab.com/developers/download-api/guidelines",
+      "terms": "Listing says CC Attribution. Verify version and chain of rights before reuse. Adaptation and sharing require attribution with author, title, source, applicable license link and changes. API acquisition requires authentication. No account actions."
+    },
+    "ncnd": {
+      "terms": "CC Attribution-NonCommercial-NoDerivs label. Credit required. Exclude from adaptation or commercial deployment."
+    },
+    "unknown": {
+      "terms": "No verified license, modification or distribution rights. Do not use."
+    }
+  },
+  "coverage": {
+    "daniel": {
+      "target": "Genuine assembled MetaHuman with editable rest mesh and rigged face.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel \"MetaHuman\" free male MetaHuman character preset wardrobe Epic Games",
+          "result": "blocked",
+          "items": [
+            "base",
+            "oliver"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" MetaHuman male character head rigged",
+          "result": "miss",
+          "items": [],
+          "note": "Unrelated knight and catalog pages. No Quixel assembled character.",
+          "sampleResult": "https://www.fab.com/sellers/Quixel%20Megascans"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ metahuman male character rig",
+          "result": "miss",
+          "items": [],
+          "note": "No rigged human result.",
+          "sampleResult": "https://polyhaven.com/"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view metahuman male character rig",
+          "result": "miss",
+          "items": [],
+          "note": "No character assembly in material results.",
+          "sampleResult": "https://ambientcg.com/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models \"MetaHuman\" male rigged download",
+          "result": "reject",
+          "items": [
+            "male"
+          ]
+        }
+      }
+    },
+    "groom": {
+      "target": "Dark short waves at the nape, subtle part, no close fade. Require a fitted scalp binding.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel MetaHuman groom short wavy hair man side part free",
+          "result": "blocked",
+          "items": [
+            "groom"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" groom short hair hairstyle",
+          "result": "miss",
+          "items": [],
+          "note": "Vegetation and trim only.",
+          "sampleResult": "https://www.fab.com/listings/62eba02e-6bf6-4662-bd88-2b041e21b78a"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ short hair groom man",
+          "result": "miss",
+          "items": [],
+          "note": "No matching hairstyle.",
+          "sampleResult": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view man hair groom",
+          "result": "miss",
+          "items": [],
+          "note": "Leather and gallery results only.",
+          "sampleResult": "https://ambientcg.com/view?id=Leather032"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models hair male wavy groom alembic hair cards downloadable",
+          "result": "reject",
+          "items": [
+            "hair"
+          ]
+        }
+      }
+    },
+    "overcoat": {
+      "target": "Heavy charcoal wool, turned collar and modest lapels, fitted back with half-belt and vent. Hem near or below knee.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel MetaHuman Victorian detective overcoat long wool coat",
+          "result": "blocked",
+          "items": [
+            "formal",
+            "coat"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" wool overcoat jacket coat",
+          "result": "material",
+          "items": [
+            "woolBrown"
+          ],
+          "note": "No wearable coat. Reuse wool found under shirt."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ wool overcoat coat jacket",
+          "result": "material",
+          "items": [
+            "cloth"
+          ]
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view coat overcoat wool fabric",
+          "result": "material",
+          "items": [
+            "wool"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian wool overcoat long coat downloadable",
+          "result": "reject",
+          "items": [
+            "dress"
+          ]
+        }
+      }
+    },
+    "hat": {
+      "target": "Black felt bowler with rolled rim and low band. Fit over actual hair and clear ears.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel bowler derby felt hat free",
+          "result": "reject",
+          "items": [
+            "hat"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" bowler hat felt hat",
+          "result": "miss",
+          "items": [],
+          "note": "Bowl props only.",
+          "sampleResult": "https://www.fab.com/listings/ec6baa7e-b6f6-4203-b245-3d461e4ef92e"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ bowler felt hat",
+          "result": "reject",
+          "items": [
+            "sun"
+          ]
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view bowler hat felt",
+          "result": "material",
+          "items": [
+            "felt"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models bowler hat downloadable CC0",
+          "result": "blocked",
+          "items": [
+            "bowler"
+          ]
+        }
+      }
+    },
+    "waistcoat": {
+      "target": "Fitted buttoned waistcoat with welt pockets, covering trouser top through a step.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel Victorian mens waistcoat vest suit MetaHuman",
+          "result": "blocked",
+          "items": [
+            "formal",
+            "vest"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" waistcoat vest suit",
+          "result": "miss",
+          "items": [],
+          "note": "Belts and leather only.",
+          "sampleResult": "https://www.fab.com/listings/e261cf32-e952-4e01-ad85-bfc7e4a33c83"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ suit waistcoat vest",
+          "result": "miss",
+          "items": [],
+          "note": "Apparel indexes without a matching vest.",
+          "sampleResult": "https://polyhaven.com/models/apparel-personal-items/clothing-footwear"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view waistcoat vest suit",
+          "result": "reject",
+          "items": [
+            "polyester"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian waistcoat vest suit downloadable",
+          "result": "reject",
+          "items": [
+            "georgian",
+            "outfit"
+          ],
+          "note": "Georgian cut rejected. Victorian rig lacks verified separated pieces."
+        }
+      }
+    },
+    "shirtCollar": {
+      "target": "White shirt with a starched standing collar. Keep a narrow edge visible below the hair and allow neck rotation.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel MetaHuman shirt dress collar button up Free Epic",
+          "result": "blocked",
+          "items": [
+            "formal",
+            "shirt"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" dress shirt collar",
+          "result": "material",
+          "items": [
+            "cotton"
+          ]
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ shirt collar",
+          "result": "miss",
+          "items": [],
+          "note": "No complete shirt or detached collar found.",
+          "sampleResult": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view shirt collar cotton",
+          "result": "material",
+          "items": [
+            "white"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian men high collar dress shirt downloadable",
+          "result": "blocked",
+          "items": [
+            "outfit"
+          ],
+          "note": "Shirt separation, type and dimensions unknown."
+        }
+      }
+    },
+    "trousers": {
+      "target": "High rise, straight leg and room at knee with modest break above boots.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel MetaHuman trousers suit pants dress free Epic",
+          "result": "blocked",
+          "items": [
+            "pants"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" trousers pants",
+          "result": "reject",
+          "items": [
+            "discard"
+          ]
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ trousers pants",
+          "result": "miss",
+          "items": [],
+          "note": "No wearable trousers verified.",
+          "sampleResult": "https://polyhaven.com/models"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view trousers pants woven fabric",
+          "result": "material",
+          "items": [
+            "smooth"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian trousers pants suit 19th century downloadable",
+          "result": "blocked",
+          "items": [
+            "worn",
+            "outfit"
+          ],
+          "note": "No verified separate wearable period trousers."
+        }
+      }
+    },
+    "boots": {
+      "target": "Dark leather ankle boots with restrained heel, slim welt and clearance for the trouser hem.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel MetaHuman boots lace ankle leather Free Epic",
+          "result": "blocked",
+          "items": [
+            "boots"
+          ],
+          "note": "Listed free. No local entitlement or kit verified."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" leather boots shoes",
+          "result": "material",
+          "items": [
+            "black"
+          ]
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ leather boots shoes",
+          "result": "reject",
+          "items": [
+            "rubber"
+          ]
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view leather boots shoes",
+          "result": "reject",
+          "items": [
+            "suede"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian leather lace up boots downloadable",
+          "result": "reject",
+          "items": [
+            "shoes"
+          ]
+        }
+      }
+    },
+    "satchel": {
+      "target": "Compact worn brown flap bag. Right shoulder to left hip, restrained buckle, graded strap thickness and natural sag.",
+      "downloaded": [],
+      "imported": [],
+      "used": [],
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel leather satchel vintage messenger bag free",
+          "result": "blocked",
+          "items": [
+            "bag"
+          ]
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" leather satchel shoulder bag",
+          "result": "reject",
+          "items": [
+            "pack"
+          ]
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ leather satchel messenger bag",
+          "result": "miss",
+          "items": [],
+          "note": "Luggage collection without verified leather shoulder satchel.",
+          "sampleResult": "https://polyhaven.com/models/apparel-personal-items/bags-luggage"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view leather satchel bag",
+          "result": "material",
+          "items": [
+            "leather"
+          ]
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models vintage leather satchel shoulder bag downloadable CC0",
+          "result": "blocked",
+          "items": [
+            "old",
+            "explorer"
+          ],
+          "note": "Old bag is a possible prop. Explorer is too dense."
+        }
+      }
+    }
+  },
+  "items": {
+    "base": {
+      "title": "MetaHuman Clothing Construction Presets, Set of 2",
+      "url": "https://www.fab.com/listings/8047c06c-3d08-4a33-a029-560d6b4f25f9",
+      "creator": "Epic Games",
+      "format": "MetaHuman presets and FBX",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "fab",
+      "access": "Listing viewed, download control only",
+      "fit": "Two sizes for garment construction only. No assembled face or groom."
+    },
+    "oliver": {
+      "title": "FF Oliver: Custom Character Mesh & Texture",
+      "url": "https://www.fab.com/listings/974b4e24-0ade-43e6-b771-ee1607ef6c6a",
+      "creator": "Faelan Forge",
+      "format": "Editable character mesh and textures",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Blending source. No verified assembled Daniel or offline entitlement."
+    },
+    "groom": {
+      "title": "Short Side Part Groom - Compatible with MetaHuman",
+      "url": "https://www.fab.com/listings/1fafc579-1c23-4662-be21-a92ddc23e3db",
+      "creator": "KhitrovArt",
+      "format": "MHPKG, optional Alembic",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "License selection and purchase flow",
+      "fit": "Strands only through advertised UE 5.8, no card LOD. Side fade risks a modern look."
+    },
+    "coat": {
+      "title": "Detective Coat for MetaHuman, Rigged — UE5 Manny & Quinn",
+      "url": "https://www.fab.com/listings/468ea471-e42b-4e41-85e9-e0970351bff8",
+      "creator": "Nice Pictures",
+      "format": "MHPKG, Unreal rig, static FBX, 4K PBR",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "License selection and purchase flow",
+      "fit": "1940s wool overcoat. Reject the decade and shoulder line despite notch lapels."
+    },
+    "formal": {
+      "title": "Victorian Formal Suit Tailored Coat Vest Shirt Elegant Professional Set",
+      "url": "https://www.fab.com/listings/8e906437-c84f-41a3-8060-0152bdc9d1b4",
+      "creator": "OF Studio",
+      "format": "MetaHuman, FBX, OBJ",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "License selection and purchase flow",
+      "fit": "Best listed cut. Long coat, fitted waistcoat, high collar shirt and tie. Verify separable layers, wool, lining, vent, buttons and weight transfer. No evidence of trousers or footwear."
+    },
+    "hat": {
+      "title": "Bowler Hat",
+      "url": "https://www.fab.com/listings/0110534c-60c9-4dc1-96c7-9a816eb3796a",
+      "creator": "BariaCG",
+      "format": "FBX, OBJ, 2K PNG",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed only, direct open failed. Indexed purchase flow.",
+      "fit": "976 polygons at subdivision 0. Cartoon styling weak at hero distance."
+    },
+    "vest": {
+      "title": "Suit Vest for MetaHuman – Parametric Wardrobe (MHPKG)",
+      "url": "https://www.fab.com/listings/a46809ea-9517-4e0a-bb9e-9201d6b0d746",
+      "creator": null,
+      "format": "MHPKG",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed only, direct open failed",
+      "fit": "Five buttons, welt pockets and a V-front. Contemporary tailoring would need waist height checked."
+    },
+    "shirt": {
+      "title": "Premium Formal Shirt - Metahuman Compatible",
+      "url": "https://www.fab.com/listings/96c1f9ca-045a-4a27-add7-58abe5d06ca0",
+      "creator": null,
+      "format": "Epic skeleton garment with three PBR options",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed only, direct open failed",
+      "fit": "Buttoned cuffs, modern profile. Stand collar and back neck clearance uncertain."
+    },
+    "pants": {
+      "title": "Formal Dress Pants - Metahuman Compatible",
+      "url": "https://www.fab.com/listings/cf13337f-fba0-46c9-85ef-a71db91f2c6d",
+      "creator": "2AwesomeWork",
+      "format": "MHPKG, Epic skeleton",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "License selection and purchase flow",
+      "fit": "26,839 vertices at LOD0. Verify rise, crotch ease, break and coat clearance."
+    },
+    "boots": {
+      "title": "MetaHuman Chelsea Boots",
+      "url": "https://www.fab.com/listings/b910abee-3189-4396-9bd2-d8ce57b7bb88",
+      "creator": "Epic Games",
+      "format": "Parametric MetaHuman Wardrobe Item",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "fab",
+      "access": "Listing viewed, download control only",
+      "fit": "Four body LODs and tint controls. Strongest free lead. Check sole profile, ankle clearance and body sizing on Daniel."
+    },
+    "bag": {
+      "title": "Adventurer Leather Satchel Bag",
+      "url": "https://www.fab.com/listings/1a42e62f-e2c5-4f9f-9354-2c96aa0fc6bd",
+      "creator": "ArTRazZeR",
+      "format": "FBX, one 4K PBR material",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed only, direct open failed. Indexed purchase flow.",
+      "fit": "Flap and strap, excess map and side pockets. 198848 / 99410 / 49704 triangles across LODs. Heavy even at lowest detail."
+    },
+    "woolBrown": {
+      "title": "Fabric Clothes Wool Plain Weave Brown",
+      "url": "https://www.fab.com/listings/100cc139-f92f-4068-a369-0576899a480d",
+      "creator": "Quixel Megascans",
+      "format": "Texture set, glTF",
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Brown plain weave found through the shirt query. No cut or thickness."
+    },
+    "cotton": {
+      "title": "Fabric Clothes Cotton Twill Weave Dark Gray",
+      "url": "https://www.fab.com/listings/0d239be9-d45d-41c9-947c-831dca389d36",
+      "creator": "Quixel Megascans",
+      "format": "Texture set, glTF",
+      "scale_m": [
+        0.25,
+        0.25
+      ],
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Dark grey cotton twill, 32768 px/m. Too dark for the visible white collar."
+    },
+    "discard": {
+      "title": "Urban Trash Pant Dirty Fabric Old",
+      "url": "https://www.fab.com/listings/f85e3c42-1240-4082-91fb-240e80d43278",
+      "creator": "Quixel Megascans",
+      "format": "Closed prop mesh",
+      "scale_m": [
+        0.45,
+        0.64,
+        0.08
+      ],
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Crumpled discarded trousers have no wearable topology."
+    },
+    "black": {
+      "title": "Fabric Generic Leather Full Grain Black",
+      "url": "https://www.fab.com/listings/0cfea1ee-8807-4a99-a08a-01cb11088e2c",
+      "creator": "Quixel Megascans",
+      "format": "Texture set, glTF",
+      "scale_m": [
+        0.25,
+        0.25
+      ],
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Black full-grain leather, 32768 px/m. Candidate upper material only."
+    },
+    "pack": {
+      "title": "Urban Camping Gear Bag Leather Worn",
+      "url": "https://www.fab.com/listings/342b2bf5-f027-414c-b9f9-adceeff971ed",
+      "creator": "Quixel Megascans",
+      "format": "Closed prop mesh",
+      "scale_m": [
+        0.43,
+        0.48,
+        0.38
+      ],
+      "costUSD": null,
+      "rights": "fab",
+      "access": "Indexed listing only",
+      "fit": "Bulky camping baggage. Excess depth at hip would conflict with arm swing."
+    },
+    "cloth": {
+      "title": "Poly Wool Herringbone Texture",
+      "url": "https://polyhaven.com/a/poly_wool_herringbone",
+      "creator": "colormass (photography), Rico Cilliers (processing)",
+      "format": "Up to 8K PBR, DX and GL normals",
+      "scale_m": [
+        0.27008,
+        0.2757
+      ],
+      "costUSD": 0,
+      "rights": "polyhaven",
+      "access": "Listing and public texture metadata viewed",
+      "fit": "Grey herringbone texture with appropriate weave. Modern polyester blend limits historic fidelity. Dimensions from public texture metadata."
+    },
+    "sun": {
+      "title": "Fishermans Hat Model",
+      "url": "https://polyhaven.com/a/fishermans_hat",
+      "creator": "Poly Haven",
+      "format": "4K textured model",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "polyhaven",
+      "access": "Indexed listing only",
+      "fit": "Canvas, eyelets and a wide brim cannot stand in for stiff felt."
+    },
+    "rubber": {
+      "title": "Rubber Boots Model",
+      "url": "https://polyhaven.com/a/rubber_boots",
+      "creator": "Poly Haven",
+      "format": "Blend, glTF, USD, FBX, 8K",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "polyhaven",
+      "access": "Indexed listing only",
+      "fit": "Branded rubber wellies with heavy tread. Reject shaft and sole."
+    },
+    "wool": {
+      "title": "Fabric 019",
+      "url": "https://ambientcg.com/view?id=Fabric019",
+      "creator": "ambientCG",
+      "format": "2K JPG PBR, procedural",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Listing and public metadata viewed",
+      "fit": "White woven wool. Would need charcoal tint and scale validation."
+    },
+    "felt": {
+      "title": "Fabric 034",
+      "url": "https://ambientcg.com/view?id=Fabric034",
+      "creator": "ambientCG",
+      "format": "2K JPG PBR, approximated",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Listing and public metadata viewed",
+      "fit": "Grey felt texture could support a darkened crown. No crown mesh."
+    },
+    "polyester": {
+      "title": "Fabric 048",
+      "url": "https://ambientcg.com/view?id=Fabric048",
+      "creator": "ambientCG",
+      "format": "Procedural fabric texture",
+      "scale_m": [
+        0.4,
+        0.4
+      ],
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Indexed listing only",
+      "fit": "White polyester vest material. Wrong fibre for a Victorian waistcoat."
+    },
+    "white": {
+      "title": "Fabric 001",
+      "url": "https://ambientcg.com/view?id=fabric001",
+      "creator": "ambientCG",
+      "format": "2K JPG PBR, approximated",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Indexed and confirmed by public metadata",
+      "fit": "Old white cloth. Check weave and wear against clean stiff collar."
+    },
+    "smooth": {
+      "title": "Fabric 036",
+      "url": "https://ambientcg.com/view?id=Fabric036",
+      "creator": "ambientCG",
+      "format": "Woven texture",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Indexed listing only",
+      "fit": "Smooth weave without evidence of wool, pattern pieces or drape."
+    },
+    "suede": {
+      "title": "Leather 039",
+      "url": "https://ambientcg.com/view?id=Leather039",
+      "creator": "ambientCG",
+      "format": "Suede material",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Indexed listing only",
+      "fit": "Pale rough nap lacks polished black calf response."
+    },
+    "leather": {
+      "title": "Leather 034 B",
+      "url": "https://ambientcg.com/view?id=Leather034B",
+      "creator": "ambientCG",
+      "format": "2K JPG PBR, procedural",
+      "scale_m": [
+        0.3,
+        0.3
+      ],
+      "costUSD": 0,
+      "rights": "ambientCG",
+      "access": "Listing and public metadata viewed",
+      "fit": "Brown stitched leather. Match seam lines to flap geometry before use."
+    },
+    "male": {
+      "title": "Male Base Mesh - Rigged metahuman UE5",
+      "url": "https://sketchfab.com/3d-models/male-base-mesh-rigged-metahuman-ue5-aa64da462bfe40dfa24d48a668bd64e0",
+      "creator": "POLYTRICITY",
+      "format": "Combined rigged mesh",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "by",
+      "access": "Indexed only, direct open failed",
+      "fit": "108.8k triangles. Missing face rig and textures disqualify this base."
+    },
+    "hair": {
+      "title": "Hair Cards_FBX",
+      "url": "https://sketchfab.com/3d-models/hair-cards-fbx-ad1ac6f162ff43a3ae175982bf770c3e",
+      "creator": "POLYTRICITY",
+      "format": "FBX, 4K texture",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "unknown",
+      "access": "Indexed only, direct open failed",
+      "fit": "Eleven loose cards require assembly and binding. No finished groom."
+    },
+    "dress": {
+      "title": "Dress coat (1895) - a digital reconstruction",
+      "url": "https://sketchfab.com/3d-models/dress-coat-1895-a-digital-reconstruction-0592e1dda0fd4e469fe7fad3352df335",
+      "creator": "Aleksei Moskvin",
+      "format": "Digital reconstruction",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "ncnd",
+      "access": "Indexed only, JavaScript required",
+      "fit": "523k triangles. An 1895 evening tailcoat has a different back and front opening."
+    },
+    "bowler": {
+      "title": "Bowler Hat",
+      "url": "https://sketchfab.com/3d-models/bowler-hat-3c3f5bfb98284924a70cf410ab532bc9",
+      "creator": "Joycestick",
+      "format": null,
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "by",
+      "access": "Indexed only, JavaScript required",
+      "fit": "2k triangles. Plausible silhouette lead. Surface detail, crown fit and brim thickness unknown."
+    },
+    "georgian": {
+      "title": "Suit coat, waistcoat and breeches",
+      "url": "https://sketchfab.com/3d-models/suit-coat-waistcoat-and-breeches-454d69bb97994fba9be16ebc3f27a740",
+      "creator": "Royal Albert Memorial Museum and Art Gallery, University of Exeter Digital Humanities Lab",
+      "format": "Photogrammetry",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "unknown",
+      "access": "Indexed listing only",
+      "fit": "500k triangles. Georgian silk suit with breeches. Description claims CC0 but label says Free Standard. Exclude."
+    },
+    "outfit": {
+      "title": "Victorian Outfit",
+      "url": "https://sketchfab.com/3d-models/victorian-outfit-6cbbe64f31d149cebc9d9d99658fca03",
+      "creator": "Vasian-Digital3D",
+      "format": "Character Creator rig",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "by",
+      "access": "Indexed listing only",
+      "fit": "247.3k triangles. Component list unverified. No guarantee of separate collar, waistcoat or trousers, or MetaHuman weights."
+    },
+    "worn": {
+      "title": "Worn Victorian gentleman's suit",
+      "url": "https://sketchfab.com/3d-models/worn-victorian-gentlemans-suit-396e5095c162406b9c23d00ab152298c",
+      "creator": "Tijerín Art Studio",
+      "format": null,
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "unknown",
+      "access": "Indexed listing only",
+      "fit": "50.8k triangles, worn suit. Separate trousers and access unverified."
+    },
+    "shoes": {
+      "title": "Leather Boots",
+      "url": "https://sketchfab.com/3d-models/leather-boots-01e35903910841fdb2f3c4dc41ff8b74",
+      "creator": "Flenehens",
+      "format": "UV mesh, single 4K material",
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "by",
+      "access": "Indexed only, direct open failed",
+      "fit": "16.7k triangles. Medieval boots predate the required urban ankle cut."
+    },
+    "explorer": {
+      "title": "19th Century Explorer’s Satchel",
+      "url": "https://sketchfab.com/3d-models/19th-century-explorers-satchel-f49c680d61394247b04a59f5b63c9381",
+      "creator": "ARTEL_3D",
+      "format": null,
+      "scale_m": null,
+      "costUSD": null,
+      "rights": "unknown",
+      "access": "Listing viewed, no model download shown",
+      "fit": "500k triangles. Stylized and no download shown."
+    },
+    "old": {
+      "title": "Old leather bag",
+      "url": "https://sketchfab.com/3d-models/old-leather-bag-45fccda8e74a4127b6a5c660dd1a86dd",
+      "creator": "irs1182",
+      "format": null,
+      "scale_m": null,
+      "costUSD": 0,
+      "rights": "by",
+      "access": "Indexed only, direct open failed",
+      "fit": "4.8k triangles. Vintage bag. Strap, inner gussets, buckle and scale unknown."
+    }
+  },
+  "metadata": [
+    "https://api.polyhaven.com/assets?t=textures",
+    "https://ambientcg.com/api/v2/full_json?id=Fabric019,Fabric034,Leather034B,Fabric001&include=downloadData,physicalSize,creationMethod,license"
+  ]
+}

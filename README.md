@@ -1,12 +1,18 @@
 # Detective City
 
+## DC-026 · Clockmaker Street in the rain
+
+The [street comparison](tools/DC026/README.md) uses the warmed DC025 view and [C](docs/Edinburgh/C.png) to judge the same 10 × 15 m neighborhood at player height. The approved pass focuses on stonework, the view through the arch, drainage, shop lighting and weather. DC025 remains the verified movement baseline while the isolated build is tested.
+
+The verified launch target is now [ClockSutherlandPassage](tools/DC026/Art/README.md). The corrected street leaves the workshop floor clear and passes the two-way route test. Material review is still open. Next, inspect the wet road and shadows in motion before expanding the neighborhood.
+
 ## DC-025 · Walk into Andrew Sutherland’s workshop
 
 Hold either Shift key with W, W+A or W+D to run. Release Shift to walk. The native controller test measured 3.20 m/s running and 1.42 m/s walking forward. A simulated 180° mouse reversal preserved the braking direction. Camera recovery after the cart was smoother on the recorded route. The owner prioritizes visual review against C before further investigation mechanics.
 
 The [1890 neighborhood preview](tools/DC025/Art/README.md) connects the street and workshop through an open doorway in one Unreal level. Walk uphill, turn right before the horse and enter. Turn left inside, then face the window to inspect the watch between the stools with F. Press F again and walk back outside. R recenters the camera in place. Tab has no action.
 
-The [controller test](tools/DC025/Movement/README.md) recorded 2,068 samples over 34.92 m on Shadow. Muir stopped against each jamb, crossed the threshold in both directions and stayed visible through the folded doors. The test covered straight crossings. Oblique views, foot contact and full visual parity with C remain open. The next proposed milestone is DC-026 movement, camera and investigation interaction refinement.
+The [controller test](tools/DC025/Movement/README.md) recorded 2,068 samples over 34.92 m on Shadow. Muir stopped against each jamb, crossed the threshold in both directions and stayed visible through the folded doors. The test covered straight crossings. Oblique views, foot contact and full visual parity with C remain open.
 
 **1890 controls.** WASD moves relative to the camera. A and D turn Muir's body into the walk while the camera stays independent. Use the mouse to look around and + or − to adjust sensitivity. The simulated controls test on Shadow verified camera response, body movement, rapid reversals and reset behavior.
 

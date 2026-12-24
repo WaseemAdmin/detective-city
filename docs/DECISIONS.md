@@ -2,6 +2,8 @@
 
 ## Recorded decisions
 
+On 24 December 2026 the owner approved [DC-026](../tools/DC026/README.md) at `c2fb003` for a visual comparison of the existing 1890 street. This supersedes the earlier proposal to expand interaction in this milestone. The warmed DC025 view shows a flat facade blocking the lane, repetitive paving and a dark shop threshold. Keep the 10 × 15 m route and matched camera fixed so changes to depth, drainage and light can be judged during play. Preserve DC025 and limit the isolated build to one integration and one correction for demonstrated defects. Further work needs a separate decision.
+
 On 24 December 2026 the owner approved DC-025 on the isolated DC-024 baseline at `077cd61`. Preserve the existing adult controls and connect the workshop physically to the 1890 street. The preview uses a permanently open entrance for testing the route. Story-specific locks and the 1880 cinematic remain separate. See [the passage test](../tools/DC025/Movement/README.md).
 
 | Date | Decision | Rationale |

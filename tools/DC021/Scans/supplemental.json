@@ -1,0 +1,225 @@
+{
+  "scope": "DC021 supplemental candidates. No engine import or rendered use asserted. Keep all source files local. See scans.json for the paving and timber handoff.",
+  "ambientCG": {
+    "id": "Bricks096",
+    "source": "https://ambientcg.com/view?id=Bricks096",
+    "creator": "ambientCG (individual photographer not identified on listing)",
+    "license": "CC0 1.0",
+    "license_url": "https://docs.ambientcg.com/license/",
+    "attribution": "Optional",
+    "technique": "Surface photogrammetry. The public API identifies photogrammetric displacement.",
+    "metadata": "https://ambientcg.com/api/v2/full_json?id=Bricks096&include=downloadData,physicalSize,creationMethod,license",
+    "tile_m": null,
+    "scale_note": "The API lists zero physical dimensions. Preserve the 2:1 image aspect ratio. Four visible courses would span a 2.4 by 1.2 m tile at an assumed 30 cm per course. This estimate is not a measured scale.",
+    "download": "https://ambientcg.com/get?file=Bricks096_2K-JPG.zip",
+    "access": "Public, no sign-in or acceptance prompt. Read ZIP in memory and saved only three JPGs to the local asset directory.",
+    "size_px": [
+      2048,
+      1024
+    ],
+    "normal_y": "DX",
+    "srgb": {
+      "color": true,
+      "normal": false,
+      "roughness": false
+    },
+    "sha256": {
+      "color": "b8cdb79f02e176da7979251f9ec57309bf510edf75fb4c5d9fc46ccf789f65c9",
+      "normal": "61535be552c9b11da6d265fb44e6dcb3a7fbc819464d09583efe72475add5502",
+      "roughness": "e98358c514ccf7a61d0c930e0ac1c1a886e8b056dd858433e8ffd290c2251452"
+    },
+    "use": "Downloaded candidate. Uneven lichen and mortar for a rough wall. Prefer the owner-supplied wall when measured dimensions are needed.",
+    "color": "D:/Hackathon/Assets/DC021/Bricks096_2K-JPG_Color.jpg",
+    "normal": "D:/Hackathon/Assets/DC021/Bricks096_2K-JPG_NormalDX.jpg",
+    "roughness": "D:/Hackathon/Assets/DC021/Bricks096_2K-JPG_Roughness.jpg"
+  },
+  "sketchfab": [
+    {
+      "id": "434aef09ddf242dc89680ed4927dcf3c",
+      "source": "https://sketchfab.com/3d-models/barrel-434aef09ddf242dc89680ed4927dcf3c",
+      "creator": "pixel008",
+      "license": "CC Attribution (CC BY), version not visible in indexed listing",
+      "attribution": "Required if used. Credit pixel008 and Barrel with source, applicable license link and modifications. Verify version first.",
+      "technique": "Creator describes a raw scan and tags photogrammetry.",
+      "scale_m": null,
+      "access": "Indexed official page offers a download. Live page requested JavaScript verification. No sign-in or download attempted beyond viewing the listing.",
+      "use": "Candidate only. 37.1k triangles. The opening and unknown scale make this a poor substitute for the existing closed barrel."
+    },
+    {
+      "id": "f5f6785f33234709bc297ee27725d5d0",
+      "source": "https://sketchfab.com/3d-models/pocket-watch-f5f6785f33234709bc297ee27725d5d0",
+      "creator": "Virtual Museums of Małopolska",
+      "object": "Early 19th-century Paris pocket watch attributed to Jean-Antoine Lépine, Jagiellonian University Museum Collegium Maius, 1726 / 1439/V",
+      "license": "CC0 Public Domain per indexed official listing",
+      "attribution": "Optional. Credit the digitising museum and link the object record if used.",
+      "technique": "Digitisation method unspecified. No claim of photogrammetry.",
+      "scale_m": null,
+      "access": "Indexed listing offers download. Live listing unavailable to the research tool. No file acquired.",
+      "use": "Candidate only. Historically suitable for a display, but 300.6k triangles and unverified dimensions favour the fitted clock."
+    }
+  ],
+  "fab": {
+    "publisher": "Quixel Megascans",
+    "access": "Owner supplied both private packages and confirmed accepting the Fab EULA. Public pages show Free. The public license field did not specify a tier. No independent account verification or change.",
+    "license_url": "https://www.fab.com/eula",
+    "attribution": "Fab Standard summary does not require credit. Keep package contents private. No CC0 claim.",
+    "location": "Owner's local Downloads directory. No extraction for this inventory.",
+    "channels": {
+      "B": "Base color, sRGB",
+      "N": "Tangent-space GL +Y, linear. For direct Unreal PNG import invert green once. Check any importer conversion before flipping.",
+      "ORM": "Linear R occlusion, G roughness, B metallic",
+      "H": "Linear height. No displacement recommended on contact surfaces."
+    },
+    "orientation_test": "Normalized dot products of N red/green minus 127.5 with H central differences toward image right/down, step 3 pixels. Opposite signs support GL +Y. glTF assigns N to normalTexture.",
+    "assets": [
+      {
+        "id": "vmiibjkn",
+        "listing": "4243507b-2396-4363-b618-d9473c242779",
+        "source": "https://www.fab.com/listings/4243507b-2396-4363-b618-d9473c242779",
+        "name": "Stone Wall",
+        "tile_m": [
+          2.5,
+          2.5
+        ],
+        "technique": "Quixel material scan. Specific capture process not stated.",
+        "listed_px_per_m": 3277,
+        "package_px_per_m": 1638.4,
+        "package": "stone_wall_vmiibjkn_4k_ue_high.zip",
+        "sha256": "55f4dd9ad885307e36dffc3715868753f6ce9876fb41013f4303d2023315f863",
+        "inventory": [
+          {
+            "file": "vmiibjkn_tier_1.gltf",
+            "bytes": 3565
+          },
+          {
+            "file": "vmiibjkn_tier_1.bin",
+            "bytes": 92
+          },
+          {
+            "file": "Textures/T_vmiibjkn_4K_H.png",
+            "bytes": 8814956,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "ef92b84e20af3d7a9fb6fb4990e93235ef6e0ef31a875a7e9b7368611b31415d"
+          },
+          {
+            "file": "Textures/T_vmiibjkn_4K_N.png",
+            "bytes": 42280707,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "aabfe6656a28fba05a9d55bdbd8863003729c7565ac9759e979a8ca6cbb70f65"
+          },
+          {
+            "file": "Textures/T_vmiibjkn_4K_ORM.png",
+            "bytes": 25136442,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "298aa732d7e9ac1c4e3b53d91162d67a93a8c35c6ba26adb55b56c4f97b7170b"
+          },
+          {
+            "file": "Textures/T_vmiibjkn_4K_B.png",
+            "bytes": 45714528,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "0de263f22b33206c209300b9c97c27a03a9dcd0b371fbd06366fffa8b3b15748"
+          },
+          {
+            "file": "vmiibjkn.json",
+            "bytes": 13312
+          }
+        ],
+        "normal_gradient_test": [
+          -0.7064,
+          0.7098
+        ],
+        "use": "Candidate for a weathered retaining wall. Restrict to a continuous face inside bounds. Avoid doubling geometric mortar."
+      },
+      {
+        "id": "tbjjai0s",
+        "listing": "9cd1d969-e039-4f26-81bb-6314980d5476",
+        "source": "https://www.fab.com/listings/9cd1d969-e039-4f26-81bb-6314980d5476",
+        "name": "Cobblestone",
+        "tile_m": [
+          1,
+          1
+        ],
+        "technique": "Quixel material scan. Specific capture process not stated.",
+        "listed_px_per_m": 8192,
+        "package_px_per_m": 4096,
+        "package": "cobblestone_tbjjai0s_4k_ue_high.zip",
+        "sha256": "a79ce4090a89c630700dabe8c351ff6945bd63cfba68d53f12598cc2ed5d0779",
+        "inventory": [
+          {
+            "file": "tbjjai0s_tier_1.gltf",
+            "bytes": 3565
+          },
+          {
+            "file": "tbjjai0s_tier_1.bin",
+            "bytes": 92
+          },
+          {
+            "file": "Textures/T_tbjjai0s_4K_ORM.png",
+            "bytes": 25155627,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "523ac7f437ff659ef5f4e63b497388b301daa71f651811bce2edc609955e7fd2"
+          },
+          {
+            "file": "Textures/T_tbjjai0s_4K_N.png",
+            "bytes": 31930004,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "27d9c8becc7c509a95b07d853a4e2a8a70177028c29408bf6af6200fa9ca2212"
+          },
+          {
+            "file": "Textures/T_tbjjai0s_4K_H.png",
+            "bytes": 10066455,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "4cd1c660ae030a8844a62ed104e5a77b33d17d7ee9bd004fbb49e781b19a9d58"
+          },
+          {
+            "file": "Textures/T_tbjjai0s_4K_B.png",
+            "bytes": 28718340,
+            "size_px": [
+              4096,
+              4096
+            ],
+            "format": "RGB8 PNG",
+            "sha256": "0c2672a93529118ad1b4949c1a0af9f6ef372a34055437e592d9e112efd2b9ad"
+          },
+          {
+            "file": "tbjjai0s.json",
+            "bytes": 13325
+          }
+        ],
+        "normal_gradient_test": [
+          -0.7738,
+          0.781
+        ],
+        "use": "Candidate only. Frequent repeats and extra joints on modeled setts. Existing 2.5 m paving is preferable."
+      }
+    ]
+  }
+}

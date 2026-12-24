@@ -15,6 +15,7 @@
 | 24 Dec 2026 | Build [DC-018 Bell Close](Edinburgh/DC018/README.md) as a separate Unreal 5.9 level using an original Blender bridge. Preserve Rainy Close and the 1080p route. | The owner chose [Old Town Alleys](Edinburgh/C.png) as the target for the arch, side stair and bell silhouette. Use local lighting and material changes and check the existing renderer for visible benefits and cost. |
 | 24 Dec 2026 | Make one [DC-019 Gaslight Close](Edinburgh/DC019/README.md) environment pass on the same street. Keep Bell Close intact and reuse the camera route. | Matching the framing isolates the changes to puddles, reflected gaslight, masonry, smoke and the watchmaker’s display. The owner reserved the live launch for Desktop. |
 | 24 Dec 2026 | Stage [DC-020 Watch Close](Edinburgh/DC020/README.md) as a separate street-level view, preserving Gaslight Close and its 11-second route. | Moving closer lets Daniel, the delivery and the watch window frame the arch as in reference C. Keeping the original map preserves the comparison and the clue close-ups. |
+| 24 Dec 2026 | Create [DC-021 Clockmaker Court](Edinburgh/DC021/README.md) from Watch Close as a separate editable 10 × 15 m study. Keep the hero camera fixed and store source scans locally. | The matched view makes changes to the paving and shopfront easier to judge. Separate elements let artists adjust the lantern, display and joinery independently. |
 
 ## Decisions for later phases
 

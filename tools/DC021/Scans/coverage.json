@@ -1,0 +1,370 @@
+{
+  "scope": "DC021. Seven asset families, five sources. Each cell records the bounded official-site check. A miss means no qualifying hit in this search. Only acquisition records establish local availability. For actual engine use consult the Art run log.",
+  "evidence": [
+    "scans.json",
+    "supplemental.json"
+  ],
+  "licenses": {
+    "fab": "https://www.fab.com/eula",
+    "ambientCG": "https://docs.ambientcg.com/license/",
+    "polyhaven": "https://polyhaven.com/license"
+  },
+  "coverage": {
+    "road": {
+      "fab": {
+        "status": "miss",
+        "query": "site:fab.com/listings -quixel -megascans cobblestone pavement setts free",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+      },
+      "quixel": {
+        "status": "local",
+        "asset": "Cobblestone",
+        "url": "https://www.fab.com/listings/9cd1d969-e039-4f26-81bb-6314980d5476",
+        "access": "Owner-supplied private ZIP, inspected in memory",
+        "license": "Fab EULA accepted by owner. No standalone redistribution.",
+        "note": "Candidate only. Frequent repeats and extra joints on modeled setts. Existing 2.5 m paving is preferable.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "local",
+        "asset": "cobblestone_pavement",
+        "url": "https://polyhaven.com/a/cobblestone_pavement",
+        "access": "Verified local JPGs",
+        "license": "CC0, credit optional",
+        "note": "Weathered paving with narrow joints. DC016 used cobblestone_floor_02 at 2K with a project tile of 2.4 m. This distinct source has a measured 2.5 m tile. Apply wetness separately.",
+        "publisher": "Poly Haven"
+      },
+      "ambientCG": {
+        "status": "candidate",
+        "query": "site:ambientcg.com/view cobblestone pavement setts",
+        "asset": "Paving Stones 151",
+        "url": "https://ambientcg.com/view?id=PavingStones151",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Surface photogrammetry. Alternative to the 2.5 m Poly Haven set.",
+        "publisher": "ambientCG"
+      },
+      "sketchfab": {
+        "status": "candidate",
+        "query": "site:sketchfab.com/3d-models cobblestone pavement setts scan photogrammetry",
+        "asset": "Granite parkway paving",
+        "url": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69",
+        "access": "Free listing, no acquisition",
+        "license": "CC BY, attribution required. Verify version before use.",
+        "note": "Photogrammetric modern grass-grid pavement, poor period fit.",
+        "publisher": "333DDD"
+      }
+    },
+    "wall": {
+      "fab": {
+        "status": "blocked",
+        "query": "site:fab.com/listings -quixel -megascans old stone wall bricks free",
+        "asset": "Undone brick wall",
+        "url": "https://www.fab.com/listings/4c91ccce-946c-4f42-acc3-6da3443681a5",
+        "access": "Linked from the Sketchfab creator. Fab listing inaccessible.",
+        "license": null,
+        "note": "Entitlement and Fab publisher unverified."
+      },
+      "quixel": {
+        "status": "local",
+        "asset": "Stone Wall",
+        "url": "https://www.fab.com/listings/4243507b-2396-4363-b618-d9473c242779",
+        "access": "Owner-supplied private ZIP, inspected in memory",
+        "license": "Fab EULA accepted by owner. No standalone redistribution.",
+        "note": "Candidate for a weathered retaining wall. Restrict to a continuous face inside bounds. Avoid doubling geometric mortar.",
+        "publisher": "Quixel Megascans"
+      },
+      "ambientCG": {
+        "status": "local",
+        "asset": "Bricks096",
+        "url": "https://ambientcg.com/view?id=Bricks096",
+        "access": "Verified local JPGs",
+        "license": "CC0, credit optional",
+        "note": "Downloaded candidate. Uneven lichen and mortar for a rough wall. Prefer the owner-supplied wall when measured dimensions are needed.",
+        "publisher": "ambientCG"
+      },
+      "polyhaven": {
+        "status": "candidate",
+        "query": "site:polyhaven.com/a/ old stone wall bricks",
+        "asset": "Old Stone Wall 03 Texture",
+        "url": "https://polyhaven.com/uk/a/old_stone_wall_03",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Pitted beige blocks, lighter than the desired wet stone.",
+        "publisher": "Poly Haven"
+      },
+      "sketchfab": {
+        "status": "candidate",
+        "query": "site:sketchfab.com/3d-models old stone wall bricks scan photogrammetry",
+        "asset": "Undone brick wall",
+        "url": "https://sketchfab.com/3d-models/undone-brick-wall-8f03ab0869e64d618a05b478ff0ec243",
+        "access": "No direct Sketchfab download verified",
+        "license": "Not shown",
+        "note": "Rough unfinished brickwork. Fab link blocked.",
+        "publisher": "matousekfoto"
+      }
+    },
+    "timber": {
+      "fab": {
+        "status": "miss",
+        "query": "site:fab.com/listings -quixel -megascans weathered wood planks free",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+      },
+      "quixel": {
+        "status": "candidate",
+        "query": "site:fab.com/listings \"Quixel Megascans\" weathered wood planks",
+        "asset": "Wooden Planks",
+        "url": "https://www.fab.com/listings/3b30abfe-7cd3-40bf-b721-f377c06c83c9",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "1 m square tile repeats twice as often as selected timber.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "local",
+        "asset": "weathered_planks",
+        "url": "https://polyhaven.com/a/weathered_planks",
+        "access": "Verified local JPGs",
+        "license": "CC0, credit optional",
+        "note": "Worn dark wood for exposed boards, distinct from existing weathered_peeling_timber, weathered_brown_planks and Wood080. Align grain to the length of the joinery and keep plank seams off narrow mouldings.",
+        "publisher": "Poly Haven"
+      },
+      "ambientCG": {
+        "status": "candidate",
+        "query": "site:ambientcg.com/view weathered wood planks",
+        "asset": "Planks 010",
+        "url": "https://ambientcg.com/view?id=Planks010",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Rough painted boards. Keep the existing grain-aligned wood.",
+        "publisher": "ambientCG"
+      },
+      "sketchfab": {
+        "status": "candidate",
+        "query": "site:sketchfab.com/3d-models weathered wood planks scan photogrammetry",
+        "asset": "Wood plank rotten",
+        "url": "https://sketchfab.com/3d-models/wood-plank-rotten-2789f8f420f243a9a3e41e9f7f1933ee",
+        "access": "Free listing, no acquisition",
+        "license": "Free Standard, NoAI. No use authorised here.",
+        "note": "Phone scan of rotten wood, unsuitable for fitted display timber.",
+        "publisher": "Jordan Whincup"
+      }
+    },
+    "joinery": {
+      "fab": {
+        "status": "miss",
+        "query": "site:fab.com/listings -quixel -megascans old wooden window frame glass free",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+      },
+      "quixel": {
+        "status": "candidate",
+        "asset": "Old Wooden Window",
+        "url": "https://www.fab.com/listings/7456cb85-e79a-4f3c-8bb1-c1443f5723fc",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "Open mesh, 1.72 m wide compared with 1.175 m shop bays.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "miss",
+        "query": "site:polyhaven.com/a/ old wooden window frame glass",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Window search returned wood and lanterns, no suitable fitted casement or glass."
+      },
+      "ambientCG": {
+        "status": "candidate",
+        "query": "site:ambientcg.com/view old wooden window frame glass",
+        "asset": "Facade 010",
+        "url": "https://ambientcg.com/view?id=Facade010",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Night facade material only. No independent glazing or joinery.",
+        "publisher": "ambientCG"
+      },
+      "sketchfab": {
+        "status": "candidate",
+        "query": "site:sketchfab.com/3d-models old wooden window frame glass scan photogrammetry",
+        "asset": "OLD PAINTED WOODEN WINDOWS",
+        "url": "https://sketchfab.com/3d-models/old-painted-wooden-windows-c60a6fe181e1482d96f9412a20c4a390",
+        "access": "Free listing, no acquisition",
+        "license": "CC BY, attribution required. Verify version before use.",
+        "note": "Photo-based Maya model with chipped paint. No verified scan.",
+        "publisher": "Colin.Greenall"
+      }
+    },
+    "watch": {
+      "fab": {
+        "status": "candidate",
+        "query": "site:fab.com/listings -quixel -megascans pocket watch or mantel clock free",
+        "asset": "Pocket Watch",
+        "url": "https://www.fab.com/listings/77bc8f3f-4fe6-4b9d-b472-fe52f489385b",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "Cracked glass could suggest damage to stock.",
+        "publisher": "Smoggybeard"
+      },
+      "quixel": {
+        "status": "candidate",
+        "query": "site:fab.com/listings \"Quixel Megascans\" pocket watch or mantel clock",
+        "asset": "Historic Mansion Decorative Clock Mixed Old",
+        "url": "https://www.fab.com/listings/9e3c20e3-ff5e-4904-945a-fec86c4c271f",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "2.08 m tall mansion clock is unsuitable for the shelf.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "candidate",
+        "query": "site:polyhaven.com/a/ pocket watch or mantel clock",
+        "asset": "Pocket Watch Model",
+        "url": "https://polyhaven.com/a/pocket_watch",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "0.1 m tall, 16k triangles, compact display candidate.",
+        "publisher": "PierreB3D via Poly Haven"
+      },
+      "ambientCG": {
+        "status": "miss",
+        "query": "site:ambientcg.com/view pocket watch or mantel clock",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "No display clock or pocket watch in results."
+      },
+      "sketchfab": {
+        "status": "blocked",
+        "asset": "Pocket watch",
+        "url": "https://sketchfab.com/3d-models/pocket-watch-f5f6785f33234709bc297ee27725d5d0",
+        "access": "Indexed listing offers download. Live listing unavailable to the research tool. No file acquired.",
+        "license": "CC0 Public Domain per indexed official listing",
+        "note": "Candidate only. Historically suitable for a display, but 300.6k triangles and unverified dimensions favour the fitted clock.",
+        "publisher": "Virtual Museums of Małopolska"
+      }
+    },
+    "hardware": {
+      "fab": {
+        "status": "miss",
+        "query": "site:fab.com/listings -quixel -megascans antique brass lantern free",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+      },
+      "quixel": {
+        "status": "candidate",
+        "query": "site:fab.com/listings \"Quixel Megascans\" antique brass lantern",
+        "asset": "Urban Miscellaneous Lantern Wall Metal Old",
+        "url": "https://www.fab.com/listings/d760c233-77a1-4a6f-aa2e-62d66a321e6a",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "45 cm wall fixture. The existing display uses a hanging fixture.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "candidate",
+        "query": "site:polyhaven.com/a/ antique brass lantern",
+        "asset": "Lantern 01 Model",
+        "url": "https://polyhaven.com/a/Lantern_01",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Brass hurricane lantern with glass, different fitting from a suspended gas lamp.",
+        "publisher": "Poly Haven"
+      },
+      "ambientCG": {
+        "status": "candidate",
+        "query": "site:ambientcg.com/view antique brass lantern",
+        "asset": "Metal 013",
+        "url": "https://ambientcg.com/view?id=Metal013",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Eroded bronze finish only, no lantern geometry.",
+        "publisher": "ambientCG"
+      },
+      "sketchfab": {
+        "status": "candidate",
+        "query": "site:sketchfab.com/3d-models antique brass lantern scan photogrammetry",
+        "asset": "Police lantern (Victorian)",
+        "url": "https://sketchfab.com/3d-models/police-lantern-victorian-7466d909ec8c49ea89ab19f09762dcd9",
+        "access": "Free listing, no acquisition",
+        "license": "CC BY, attribution required. Verify version before use.",
+        "note": "Era-appropriate hand lamp modelled in ZBrush, wrong mounting.",
+        "publisher": "Andy Woodhead"
+      }
+    },
+    "barrel": {
+      "fab": {
+        "status": "miss",
+        "query": "site:fab.com/listings -quixel -megascans wood barrel free",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Search surfaced Quixel or unconfirmed publishers despite exclusions. No independent free listing verified."
+      },
+      "quixel": {
+        "status": "candidate",
+        "query": "site:fab.com/listings \"Quixel Megascans\" wood barrel",
+        "asset": "Wooden Barrel",
+        "url": "https://www.fab.com/listings/e0ebc7b5-c4af-49b2-a4c3-10dbb390e6ea",
+        "access": "Listed free, no entitlement verified",
+        "license": "Listing-specific terms unconfirmed",
+        "note": "82 cm high, close to the fitted 78 cm barrel.",
+        "publisher": "Quixel Megascans"
+      },
+      "polyhaven": {
+        "status": "candidate",
+        "query": "site:polyhaven.com/a/ wood barrel",
+        "asset": "Wooden Barrels 01 Model",
+        "url": "https://polyhaven.com/a/wooden_barrels_01",
+        "access": "Free listing, no acquisition",
+        "license": "CC0, credit optional",
+        "note": "Loose staves and weathered barrels, existing street already has cooperage.",
+        "publisher": "Poly Haven"
+      },
+      "ambientCG": {
+        "status": "miss",
+        "query": "site:ambientcg.com/view wood barrel",
+        "asset": null,
+        "url": null,
+        "access": "No qualified candidate",
+        "license": null,
+        "note": "Wood materials surfaced without a matching barrel prop."
+      },
+      "sketchfab": {
+        "status": "blocked",
+        "asset": "Barrel",
+        "url": "https://sketchfab.com/3d-models/barrel-434aef09ddf242dc89680ed4927dcf3c",
+        "access": "Indexed official page offers a download. Live page requested JavaScript verification. No sign-in or download attempted beyond viewing the listing.",
+        "license": "CC Attribution (CC BY), version not visible in indexed listing",
+        "note": "Candidate only. 37.1k triangles. The opening and unknown scale make this a poor substitute for the existing closed barrel.",
+        "publisher": "pixel008"
+      }
+    }
+  },
+  "recommendations": {
+    "road": "Keep physically scaled Poly Haven on modeled courses.",
+    "wall": "Prefer the measured private Quixel wall where a continuous surface fits. Bricks096 has no physical scale in the source.",
+    "timber": "Poly Haven Weathered Planks, with grain aligned to boards.",
+    "joinery": "Retain the fitted glazing and casements.",
+    "watch": "Retain the authored display. PierreB3D is the compact CC0 alternate.",
+    "hardware": "Keep the fitted practical and contact points.",
+    "barrel": "Keep the existing grounded barrel."
+  }
+}

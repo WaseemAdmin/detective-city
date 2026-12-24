@@ -2,9 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Watch Close · Edinburgh 1890 · DC-020
+## Clockmaker Court · Edinburgh 1890 · DC-021
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+Clockmaker Court keeps the Watch Close camera fixed. In the 10 × 15 m court, wet paving catches the shop light, a brass lantern hangs above the display and weathered stone surrounds the upstairs window.
+
+![Clockmaker Court with wet paving, a lit display on the right and the bell visible above the arch](docs/Edinburgh/DC021/Hero.png)
+
+[Open on Shadow](docs/Edinburgh/DC021/README.md#open-the-map) · [Earlier view](docs/Edinburgh/DC020/Hero.png) · [Ground](docs/Edinburgh/DC021/Ground.png) · [Shop](docs/Edinburgh/DC021/Shop.png) · [Masonry](docs/Edinburgh/DC021/Masonry.png) · [Sources](docs/Edinburgh/DC021/README.md#source-selection) · [Graphics settings](docs/Edinburgh/DC021/README.md#unreal-graphics-application-matrix)
+
+**Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 saved and reopened `/Game/ClockmakerCourt` (`6ed0b7475b18`) in D3D12 SM6. Four native 1920 × 1080 views show the matched composition and three inspection angles. The saved materials reference Poly Haven paving and timber and the owner-supplied Quixel Stone Wall. The [evidence notes](docs/Edinburgh/DC021/README.md#verification) identify the remaining seams and lighting limits.
+
+**Next check** — Inspect the seams and lamp brightness during the live preview. The virtual shadow map queue warning remains open. Frame times and memory use need separate measurement.
+
+## Watch Close · Edinburgh 1890 · DC-020
 
 Daniel stands three metres ahead of the camera. Two workers meet at the foot of the stair, and a cart has stopped beside the watchmaker’s window. Through the gap between Daniel and the horse, the street continues under the bridge.
 

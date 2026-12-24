@@ -1,0 +1,119 @@
+{
+  "paving": {
+    "id": "cobblestone_pavement",
+    "tile_m": [
+      2.5,
+      2.5
+    ],
+    "normal_y": "DX",
+    "sha256": {
+      "color": "4e90ddeb2d2a80499917f0833fd6e293127aa051b2223a1f77aafd99032bd175",
+      "normal": "b02567da3247f70750d7516bde0d605c4c08b6fcd62cdbe89dee48361a43b293",
+      "roughness": "1d0013429d4b2bcce454d63131b10ddf3f4c5d802ecb140f516819cc6f8f14b1"
+    },
+    "size_px": [
+      4096,
+      4096
+    ],
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "source": "https://polyhaven.com/a/cobblestone_pavement",
+    "authors": {
+      "Charlotte Baglioni": "All"
+    },
+    "metadata_url": "https://api.polyhaven.com/info/cobblestone_pavement",
+    "file_index": "https://api.polyhaven.com/files/cobblestone_pavement",
+    "download_urls": {
+      "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_pavement/cobblestone_pavement_diff_4k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_pavement/cobblestone_pavement_nor_dx_4k.jpg",
+      "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/cobblestone_pavement/cobblestone_pavement_rough_4k.jpg"
+    },
+    "bytes": {
+      "color": 13517968,
+      "normal": 11771535,
+      "roughness": 4295715
+    },
+    "verified_provider_md5": {
+      "color": "de6e3b0b2e96630b84ffeaac5092eb27",
+      "normal": "a04d012da53858acee69fe92418651b5",
+      "roughness": "73a9ceef97eeed76c44e6aa354e13ca9"
+    },
+    "srgb": {
+      "color": true,
+      "normal": false,
+      "roughness": false
+    },
+    "ue_flip_green_channel": false,
+    "channels": {
+      "color": "RGB diffuse",
+      "normal": "RGB tangent space DirectX (-Y)",
+      "roughness": "R scalar roughness, not packed ARM"
+    },
+    "technique": "Poly Haven confirms photographic capture. Neither the asset page nor the asset record distinguishes photogrammetry from photometric stereo for this asset.",
+    "technique_source": "https://docs.polyhaven.com/en/faq",
+    "status": "Downloaded locally and verified against the provider file index. Engine use unconfirmed.",
+    "comparison": "Weathered paving with narrow joints. DC016 used cobblestone_floor_02 at 2K with a project tile of 2.4 m. This distinct source has a measured 2.5 m tile. Apply wetness separately.",
+    "color": "D:/Hackathon/Assets/DC021/cobblestone_pavement_diff_4k.jpg",
+    "normal": "D:/Hackathon/Assets/DC021/cobblestone_pavement_nor_dx_4k.jpg",
+    "roughness": "D:/Hackathon/Assets/DC021/cobblestone_pavement_rough_4k.jpg"
+  },
+  "timber": {
+    "id": "weathered_planks",
+    "tile_m": [
+      2,
+      2
+    ],
+    "normal_y": "DX",
+    "sha256": {
+      "color": "e270daa7ac5aed9d8c0f55e1bdccb219405ec581d4fabce9eda8785acf5df484",
+      "normal": "ef3c80415a63e4b070eadc129bf81c76aea10528334822e558097d91c891c10a",
+      "roughness": "ba6a0db5c819717792d9727565259c310dd2d55a2a4996258491e8115e581bef"
+    },
+    "size_px": [
+      4096,
+      4096
+    ],
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "source": "https://polyhaven.com/a/weathered_planks",
+    "authors": {
+      "Dimitrios Savva": "Photography",
+      "Dario Barresi": "Processing"
+    },
+    "metadata_url": "https://api.polyhaven.com/info/weathered_planks",
+    "file_index": "https://api.polyhaven.com/files/weathered_planks",
+    "download_urls": {
+      "color": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/weathered_planks/weathered_planks_diff_4k.jpg",
+      "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/weathered_planks/weathered_planks_nor_dx_4k.jpg",
+      "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/weathered_planks/weathered_planks_rough_4k.jpg"
+    },
+    "bytes": {
+      "color": 9162106,
+      "normal": 14757859,
+      "roughness": 3967591
+    },
+    "verified_provider_md5": {
+      "color": "8b6cf9442022646e8d94797afcc808cf",
+      "normal": "d4e46f95926da42e24a11d20e317f039",
+      "roughness": "032672e60078ed9ff92c1abd5211851d"
+    },
+    "srgb": {
+      "color": true,
+      "normal": false,
+      "roughness": false
+    },
+    "ue_flip_green_channel": false,
+    "channels": {
+      "color": "RGB diffuse",
+      "normal": "RGB tangent space DirectX (-Y)",
+      "roughness": "R scalar roughness, not packed ARM"
+    },
+    "technique": "Poly Haven confirms photographic capture. Neither the asset page nor the asset record distinguishes photogrammetry from photometric stereo for this asset.",
+    "technique_source": "https://docs.polyhaven.com/en/faq",
+    "status": "Downloaded locally and verified against the provider file index. Engine use unconfirmed.",
+    "comparison": "Worn dark wood for exposed boards, distinct from existing weathered_peeling_timber, weathered_brown_planks and Wood080. Align grain to the length of the joinery and keep plank seams off narrow mouldings.",
+    "color": "D:/Hackathon/Assets/DC021/weathered_planks_diff_4k.jpg",
+    "normal": "D:/Hackathon/Assets/DC021/weathered_planks_nor_dx_4k.jpg",
+    "roughness": "D:/Hackathon/Assets/DC021/weathered_planks_rough_4k.jpg"
+  }
+}

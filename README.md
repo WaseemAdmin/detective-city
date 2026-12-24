@@ -2,9 +2,21 @@
 
 Detective City is an original 3D investigation game for Starfield Labs' Ultimate AI Game Hackathon. Explore a neighborhood, inspect evidence, question characters and explain what happened. [Hackathon brief](docs/HACKATHON.md) · [Game design and case spoilers](docs/GAME_DESIGN.md)
 
-## Gaslight Close · Edinburgh 1890 · DC-019
+## Watch Close · Edinburgh 1890 · DC-020
 
 **Unreal Engine 5.9 is the sole engine for new development.** The [engine decision](docs/DECISIONS.md) preserves the existing Unity investigation, street studies and comparison evidence. The playable watch case still uses authored replies. Free-form dialogue remains a future feature.
+
+Daniel stands three metres ahead of the camera. Two workers meet at the foot of the stair, and a cart has stopped beside the watchmaker’s window. Through the gap between Daniel and the horse, the street continues under the bridge.
+
+![Watch Close from behind Daniel, looking uphill across wet paving toward a horse and cart, a lit clock shop and the bell tower](docs/Edinburgh/DC020/Hero.png)
+
+[Open Watch Close on Shadow](docs/Edinburgh/DC020/README.md#open-the-map) · [Earlier viewport frame](docs/Edinburgh/DC020/Preview.png) · [Reference C](docs/Edinburgh/C.png) · [Verification](docs/Edinburgh/DC020/README.md#verification)
+
+**Verified on Shadow, 24 December 2026.** Unreal Engine 5.9 reopened the corrected `/Game/WatchClose` (`22dbf7c6b67b`) in D3D12 SM6. Two 1920 × 1080 captures show clear paving where a default pawn had appeared. This map uses a fixed camera. The original 11-second route remains available in Gaslight Close.
+
+**Next check** — Inspect the right edge of the seal and the left shelving in the live view. A virtual shadow map queue warning remains open. Frame times and memory use need separate measurement.
+
+## Gaslight Close · Edinburgh 1890 · DC-019
 
 Gaslight breaks across the wet stone as the camera approaches the bridge. Smoke rises above the roofline. At the watchmaker’s window, a brass wheel and a small carriage clock sit behind the glass. The route finishes on Daniel’s face.
 

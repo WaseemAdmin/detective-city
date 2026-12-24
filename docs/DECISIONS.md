@@ -14,6 +14,7 @@
 | 24 Dec 2026 | Derive [DC-017 Rainy Close](Edinburgh/DC017/README.md) from the corrected Old Town map. Keep the 11-second camera route and preserve the original level. | The owner requested Clockmaker Street’s composition with the cool, rainy dusk of Old Town Alleys. Matching the camera poses makes it possible to judge the paving, glare and visibility of the seal and face. |
 | 24 Dec 2026 | Build [DC-018 Bell Close](Edinburgh/DC018/README.md) as a separate Unreal 5.9 level using an original Blender bridge. Preserve Rainy Close and the 1080p route. | The owner chose [Old Town Alleys](Edinburgh/C.png) as the target for the arch, side stair and bell silhouette. Use local lighting and material changes and check the existing renderer for visible benefits and cost. |
 | 24 Dec 2026 | Make one [DC-019 Gaslight Close](Edinburgh/DC019/README.md) environment pass on the same street. Keep Bell Close intact and reuse the camera route. | Matching the framing isolates the changes to puddles, reflected gaslight, masonry, smoke and the watchmaker’s display. The owner reserved the live launch for Desktop. |
+| 24 Dec 2026 | Stage [DC-020 Watch Close](Edinburgh/DC020/README.md) as a separate street-level view, preserving Gaslight Close and its 11-second route. | Moving closer lets Daniel, the delivery and the watch window frame the arch as in reference C. Keeping the original map preserves the comparison and the clue close-ups. |
 
 ## Decisions for later phases
 

@@ -12,8 +12,9 @@ Keep `-Muir1890`. Add `-MuirWorkshop` to begin inside. The test flag `-MuirTest`
 
 | Input | Action |
 | --- | --- |
-| W / S | Walk forward or backward. Release to stop. |
-| A / D or mouse | Turn. Mouse also controls pitch. |
+| W / S | Walk forward or backward relative to the camera. Release to stop. |
+| A / D | Step left or right without rotating the camera. |
+| Mouse | Look left, right, up or down. |
 | Tab | Switch between the two areas, resetting position. |
 | R | Reset the current area. |
 | F | Within 185 cm of the watch, toggle the inspection camera. |

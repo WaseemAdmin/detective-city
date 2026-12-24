@@ -10,7 +10,9 @@
 
 void AMuirMode::StartChecks()
 {
-    Output = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("MuirTest"));
+    const FString Folder = bControlsTest ? TEXT("MuirControls-") + FGuid::NewGuid().ToString() : FString(TEXT("MuirTest"));
+    Output = FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/Folder);
+    UE_LOG(LogTemp, Display, TEXT("DC024 output=%s"), *Output);
     IFileManager::Get().MakeDirectory(*Output, true);
     Rows = TEXT("step,elapsed_s,x,y,z,yaw,blocked,foot_l_x,foot_l_y,foot_l_z,pose_s\n");
     UpdateCamera(true);
@@ -64,6 +66,11 @@ void AMuirMode::CheckF(float Dt)
 
 void AMuirMode::CheckRoute(float Dt)
 {
+    if (bControlsTest && Step == 13)
+    {
+        CheckControls(Dt);
+        return;
+    }
     Elapsed += Dt;
     const FVector Foot = Body->GetSocketTransform(TEXT("foot_l"),RTS_Component).GetLocation();
     Rows += FString::Printf(TEXT("%d,%.4f,%.2f,%.2f,%.2f,%.1f,%d,%.3f,%.3f,%.3f,%.4f\n"),
@@ -170,7 +177,7 @@ void AMuirMode::FinishChecks()
     bReady = false;
     const bool bSaved = FFileHelper::SaveStringToFile(Rows, *(Output/TEXT("route.csv")),
         FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
-    const bool bPass = bSaved && bStreetHit && bRoomHit && bTurned && LegExcursion > 10 && StopDrift < .5
+    const bool bPass = bControlsOK && bSaved && bStreetHit && bRoomHit && bTurned && LegExcursion > 10 && StopDrift < .5
         && bClearance && bFarRejected && bOpened && bClosed && bResumed;
     UE_LOG(LogTemp, Display, TEXT("DC024 clearance=%d farRejected=%d opened=%d closed=%d resumed=%d"),
         bClearance, bFarRejected, bOpened, bClosed, bResumed);

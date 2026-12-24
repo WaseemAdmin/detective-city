@@ -27,10 +27,13 @@ private:
     UPROPERTY() TObjectPtr<UAnimSequence> Idle;
     UPROPERTY() TObjectPtr<UAnimSequence> Walk;
     UPROPERTY() TObjectPtr<UAnimSequence> Reverse;
+    UPROPERTY() TObjectPtr<UAnimSequence> Left;
+    UPROPERTY() TObjectPtr<UAnimSequence> Right;
     UPROPERTY() TObjectPtr<UAnimSequence> Current;
 
     FCollisionQueryParams Obstacles;
     FVector Feet = FVector::ZeroVector;
+    FVector LocalDirection = FVector::ZeroVector;
     double Heading = 0, Pitch = 0, MeshOffset = 0, Speed = 0, Phase = 0;
     bool bAdult = false, bIndoor = true, bInspect = false, bBlocked = false;
     bool bTest = false, bReady = false;
@@ -38,7 +41,7 @@ private:
     bool SpawnDetective();
     void Enter(bool bWorkshop);
     void ReadControls(float Dt);
-    void Travel(float Dt, float WalkAxis, float TurnDegrees);
+    void Travel(float Dt, float WalkAxis, float TurnDegrees, float SideAxis = 0);
     void Present(double Distance);
     void UpdateCamera(bool bMatched = false);
     bool Sweep(const FVector& Start, const FVector& End, bool bLens, FHitResult& Hit) const;
@@ -55,6 +58,12 @@ private:
     FVector FirstFoot = FVector::ZeroVector;
     void StartChecks();
     void CheckRoute(float Dt);
+    bool bControlsTest = false, bControlsOK = true;
+    int32 Trial = 0;
+    double TrialTime = 0, StartYaw = 0, StartPitch = 0, Peak = 0;
+    FVector StartFeet = FVector::ZeroVector;
+    FString InputRows;
+    void CheckControls(float Dt);
     void Advance(const TCHAR* Photo = nullptr);
     void FinishChecks();
 };

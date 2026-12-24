@@ -18,7 +18,9 @@ bool AMuirMode::SpawnDetective()
     Idle = Sequence(TEXT("AS_MH_Neutral_Stand_Idle_Loop"));
     Walk = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_F"));
     Reverse = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_B"));
-    if (!Fit || !Idle || !Walk || !Reverse) return false;
+    Left = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_LR"));
+    Right = Sequence(TEXT("AS_MH_Neutral_Walk_Loop_RL"));
+    if (!Fit || !Idle || !Walk || !Reverse || !Left || !Right) return false;
     Detective = GetWorld()->SpawnActor<AActor>(Fit, FVector::ZeroVector, FRotator::ZeroRotator);
     if (!Detective) return false;
     Detective->SetActorEnableCollision(false);
@@ -45,7 +47,12 @@ void AMuirMode::Present(double Distance)
     // Keep the frame-zero sole correction from the two verified DC023 levels.
     const double Lift = bIndoor ? 2.85 : 3.465;
     Detective->SetActorLocationAndRotation(Feet + FVector(0,0,Lift), FRotator(0,Heading+MeshOffset,0));
-    UAnimSequence* Clip = Distance < .001 ? Idle.Get() : Speed < 0 ? Reverse.Get() : Walk.Get();
+    UAnimSequence* Clip = Idle.Get();
+    if (Distance >= .001)
+    {
+        if (LocalDirection.X == 0.) Clip = LocalDirection.Y < 0 ? Left.Get() : Right.Get();
+        else Clip = LocalDirection.X < 0 ? Reverse.Get() : Walk.Get();
+    }
     if (Clip != Current)
     {
         Current = Clip;
@@ -55,6 +62,6 @@ void AMuirMode::Present(double Distance)
     }
     // Travel after the sweep drives gait. A blocked step cannot advance the loop.
     if (Clip != Idle)
-        Phase = FMath::Fmod(Phase + Distance / (Speed < 0 ? 93. : 142.), double(Clip->GetPlayLength()));
+        Phase = FMath::Fmod(Phase + Distance / (Clip == Reverse ? 93. : 142.), double(Clip->GetPlayLength()));
     Body->SetPosition(float(Phase), false);
 }

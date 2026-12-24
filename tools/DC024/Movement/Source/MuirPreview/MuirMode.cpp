@@ -21,7 +21,8 @@ void AMuirMode::BeginPlay()
     Super::BeginPlay();
     const TCHAR* Args = FCommandLine::Get();
     bAdult = FParse::Param(Args, TEXT("Muir1890"));
-    bTest = bAdult && FParse::Param(Args, TEXT("MuirTest"));
+    bControlsTest = bAdult && FParse::Param(Args, TEXT("MuirControlsTest"));
+    bTest = bControlsTest || (bAdult && FParse::Param(Args, TEXT("MuirTest")));
     Player = GetWorld()->GetFirstPlayerController();
     Camera = GetWorld()->SpawnActor<ACameraActor>();
     if (!Player || !Camera || (bAdult && !SpawnDetective()))
@@ -72,6 +73,7 @@ void AMuirMode::Enter(bool bWorkshop)
     Heading = bIndoor ? -90. : 0.;
     Pitch = bAdult ? -6. : -10.;
     Phase = Speed = 0;
+    LocalDirection = FVector::ZeroVector;
     bInspect = bBlocked = false;
     Present(0);
     UpdateCamera();
@@ -87,10 +89,14 @@ void AMuirMode::ReadControls(float Dt)
         bInspect = !bInspect;
     float X = 0, Y = 0;
     Player->GetInputMouseDelta(X,Y);
-    const float Move = float(Player->IsInputKeyDown(EKeys::W)) - float(Player->IsInputKeyDown(EKeys::S));
-    const float Turn = float(Player->IsInputKeyDown(EKeys::D)) - float(Player->IsInputKeyDown(EKeys::A));
+    const bool W = Player->IsInputKeyDown(EKeys::W), S = Player->IsInputKeyDown(EKeys::S);
+    const bool A = Player->IsInputKeyDown(EKeys::A), D = Player->IsInputKeyDown(EKeys::D);
+    const float Forward = float(W) - float(S);
+    const float Side = float(D) - float(A);
+    // Explicit cancellation is immediate. Ordinary key release still brakes.
+    if (bInspect || (Forward == 0 && Side == 0 && (W || A))) Speed = 0;
     if (!bInspect) Pitch = FMath::Clamp(Pitch + .16*Y, -64., 43.);
-    Travel(Dt, bInspect ? 0 : Move, bInspect ? 0 : Turn*104*Dt + X*.16f);
+    Travel(Dt, bInspect ? 0 : Forward, bInspect ? 0 : X*.16f, bInspect ? 0 : Side);
     UpdateCamera();
 }
 
@@ -100,13 +106,17 @@ bool AMuirMode::Sweep(const FVector& Start, const FVector& End, bool bLens, FHit
     return GetWorld()->SweepSingleByChannel(Hit, Start, End, FQuat::Identity, ECC_Pawn, Shape, Obstacles);
 }
 
-void AMuirMode::Travel(float Dt, float WalkAxis, float TurnDegrees)
+void AMuirMode::Travel(float Dt, float WalkAxis, float TurnDegrees, float SideAxis)
 {
     Heading = FRotator::NormalizeAxis(Heading + TurnDegrees);
-    Speed = FMath::FInterpConstantTo(Speed, WalkAxis*(WalkAxis < 0 ? 93. : 142.), double(Dt), 670.);
+    const FVector Input(WalkAxis, SideAxis, 0);
+    const bool bMoving = !Input.IsZero();
+    if (bMoving) LocalDirection = Input.GetSafeNormal();
+    const double Target = bMoving ? (WalkAxis < 0 ? 93. : 142.) : 0.;
+    Speed = FMath::FInterpConstantTo(Speed, Target, double(Dt), 670.);
     const FVector Origin = Feet;
     const FVector Waist(0,0,90);
-    FVector Delta = FRotator(0, Heading, 0).Vector() * Speed * Dt;
+    FVector Delta = FRotator(0, Heading, 0).RotateVector(LocalDirection) * Speed * Dt;
     bBlocked = false;
     for (int32 Pass = 0; Pass < 2 && !Delta.IsNearlyZero(); ++Pass)
     {

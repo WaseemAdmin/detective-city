@@ -1,0 +1,29 @@
+{
+  "map_sha256": "11bb77cefa956d392a82bbd25fc99d8af7d8b0f7bc4a69d7abc44df054139552",
+  "passed": true,
+  "audio": true,
+  "duration_seconds": 60.3,
+  "trials": 35,
+  "vsm_overflows": 1,
+  "performance": {
+    "samples": 900,
+    "settled_frames": 504,
+    "FrameTime": {
+      "median": 19.345100000000002,
+      "p95": 27.1963,
+      "peak": 433.5142
+    },
+    "mean_fps": 44.594292498394196,
+    "frames_over_33_33ms": 14,
+    "GPUTime": {
+      "median": 13.657499999999999,
+      "p95": 15.0385,
+      "peak": 24.1716
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4262.6602,
+      "p95": 4266.4727,
+      "peak": 4266.4727
+    }
+  }
+}

@@ -10,7 +10,7 @@ Follow [project rules](../AGENTS.md), the [development skill](../.agents/skills/
 
 ## Proposed phases
 
-**DC030 update.** Waseem retained the [DC029 software-rendered street](DC029/README.md) for a separate [Daniel character benchmark](DC030/README.md). Review silhouette, clothing, foot contact and camera framing in the existing playable route. The study leaves horse, carriage and NPC work for a separate decision.
+**DC031 update.** Waseem provisionally retained [DC030 Daniel](DC030/README.md) on the [software-rendered DC029 street](DC029/README.md) and authorized a [living-world benchmark](DC031/README.md). Judge the freight team and residents from the player camera and verify circulation and watch visibility. Director review precedes expansion. Final Daniel acceptance remains open.
 
 | Phase | Work and exit evidence |
 |---|---|

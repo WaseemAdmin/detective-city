@@ -1,5 +1,7 @@
 # Detective City
 
+[DC031 living street review](docs/DC031/README.md) examines a parked freight team, resident activity and spatial rain in the existing Unreal neighborhood. Review the playable benchmark and its remaining cast and animation gaps before deciding on wider production.
+
 [DC030 character review](docs/DC030/README.md) compares Daniel Muir's fitted wardrobe, calibrated foot contact and camera framing in the retained DC029 street. Both instrumented routes passed. The independent character scores remain below the 7/10 goal. The playable study is ready for director review.
 
 [DC029 lighting review](docs/DC029/README.md) shows the reopened Unreal street, practical lighting, wet paving and matched cameras. The corrected third-person view averaged 47.75 fps across 400 settled frames. Independent visual scores vary and the 6.5 target remains open. Next, inspect the playable study before deciding on further work.

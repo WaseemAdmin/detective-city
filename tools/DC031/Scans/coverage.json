@@ -1,0 +1,689 @@
+{
+  "revision": "DC031 / 7408655 / Design #93 / GPT-6.2 Sol",
+  "scope": "One shared scout for a stationary draft horse, parked carriage, harness, driver, residents, related motion and sound. Art #91 alone writes the new Unreal level. Gameplay owns resident and horse activity code, while Desktop owns staging, runtime, recordings and release. Preserve the DC030 Daniel, controller, watch, 31 blockers, renderer and route.",
+  "method": "Nine categories × five catalog checks. Three focused query refinements. Directly viewed plausible live leads where available. Prior DC022 blocked horse and resident leads remain reference only. Blocked means access or rights unresolved and is excluded from successful searches. Miss means no suitable item in the sampled results. A live listing and a declared free price do not establish an entitlement. New downloads, imports and acquisitions are zero.",
+  "counts": {
+    "blocked": 16,
+    "reject": 2,
+    "miss": 27
+  },
+  "rights": {
+    "local": "Mint Clydesdale and Grab3D Arabian and Casual Man CC0 per docs/StreetAssets.md, plus original project-authored adaptations. Local private Unreal packages remain private.",
+    "fab": "https://www.fab.com/eula. Verify stated licence and existing entitlement for a specific listing. Standalone redistribution excluded.",
+    "polyhaven": "https://polyhaven.com/license",
+    "ambientCG": "https://docs.ambientcg.com/license/",
+    "sketchfab": "Verify the exact licence and access before using external files. For an eligible CC BY item retain creator, title, source, applicable licence and modifications.",
+    "accad": "Open Motion Project by ACCAD/The Ohio State University, CC BY 3.0. game/Assets/StationStreet/BellLead/Credits.txt documents edited HUMAN walk/run from Male1 B3/C03. No horse source mocap identified. Distribute that credit if the edited human cycle is used.",
+    "rain": "Soft Rain Loop, _lynks, Freesound 595717, CC0. Local edited BellRainField.wav. See docs/Edinburgh/Audio010.md for loop and decimation.",
+    "hoof": "G38-10-Horse Walks on Pavement, digitized by Craig Smith, Freesound 437103, CC0 as recorded in docs/Edinburgh/Audio010.md. Local edited BellHoofStone01–04.wav."
+  },
+  "prior": [
+    "docs/Edinburgh/DC017/README.md",
+    "docs/StreetAssets.md",
+    "docs/Edinburgh/README.md",
+    "docs/Edinburgh/Audio010.md",
+    "tools/DC022/Scans/coverage.json",
+    "tools/DC022/Cast/cast.json",
+    "game/Assets/StationStreet/BellLead/Credits.txt"
+  ],
+  "evidence": {
+    "reference": "docs/Edinburgh/C.png",
+    "captures": {
+      "C:/Hackathon/DC031/Review/A/Horse.png": "8637cd04d4ecb7133bd443c6a17e8f7fce4b79827f967473804cb1d9b77a8dc0",
+      "C:/Hackathon/DC031/Review/A/Residents.png": "9cdfc8a3b0f77efa53973a1602c08e871a3c3352643875d333ae467bdce837c7",
+      "C:/Hackathon/DC031/Review/A/Street.png": "6da77ae769badbef385060706534af9cb667bfa399d485912ce179e3eeddd133"
+    },
+    "findings": "In A Horse.png the bright feather edges trail into the hoof without a readable short-hair transition. The broad mane drapes as one pale sheet. Leather and timber share dark values where the trace should meet the cart. C places the driver above the shafts with an obvious line from hands to bit. A's raised front cargo blocks any seated-driver interpretation. In Residents.png hands are posed close together beside the left wall, leaving the central street visible. Keep that pairing and keep gestures local. A Street.png provides the angle for silhouette and circulation checks.",
+    "verification": "Parsed binary FBX Objects and Deformer links in memory. Weighted counts are FBX control points with a positive total influence on that geometry. GLB skin and animation counts are from JSON chunks. Local WAV header checks confirm sample rate and duration. No Unreal import, animation retarget, frame rendering or runtime tests performed."
+  },
+  "stock": {
+    "game/Assets/StationStreet/BellClyde/Clydesdale.fbx": {
+      "sha256": "88f95688575a2233ab7f08f603e9c08e050a93390be314bf16485326206130ce",
+      "version": 7400,
+      "mesh": [
+        {
+          "name": "Mesh",
+          "vertices": 12848,
+          "clusters": 0,
+          "weighted": 0
+        }
+      ],
+      "kinds": {
+        "Geometry/Mesh": 1,
+        "Model/Mesh": 1,
+        "Material/": 1,
+        "Texture/": 2,
+        "Video/Clip": 2
+      },
+      "takes": []
+    },
+    "game/Assets/StationStreet/BellHorse/Horse.fbx": {
+      "sha256": "a42e30fbe6f8fa054665e06298d7ecd7390887b9282b4238685747d5ae16d3ec",
+      "version": 7400,
+      "mesh": [
+        {
+          "name": "arabian-horse",
+          "vertices": 193095,
+          "clusters": 53,
+          "weighted": 193095
+        }
+      ],
+      "kinds": {
+        "NodeAttribute/Null": 1,
+        "Geometry/Mesh": 1,
+        "Model/Mesh": 1,
+        "Model/Null": 1,
+        "Model/LimbNode": 53,
+        "NodeAttribute/LimbNode": 53,
+        "Pose/BindPose": 1,
+        "Deformer/Skin": 1,
+        "Deformer/Cluster": 53,
+        "Material/": 1,
+        "Texture/": 4,
+        "Video/Clip": 4,
+        "AnimationStack/": 5,
+        "AnimationLayer/": 5,
+        "AnimationCurveNode/": 810,
+        "AnimationCurve/": 2430
+      },
+      "takes": [
+        "walk",
+        "run",
+        "jump",
+        "idle",
+        "canter"
+      ]
+    },
+    "game/Assets/StationStreet/Lead/Investigator.fbx": {
+      "sha256": "7d262069c36d4181809ccd96128b4be2a7e15bcf2d0755148e179257d8be3e26",
+      "version": 7400,
+      "mesh": [
+        {
+          "name": "char1",
+          "vertices": 167662,
+          "clusters": 54,
+          "weighted": 167662
+        }
+      ],
+      "kinds": {
+        "NodeAttribute/Null": 1,
+        "Geometry/Mesh": 1,
+        "Model/Null": 1,
+        "Model/Mesh": 1,
+        "Model/LimbNode": 54,
+        "NodeAttribute/LimbNode": 54,
+        "Pose/BindPose": 1,
+        "Deformer/Skin": 1,
+        "Deformer/Cluster": 54,
+        "Material/": 1,
+        "Texture/": 4,
+        "Video/Clip": 4,
+        "AnimationStack/": 2,
+        "AnimationLayer/": 2,
+        "AnimationCurveNode/": 330,
+        "AnimationCurve/": 990
+      },
+      "takes": [
+        "run",
+        "walk"
+      ]
+    },
+    "tools/DC022/Cast/RainTeam.glb": {
+      "sha256": "7218bf71dd573f9b6724ddd71f7b48d19d5a7014632ad93f53dc14dae722b08b",
+      "skins": 0,
+      "anims": 0,
+      "materials": {
+        "Keep_Tailored": 1,
+        "Keep_Leather": 1,
+        "Keep_Fittings": 1,
+        "Keep_Iris": 1,
+        "Keep_Eyelid": 1,
+        "Keep_Catchlight": 1,
+        "Keep_Rivet": 2,
+        "Keep_Oak": 2,
+        "Keep_Mane": 1,
+        "Keep_Clyde": 1,
+        "Keep_Deal": 2,
+        "Keep_Canvas": 1,
+        "Keep_Neighbours": 1,
+        "Keep_Letter": 1,
+        "Keep_Oxide": 1,
+        "Keep_Faded": 1,
+        "Keep_Strap": 1,
+        "Keep_Gilt": 1,
+        "Keep_Paper": 1,
+        "Keep_Ink": 1,
+        "RC22_Welt": 1,
+        "RC22_Hide": 1,
+        "RC22_Hame": 1,
+        "RC22_Stud": 1
+      }
+    },
+    "tools/DC020/Life/WatchMarket.glb": {
+      "sha256": "ca63defecf94b8ead89b9e187fdc7b9e29b94fc8fe895fd3c744dc7d02195cd5",
+      "skins": 0,
+      "anims": 0,
+      "materials": {
+        "Tailored": 1,
+        "Leather": 1,
+        "Fittings": 1,
+        "Iris": 1,
+        "Eyelid": 1,
+        "Catchlight": 1,
+        "Rivet": 2,
+        "Oak": 2,
+        "Mane": 1,
+        "Clyde": 1,
+        "Deal": 2,
+        "Canvas": 1,
+        "Neighbours": 1,
+        "Letter": 1,
+        "Oxide": 1,
+        "Faded": 1,
+        "Strap": 1,
+        "Gilt": 1,
+        "Paper": 1,
+        "Ink": 1
+      }
+    },
+    "game/Assets/StationStreet/Resources/BellHoofStone01.wav": {
+      "sha256": "311370c7bc2ac304803a281abf90caf8ce48e542e42b7eb2d8194c6a7f3b02df",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 0.18
+    },
+    "game/Assets/StationStreet/Resources/BellHoofStone02.wav": {
+      "sha256": "9000e4733c4f9d309ec0ab9d28c7e071b376164a4f7e983357f5618728bf6556",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 0.18
+    },
+    "game/Assets/StationStreet/Resources/BellHoofStone03.wav": {
+      "sha256": "fc261e057a7963df3c008ea4f4405046b97c65748aecbe946e27a075aecdf3f5",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 0.18
+    },
+    "game/Assets/StationStreet/Resources/BellHoofStone04.wav": {
+      "sha256": "2a765596662cb7c629a03b5e3ec971ea90ee05294f734a7eaabc169fec62c5a5",
+      "channels": 1,
+      "rate": 48000,
+      "seconds": 0.18
+    },
+    "game/Assets/StationStreet/Resources/BellRainField.wav": {
+      "sha256": "6d8c4d32766d7ec43e03d442a502ff15c96ba2e2a17bb1accc2f4d412e17cbaa",
+      "channels": 1,
+      "rate": 22050,
+      "seconds": 12
+    }
+  },
+  "recommendation": {
+    "horse": "Preserve Mint draft anatomy, existing wheel/hoof positions and grounded shadow. Use separate response for short coat, darker wet hoof wall, clumped feather tips, mane and metal or leather. Existing Unity BellCarriageClyde.cs generates torso and limb weights at runtime, with a stationary root and a documented low-motion idle. This is a fit reference for authoring/validating a real new skeletal export, not an available UE AnimationSequence. Clip compatibility and fixed four-hoof contact require an actual bind and reopen. Keep the Arabian as a comparison only. Its higher vertex count and five native takes do not establish draught conformation or Mint compatibility.",
+    "carriage": "Keep the existing covered freight cart and its validated wheel contacts. Improve wood-to-iron separation, seat legibility and shaft attachment within the footprint. Do not trade vehicle support or route for a more elaborate carriage shell.",
+    "harness": "Reuse tools/DC022/Cast/saddler.py fitted leather and hames as reference. Track the body support collar, trace or shaft points and reins separately. Reins run from bit through their guides to the hands or an intentional parked tie point. Preserve slack at rest, and articulate only where the actual rig drives points. Check the motion limits against buckles and the stationary cart.",
+    "driver": "No verified period seated driver fit. Use a professionally fitted original or verified existing period actor only after a seated fit, dominant hand and reins relationship are established. Otherwise keep the cart visibly parked and report driver deferred. Do not disguise an upright retail resident as a driver.",
+    "residents": "Existing RainTeam period clothing remains the visible reference. Its GLB is static. Local Grab3D Casual Man has real skin and walk/run. The source clothing is modern. Treat it as a retarget donor only and preserve the period appearance. The optional MetaHuman idle needs a compatible skeleton and verified bindings. Favour planted pauses, a brief look or gesture between the bridge pair, and a glance at the window. Keep routes inside the approved fixed points and clear of the watch entrance.",
+    "rain": "Reuse the existing CC0 mono 12 s loop. Set a soft street rain bed and check that it stays subordinate to the environment and gameplay. Desktop owns audio import helper and approved output.",
+    "hoof": "Use one localized impact only when a clear stamp visibly lands. Keep the track silent on a quiet stance. The local four WAVs are mono one-shots, not a walk loop.",
+    "acceptance": "Compare fixed Street and detailed Horse and Residents views, plus Desktop’s single recording. Check face and hands, contact, stationary wheel position, reins endpoints and actual body animation versus whole-actor sliding. QA to verify the representative route, hardware renderer status, watch and unchanged collision contract."
+  },
+  "installedMotion": {
+    "uasset": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/AS_MH_Neutral_Stand_Idle_Loop",
+    "fit": "Asset file exists. Generic human idle, compatible rig required. No talk or seated sequence found in the scoped installed preset scan."
+  },
+  "manualAcquisition": [
+    {
+      "item": "Daily Life Mocap - Free Sample (12 Animations)",
+      "creator": "Howlghoul",
+      "url": "https://www.fab.com/listings/10fb2624-2007-479c-9dc2-a84e99202651",
+      "action": "Only if Desktop already holds the listing entitlement and wants to test a specific idle, open it in the authorized account, use its existing Download control, and place the supplied UE package or 60 fps FBX in the private DC031 input folder. Give Art the licence receipt and exact private path. Inspect HomeLife/Animations/Idle and Chair for standing rest or seated rest. Skip phone and modern prop clips. Check skeleton, retarget, root lock, planted feet and hand placement against reins. If Download requires a new library claim, terms or payment, stop. No dependency on this pack."
+    }
+  ],
+  "handoff": "Verified original files and no external winner meeting fit, motion and rights together. Art received local rig and audio facts under Work #91. Only Desktop may select or acquire a cleared candidate. No independent publication, run or Stage edits.",
+  "coverage": {
+    "horse": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans rigged Clydesdale draft horse feathered legs idle horse model free",
+          "outcome": "blocked",
+          "access": "Index found; direct open failed",
+          "fit": "Live listing failed. Unverified grant, skin and stationary idle.",
+          "item": "Clydesdale Draft Horse",
+          "url": "https://www.fab.com/listings/6757cb73-18e7-4b06-a776-198e78d57ebb",
+          "creator": null,
+          "format": "Stylized draft horse",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" rigged Clydesdale draft horse feathered legs idle horse model free",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Chestnut refers to a tree material, not a horse.",
+          "item": "European Horse - Chestnut",
+          "url": "https://www.fab.com/listings/b49e8a4c-287b-4bed-8b38-0b70b210c164",
+          "creator": "Quixel Megascans",
+          "format": "39 cm square surface",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ rigged Clydesdale draft horse feathered legs idle horse model free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No draft horse mesh in reviewed results.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view rigged Clydesdale draft horse feathered legs idle horse model free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No rigged draft horse in reviewed results.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models rigged Clydesdale draft horse feathered legs idle horse model free",
+          "outcome": "blocked",
+          "access": "Index found; direct open failed",
+          "fit": "Direct open failed. Low mesh density and no verified skin or idle.",
+          "item": "Clydesdale Horse - 3D model [FREE]",
+          "url": "https://sketchfab.com/3d-models/clydesdale-horse-3d-model-free-8591243ac0f94ea199bbada0b380c4cb",
+          "creator": "RatInTank",
+          "format": "492 triangles, CC BY shown",
+          "terms": "CC BY label indexed. Exact version and access unverified. Credit and describe changes when applicable.",
+          "costUSD": 0
+        }
+      }
+    },
+    "carriage": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian horse drawn carriage enclosed brougham cab iron rim wooden spoke wheels 3d free",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live purchase flow. Fit, wheelbase and grant unverified.",
+          "item": "VC-1880 \"Regent\" Victorian Horse-Drawn Carriage - 3d Model",
+          "url": "https://www.fab.com/listings/fba5d493-f1c1-45cd-9e66-643e3d9c2a8d",
+          "creator": "Hamza3DStudio",
+          "format": "Victorian carriage model",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian horse drawn carriage enclosed brougham cab iron rim wooden spoke wheels 3d free",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Grant unknown. Wrong body and likely altered axle/contact positions.",
+          "item": "Historic Medieval Farm Cart Wood Worn",
+          "url": "https://www.fab.com/listings/2d8a2fde-c4c5-449b-8458-cc556c11baba",
+          "creator": "Quixel Megascans",
+          "format": "Medieval farm cart scan",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian horse drawn carriage enclosed brougham cab iron rim wooden spoke wheels 3d free",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Household tool, no carriage body or undercarriage.",
+          "item": "Spinning Wheel 01 Model",
+          "url": "https://polyhaven.com/a/spinning_wheel_01",
+          "creator": "Poly Haven",
+          "format": "Spinning Wheel 01",
+          "terms": "CC0",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian horse drawn carriage enclosed brougham cab iron rim wooden spoke wheels 3d free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No carriage assembly in reviewed results.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian horse drawn carriage enclosed brougham cab iron rim wooden spoke wheels 3d free",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Cart only. No verified axle or covered cab fit, CC version or access.",
+          "item": "wooden cart",
+          "url": "https://sketchfab.com/3d-models/wooden-cart-113fb36118e54111b239037adfa2f8d1",
+          "creator": "iedu360.eu",
+          "format": "98.7k triangles, CC BY shown",
+          "terms": "CC BY label indexed. Exact version and access unverified. Credit and describe changes when applicable.",
+          "costUSD": 0
+        }
+      }
+    },
+    "harness": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian horse collar harness reins bridle leather straps cart trace 3d model free",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Saddle tack omitted from a draught setup. No verified grant or independent shafts and traces.",
+          "item": "Pinto Horse with Tooled Leather Saddle, Bridle & Tack – 3D Model",
+          "url": "https://www.fab.com/listings/ded412c0-7319-45d2-bf2a-d4aef41b8856",
+          "creator": null,
+          "format": "Pinto riding tack and saddle",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian horse collar harness reins bridle leather straps cart trace 3d model free",
+          "outcome": "blocked",
+          "access": "Index found; direct open failed",
+          "fit": "Direct open failed. Fit to Mint shoulder, disconnected pieces and entitlement unverified.",
+          "item": "Historic Miscellaneous Harness Mixed Old",
+          "url": "https://www.fab.com/listings/20286b24-e3a0-42d4-8196-b690f39e984b",
+          "creator": "Quixel Megascans",
+          "format": "Historic harness scan",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian horse collar harness reins bridle leather straps cart trace 3d model free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Horse head model is decoration. No working harness.",
+          "sample": "https://polyhaven.com/a/horse_head"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian horse collar harness reins bridle leather straps cart trace 3d model free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No harness assembly in reviewed results.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian horse collar harness reins bridle leather straps cart trace 3d model free",
+          "refined": "site:sketchfab.com/3d-models horse carriage harness bridle bit reins leather \"download\" draft",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Bridle only. Exact rights and fit unknown, leaves collar, hames, breeching and traces unresolved.",
+          "item": "Bridle",
+          "url": "https://sketchfab.com/3d-models/bridle-3ecf2673323743abab77b80fd68dec03",
+          "creator": null,
+          "format": "6.5k triangles, CC BY shown",
+          "terms": "CC BY label indexed. Exact version and access unverified. Credit and describe changes when applicable.",
+          "costUSD": 0
+        }
+      }
+    },
+    "driver": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian coachman seated carriage driver character rigged 1890 3d free",
+          "refined": "site:fab.com/listings \"coachman\" \"carriage driver\" character Victorian model",
+          "outcome": "miss",
+          "access": "Refined query returned no separate driver",
+          "fit": "Revised search found no separate seated adult coachman. Carriage packages alone do not supply a driver.",
+          "sample": "https://www.fab.com/listings/fba5d493-f1c1-45cd-9e66-643e3d9c2a8d"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian coachman seated carriage driver character rigged 1890 3d free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No articulated driver.",
+          "sample": "https://www.fab.com/sellers/Quixel%20Megascans?q=domestic"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian coachman seated carriage driver character rigged 1890 3d free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No seated, clothed adult for this role.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian coachman seated carriage driver character rigged 1890 3d free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No driver mesh.",
+          "sample": "https://ambientcg.com/?og=1"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian coachman seated carriage driver character rigged 1890 3d free",
+          "refined": "site:sketchfab.com/3d-models \"coachman\" \"driver\" carriage human seated",
+          "outcome": "miss",
+          "access": "Refined query returned no separate driver",
+          "fit": "Revised search did not return a stand-alone seated coachman. Available carriage scan is vehicle only.",
+          "sample": "https://sketchfab.com/3d-models/medieval-carriage-coach-scan-92713f04988a4bada3b72b7db87fe058"
+        }
+      }
+    },
+    "residents": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian Edwardian period adult pedestrian worker male female rigged free 3d",
+          "outcome": "blocked",
+          "access": "Prior DC022 purchase evidence, reused; new index hit returned",
+          "fit": "Prior DC022 register showed purchase flow. No entitlement or compatible rig verified.",
+          "item": "Victorian Era Working Class Men",
+          "url": "https://www.fab.com/listings/833854f8-ad74-4588-818a-840cc7ac679d",
+          "creator": null,
+          "format": "Victorian worker character pack",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian Edwardian period adult pedestrian worker male female rigged free 3d",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Surfaces and props only.",
+          "sample": "https://www.fab.com/listings/ba45cdea-0030-426c-a4a7-04ee85faadb1"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian Edwardian period adult pedestrian worker male female rigged free 3d",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No appropriately dressed rigged person.",
+          "sample": "https://polyhaven.com/license"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian Edwardian period adult pedestrian worker male female rigged free 3d",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No rigged resident.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian Edwardian period adult pedestrian worker male female rigged free 3d",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Period-adjacent English silhouette. Native skeleton, geometry cost after adaptation and free grant unverified.",
+          "item": "Edwardian Era man standing idle",
+          "url": "https://sketchfab.com/3d-models/edwardian-era-man-standing-idle-6004095809b648339f487e974b68e20a",
+          "creator": null,
+          "format": "152.1k triangles",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        }
+      }
+    },
+    "horseMotion": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans draft horse standing idle head ears tail animation rig animation free",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live purchase flow. Riding animal and no Mint-compatible rig proof.",
+          "item": "Animated Horse",
+          "url": "https://www.fab.com/listings/2182ce90-52db-470c-9987-671112831f3c",
+          "creator": null,
+          "format": "55 bones, 10,393 triangles, 250 × 65 × 205 cm, 30 clips",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" draft horse standing idle head ears tail animation rig animation free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Trough and farm props, no equine AnimationSequence.",
+          "sample": "https://www.fab.com/listings/b0f47973-c86e-48cc-8f62-ef1883006ca6"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ draft horse standing idle head ears tail animation rig animation free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No skeletal horse motion.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view draft horse standing idle head ears tail animation rig animation free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No skeletal horse motion.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models draft horse standing idle head ears tail animation rig animation free",
+          "outcome": "blocked",
+          "access": "Index found; direct open failed",
+          "fit": "Direct open failed. Breed, standing idle and licence unverified.",
+          "item": "Horse Rig",
+          "url": "https://sketchfab.com/3d-models/horse-rig-bd71883bad9845389ef4ec2801004801",
+          "creator": "CreativeMachine",
+          "format": "Rigged horse lead",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        }
+      }
+    },
+    "residentMotion": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans standing conversation idle gesture seated reins animation free mocap",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live free listing. Standing and seated rest usable in principle. Phone and chair props and root travel do not fit as supplied. No verified entitlement, retarget or reins pose.",
+          "item": "Daily Life Mocap - Free Sample (12 Animations)",
+          "url": "https://www.fab.com/listings/10fb2624-2007-479c-9dc2-a84e99202651",
+          "creator": "Howlghoul",
+          "format": "UE5 mannequin, 12 FBX clips at 60 fps",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": 0
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" standing conversation idle gesture seated reins animation free mocap",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No humanoid activity sequences in reviewed results.",
+          "sample": "https://www.fab.com/listings/c24fc927-0a0d-48ff-b211-95fde9b09c94"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ standing conversation idle gesture seated reins animation free mocap",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No humanoid clips.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view standing conversation idle gesture seated reins animation free mocap",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No humanoid clips.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models standing conversation idle gesture seated reins animation free mocap",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Sitting and standing sample. Exact grant, rig and carrier seat height unverified.",
+          "item": "Standing / Sitting Animation",
+          "url": "https://sketchfab.com/3d-models/standing-sitting-animation-09b82fda6ec54d06b740dfd56660b248",
+          "creator": null,
+          "format": "13.1k triangles, CC BY shown",
+          "terms": "CC BY label indexed. Exact version and access unverified. Credit and describe changes when applicable.",
+          "costUSD": 0
+        }
+      }
+    },
+    "rain": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans natural soft rain loop sound field recording free audio",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "No verified free entitlement or single muted soft rainfall sample. Existing 12 s loop fits.",
+          "item": "Epic Nature Loops",
+          "url": "https://www.fab.com/listings/ddba3263-946e-43ea-8545-6ea1dd84f457",
+          "creator": "ESM Team",
+          "format": "Nature ambient loop pack",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" natural soft rain loop sound field recording free audio",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Environment samples and a wet soil surface, no soft rain WAV.",
+          "sample": "https://www.fab.com/listings/2e11a225-a6ea-4781-a3e1-fe975b461894"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ natural soft rain loop sound field recording free audio",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "HDRI imagery only.",
+          "sample": "https://polyhaven.com/a/acoustical_shell"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view natural soft rain loop sound field recording free audio",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Catalog returned other textures and incidental unrelated listings. No soft rain loop.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models natural soft rain loop sound field recording free audio",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Scene with sound does not establish a separable licensed loop.",
+          "sample": "https://sketchfab.com/3d-models/after-the-rain-vr-sound-a1177381d3464f75b10cb8f462f0b9a5"
+        }
+      }
+    },
+    "hoof": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans horse single hoof impact cobblestone sound audio free",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Library lead without verified free grant or individual clean stationary impact on stone.",
+          "item": "200 Horseback Riding Sounds",
+          "url": "https://www.fab.com/listings/fec8768d-5781-4797-98aa-e0589233f07a",
+          "creator": null,
+          "format": "200 Unreal audio clips",
+          "terms": "Listing-specific grant unverified",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" horse single hoof impact cobblestone sound audio free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Paving PBR, no hoof impact SFX.",
+          "sample": "https://www.fab.com/listings/6f8ab2df-1ee0-4531-adc6-7f18d0661d9c"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ horse single hoof impact cobblestone sound audio free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Paving textures, no audio.",
+          "sample": "https://polyhaven.com/"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view horse single hoof impact cobblestone sound audio free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No hoof recording.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models horse single hoof impact cobblestone sound audio free",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Horse demo meshes, no usable impact recording.",
+          "sample": "https://sketchfab.com/3d-models/horse-realistic-3d-model-demo-free-65d6a70a6721495f938c93e80a5998e4"
+        }
+      }
+    }
+  }
+}

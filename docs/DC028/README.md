@@ -6,6 +6,16 @@
 
 ![DC027 left, DC028 right, identical game camera](MatchedPair.png)
 
+## Advisor review
+
+**Independent verdict · 5.5/10 against a 6/10 environment target.** The investigation route passed. Wider reconstruction is on hold. At player height, check whether the shop lettering remains readable, the steps are clear and the wet road breaks up the lantern reflections as in C.
+
+Each comparison shows DC027 on the left and DC028 B on the right. Both halves preserve the original pixels. Use the fixed camera above for the primary comparison. Texture loading at the ordinary camera capture remains unconfirmed.
+
+[Third-person view](PlayLaterPair.png) · [Watchmaker facade](FacadePair.png) · [Road and drainage](RoadPair.png)
+
+[References, installed tools and Shadow PC specifications](../Phase-00/REFERENCES_AND_TECH.md) · [Unreal plugin inventory](../Phase-00/Audit/UEPlugins.csv) · [Unreal executables](../Phase-00/Audit/UEExecutables.csv) · [DC027 review and recordings](../Phase-00/README.md) · [Production roadmap](../AAA_PRODUCTION_ROADMAP.md)
+
 ## What changed
 
 | Part | Selection and evidence |

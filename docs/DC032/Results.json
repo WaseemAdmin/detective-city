@@ -40,5 +40,17 @@
     "qa": 6.6,
     "independent_visual": 6.6,
     "target_met": false
+  },
+  "packaging_pilot": {
+    "source_map": "/Game/LivingSutherlandPassage",
+    "platform": "Win64 Development",
+    "windows_sdk": "10.0.26100.0",
+    "build_cook_stage_archive_passed": true,
+    "cooked_packages": 1432,
+    "staged_shader_platform": "PCD3D_SM5",
+    "requested_launch_shader_platform": "PCD3D_SM6",
+    "standalone_launch_exit_code": 1,
+    "standalone_launch_failure": "DirectX 12 does not support SM6.",
+    "dc032_standalone_verified": false
   }
 }

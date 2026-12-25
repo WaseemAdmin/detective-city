@@ -1,0 +1,696 @@
+{
+  "revision": "DC032 / 8e9a2fb / Design #96 / GPT-6.2 Sol",
+  "scope": "Andrew Sutherland's playable 1890 preview workshop. Art #95 integrates new floor, wall patches, bench, joinery and safe tools in WorkshopSutherlandPassage. Preserve room function, three-dimensional approach, 31 blockers, watch and street. Story owns manuscript and evidence interpretation. Desktop owns runtime evidence and publication.",
+  "method": "One shared pass over six changed categories and five catalogs. Thirty catalog records and three Fab query refinements. Blocked means access or rights unresolved and is excluded from successful searches. Candidates are options, with no download, import or claim of use. Keep the existing watch, optics, clock, glazing and lantern. Their previous five-source checks are cited separately.",
+  "counts": {
+    "blocked": 14,
+    "candidate": 11,
+    "reject": 4,
+    "miss": 1
+  },
+  "coverage": {
+    "floor": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old wide pine deal floorboards worn boards uneven knots interior scan texture",
+          "refined": "site:fab.com/listings \"wood floor\" \"worn\" -Quixel -Megascans wood floorboards PBR floor texture",
+          "outcome": "blocked",
+          "access": "Index returned, direct open failed",
+          "fit": "Direct open failed. Tavern kit broad, board geometry and rights unverified.",
+          "item": "Realistic Medieval Tavern - 10 Seamless 4K PBR Textures UE5 RPG Fantasy Inn",
+          "url": "https://www.fab.com/listings/e67b4110-d581-4f7b-b3f7-b0114e1bd00c",
+          "creator": null,
+          "format": "4K themed material collection",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old wide pine deal floorboards worn boards uneven knots interior scan texture",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Compatible wear, fixed seams and grant unverified.",
+          "item": "Worn Old Planks",
+          "url": "https://www.fab.com/listings/65235805-aa82-408b-90a4-9d638c0353af",
+          "creator": "Quixel Megascans",
+          "format": "2 m planks PBR",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old wide pine deal floorboards worn boards uneven knots interior scan texture",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0 floor with worn seams. Reuse local stock first and match source joints to drafted joints.",
+          "item": "Old Wood Floor Texture",
+          "url": "https://polyhaven.com/a/old_wood_floor",
+          "creator": "Guillaume Monsergent",
+          "format": "3 m wide PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old wide pine deal floorboards worn boards uneven knots interior scan texture",
+          "outcome": "candidate",
+          "access": "Index reviewed",
+          "fit": "Known continuity stock with colour and GL normal under BellScans. Physical tile size unverified here.",
+          "item": "Wood 080",
+          "url": "https://ambientcg.com/view?id=Wood080",
+          "creator": "ambientCG",
+          "format": "Surface photogrammetry",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old wide pine deal floorboards worn boards uneven knots interior scan texture",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Individual plank shapes, unverified attribution version. Local geometry fits better.",
+          "item": "Planches - Planks",
+          "url": "https://sketchfab.com/3d-models/planches-planks-1b31413d89a4485e93f4bdb9eb735d88",
+          "creator": "gilles.schaeck",
+          "format": "512 triangles, CC BY shown",
+          "terms": "CC BY indexed, exact version and access unverified",
+          "costUSD": 0
+        }
+      }
+    },
+    "wall": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans aged lime plaster masonry interior Scottish workshop patchy chalk breathable limewash",
+          "refined": "site:fab.com/listings \"plaster\" \"lime\" -Quixel -Megascans worn limewash wall texture",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live buy flow. Good title, no free grant or capture scale confirmed.",
+          "item": "Lime Plaster Wall",
+          "url": "https://www.fab.com/listings/2ef7e48f-aee8-4fac-8cfa-9e151c23fc93",
+          "creator": "MaterialsTextures",
+          "format": "Lime plaster PBR",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" aged lime plaster masonry interior Scottish workshop patchy chalk breathable limewash",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Existing material can be retained without changing entitlement.",
+          "item": "Masonry Wall Plaster",
+          "url": "https://www.fab.com/listings/86296d2e-97f2-405f-93b5-04537979f95d",
+          "creator": "Quixel Megascans",
+          "format": "1 m masonry plaster",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ aged lime plaster masonry interior Scottish workshop patchy chalk breathable limewash",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0. Exposed concrete is wrong for this room. Use fine grain only if adopted.",
+          "item": "Worn Plaster Wall Texture",
+          "url": "https://polyhaven.com/a/worn_plaster_wall",
+          "creator": "Dimitrios Savva",
+          "format": "1.8 m wide PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view aged lime plaster masonry interior Scottish workshop patchy chalk breathable limewash",
+          "outcome": "candidate",
+          "access": "Index reviewed",
+          "fit": "CC0 surface option. Lime chemistry and period unverified.",
+          "item": "Plaster 006",
+          "url": "https://ambientcg.com/view?id=Plaster006",
+          "creator": "ambientCG",
+          "format": "Plaster PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models aged lime plaster masonry interior Scottish workshop patchy chalk breathable limewash",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Different building typology, impractical for a wall patch.",
+          "item": "Pine and pug cottage with interior",
+          "url": "https://sketchfab.com/3d-models/pine-and-pug-cottage-with-interior-3a41bae837e9458bb3848f8e31b8c240",
+          "creator": null,
+          "format": "996.8k triangles, whole cottage scene",
+          "terms": "No grant established",
+          "costUSD": null
+        }
+      }
+    },
+    "joinery": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans worn oak timber single board dark workshop joinery grain antique oiled wood texture",
+          "refined": "site:fab.com/listings \"oak\" wood PBR texture oiled worn cabinet board -Quixel -Megascans",
+          "outcome": "blocked",
+          "access": "Index returned, direct open failed",
+          "fit": "Direct open failed. Finished furniture does not supply a measured oak strip.",
+          "item": "Old Cabinet set 1",
+          "url": "https://www.fab.com/listings/100b935f-5759-4553-b4e6-38122c2240b8",
+          "creator": "32cm",
+          "format": "Cabinet set",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" worn oak timber single board dark workshop joinery grain antique oiled wood texture",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Fits coarse timbers. Joint locations and grant unverified.",
+          "item": "Worn Wooden Planks",
+          "url": "https://www.fab.com/listings/04ca8591-b4e1-4a74-85d8-b40ec33e729b",
+          "creator": "Quixel Megascans",
+          "format": "2 m wooden planks PBR",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ worn oak timber single board dark workshop joinery grain antique oiled wood texture",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0 narrow board detail. Subtle scratches. Species unverified.",
+          "item": "Fine Grained Wood Texture",
+          "url": "https://polyhaven.com/a/fine_grained_wood",
+          "creator": "Rob Tuytel",
+          "format": "0.6 m wide PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view worn oak timber single board dark workshop joinery grain antique oiled wood texture",
+          "outcome": "candidate",
+          "access": "Index reviewed",
+          "fit": "Alternative only. Species and physical tile unverified.",
+          "item": "Wood 049",
+          "url": "https://ambientcg.com/view?id=Wood049",
+          "creator": "ambientCG",
+          "format": "Wood surface PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models worn oak timber single board dark workshop joinery grain antique oiled wood texture",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Period-looking toolbox, licence version and worn finish unverified.",
+          "item": "Toolbox Made of Aged Wood",
+          "url": "https://sketchfab.com/3d-models/toolbox-made-of-aged-wood-1c344c3a0f5b4c9aa3c403ca0c73cc98",
+          "creator": "Krystofeles",
+          "format": "176 triangles, CC BY shown",
+          "terms": "CC BY indexed, exact version and access unverified",
+          "costUSD": 0
+        }
+      }
+    },
+    "bench": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans historic watchmaker clockmaker repair bench drawers wooden period workbench",
+          "outcome": "blocked",
+          "access": "Index returned, direct open failed",
+          "fit": "Direct open failed. No verified matching standalone workbench or free entitlement.",
+          "item": "Clock Shop and Clock Tower Environment",
+          "url": "https://www.fab.com/listings/4f5302a5-6270-40c0-bf8f-7e71deee4b51",
+          "creator": null,
+          "format": "Clockshop environment",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" historic watchmaker clockmaker repair bench drawers wooden period workbench",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Wrong function and height. No fixture or work ledge.",
+          "item": "Historic Medieval Library Bench Wood Old 02",
+          "url": "https://www.fab.com/listings/03c43f08-9d3d-47cc-86b5-f2b7b938c136",
+          "creator": "Quixel Megascans",
+          "format": "Medieval library bench",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ historic watchmaker clockmaker repair bench drawers wooden period workbench",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0 drawer unit. No repair surface, knee opening or vise. Keep the 250 cm custom bench.",
+          "item": "Vintage Wooden Drawer 01 Model",
+          "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+          "creator": "James Ray Cock",
+          "format": "1.7 m wide, about 5k triangles",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view historic watchmaker clockmaker repair bench drawers wooden period workbench",
+          "outcome": "candidate",
+          "access": "Index reviewed",
+          "fit": "Possible material for bench, no purpose-built geometry.",
+          "item": "Wood 090 A",
+          "url": "https://ambientcg.com/view?id=Wood090A",
+          "creator": "ambientCG",
+          "format": "Wood 090 A PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models historic watchmaker clockmaker repair bench drawers wooden period workbench",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Period profile plausible but bulky. Rights, download and protected bench fit unverified.",
+          "item": "Victorian work desk (openable)",
+          "url": "https://sketchfab.com/3d-models/victorian-work-desk-openable-a231f68bf997435c855e36d542f07139",
+          "creator": null,
+          "format": "220.9k triangle openable work desk",
+          "terms": "No grant established",
+          "costUSD": null
+        }
+      }
+    },
+    "tools": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans antique watchmaker bench tools pin vise brass tweezers jewellers screwdriver 3d",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "No verified free entitlement, era or jaw fit. General machinist tool large by clue.",
+          "item": "Machinist's Bench Vise Pack",
+          "url": "https://www.fab.com/listings/d5ba6679-c9dc-431d-b597-191d04a61a41",
+          "creator": null,
+          "format": "FBX and GLB vise pack",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique watchmaker bench tools pin vise brass tweezers jewellers screwdriver 3d",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Full workshop scale, not a watch tool.",
+          "item": "Old Hand Drill",
+          "url": "https://www.fab.com/listings/dcd00b8b-cb86-41f4-9f38-c7db45429274",
+          "creator": "Quixel Megascans",
+          "format": "Old hand drill model",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique watchmaker bench tools pin vise brass tweezers jewellers screwdriver 3d",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0 general-purpose vice. Too large for clue pad. A compact authored clamp fits a remote station better.",
+          "item": "Bench Vice 01 Model",
+          "url": "https://polyhaven.com/a/bench_vice_01",
+          "creator": "Antanas Kep and Yann Kervran",
+          "format": "Rigged bench vice, ~40 cm wide, ~3k tris",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique watchmaker bench tools pin vise brass tweezers jewellers screwdriver 3d",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No precision watchmaking tool model in sample.",
+          "sample": "https://ambientcg.com/?og=1"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique watchmaker bench tools pin vise brass tweezers jewellers screwdriver 3d",
+          "outcome": "reject",
+          "access": "Indexed listing, direct open failed",
+          "fit": "Direct open failed. Dense and noncommercial.",
+          "item": "Tweezers",
+          "url": "https://sketchfab.com/3d-models/tweezers-fcc65c0f495a4e3b91574daa8b674c6c",
+          "creator": "Landessammlungen Niederösterreich",
+          "format": "224.1k triangles, CC BY-NC indexed",
+          "terms": "CC BY-NC indexed, excluded",
+          "costUSD": 0
+        }
+      }
+    },
+    "storage": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans antique watchmaker parts drawers wooden cabinet shop apothecary small compartment storage",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Direct open failed. Labelling risks misleading evidence. Fit and grant unresolved.",
+          "item": "Antique Apothecary Drawer Bank",
+          "url": "https://www.fab.com/listings/b47090c3-eb40-4c10-a684-489bd2233ded",
+          "creator": null,
+          "format": "Apothecary drawer cabinet",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" antique watchmaker parts drawers wooden cabinet shop apothecary small compartment storage",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "No entitlement or fit confirmation. Existing shelf and drawers stay within known volumes.",
+          "item": "Historic Miscellaneous Cabinet Wood Old 01",
+          "url": "https://www.fab.com/listings/45eb7813-770c-4d59-8ac4-7c1d3477aecf",
+          "creator": "Quixel Megascans",
+          "format": "Old wooden cabinet",
+          "terms": "No grant established",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ antique watchmaker parts drawers wooden cabinet shop apothecary small compartment storage",
+          "outcome": "candidate",
+          "access": "Direct public listing viewed",
+          "fit": "CC0 option if bounded inside existing drawers. Blank the labels and keep route edges shut.",
+          "item": "Vintage Wooden Drawer 01 Model",
+          "url": "https://polyhaven.com/a/vintage_wooden_drawer_01",
+          "creator": "James Ray Cock",
+          "format": "1.7 m wide, ~5k triangles, brass label pulls",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view antique watchmaker parts drawers wooden cabinet shop apothecary small compartment storage",
+          "outcome": "candidate",
+          "access": "Index reviewed",
+          "fit": "Wood finish only, no drawer units.",
+          "item": "Wood 093",
+          "url": "https://ambientcg.com/view?id=Wood093",
+          "creator": "ambientCG",
+          "format": "Wood 093 PBR",
+          "terms": "CC0, credit optional, adaptation permitted",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models antique watchmaker parts drawers wooden cabinet shop apothecary small compartment storage",
+          "outcome": "blocked",
+          "access": "Index returned, direct open failed",
+          "fit": "Direct open failed. No verified licence, dimensions or cost.",
+          "item": "Victorian Apothecary Cabinet",
+          "url": "https://sketchfab.com/3d-models/victorian-apothecary-cabinet-944d0b6781af4bc5baf31d69ba40f095",
+          "creator": "RittikaSen",
+          "format": "67.7k triangles",
+          "terms": "No grant established",
+          "costUSD": null
+        }
+      }
+    }
+  },
+  "prior": {
+    "local": "tools/DC021/Scans/scans.json",
+    "material": "tools/DC027/Scans/coverage.json",
+    "retained": {
+      "watch": "tools/DC024/Scans/coverage.json / coverage.watch",
+      "loupe": "tools/DC024/Scans/coverage.json / coverage.loupe",
+      "clock": "tools/DC024/Scans/coverage.json / coverage.clock",
+      "stool": "tools/DC024/Scans/coverage.json / coverage.chair",
+      "glass": "tools/DC025/Scans/coverage.json / coverage.glass",
+      "lights": "tools/DC025/Scans/coverage.json / coverage.light"
+    }
+  },
+  "rights": {
+    "polyhaven": "https://polyhaven.com/license",
+    "ambientCG": "https://docs.ambientcg.com/license/",
+    "fab": "https://www.fab.com/eula. No specific grant assumed. No new terms, purchases or standalone redistribution.",
+    "sketchfab": "Confirm exact licence, download and adaptation rights. CC BY requires credit, original title, source, applicable licence and modifications. Incompatible NC and ND exclusions apply.",
+    "reference": "Museum images are references only. No image or scan included."
+  },
+  "baseline": {
+    "map": "/Game/LivingSutherlandPassage",
+    "map_sha256": "11bb77cefa956d392a82bbd25fc99d8af7d8b0f7bc4a69d7abc44df054139552",
+    "native": "C:/Hackathon/DC031/Stage/Saved/MuirPassage-0E9735BB4FF31F98C3B633BF4CDC31B6",
+    "images": {
+      "Workshop.png": "6c5d5337520f0a98961470e85b585d1198661d9b27d31fd444377b0cb7a5e4ae",
+      "Threshold.png": "398752f491759db24fc7ce6cff23d00e5c87ab561bea4d5d5826bab23451802b",
+      "Watch.png": "56ec0e008040b5e14621484c1819f77d42a482e54d7e4fd7bac491d8d08dd7a2"
+    },
+    "observed": "Workshop shows scuffed wood but shallow broad seams, repeated shelf stock and little distinction between work and display surfaces. Watch shows readable MUIR and two rim marks with the lens clear on the right. Protect this inspection composition and the existing street-to-room lighting transition. DC032 A detail shows broad similar wear across display and work surfaces. The existing bench already has drivers, drawers, clock and paper. Keep small generic tools grouped, let the watch pad read first and ask Story to classify existing readable paper before introducing or changing its content.",
+    "matched": {
+      "C:/Hackathon/DC032/Review/A/Cabinet.png": "649e8a4153e8f45d1b70ef88910108280447969ca5bd30b371a227cdbbbcd10a",
+      "C:/Hackathon/DC032/Review/A/Workbench.png": "17044bf7b6f1fdc1825ae37f72ec0ef3132c3d4f8a129247504bd312c4a2d3d3"
+    }
+  },
+  "layout": {
+    "basis": "UE centimetres from tools/DC024/Art/layout.py, tools/DC025/Art/passage.py and tools/DC030/Motion/Source/MuirPreview/MuirMode.cpp. Confirm against #95 map audit before fitting.",
+    "floor": "Z2 finished surface. Independent visual board geometry can use slightly eased edges and staggered end joints aligned along the room. Starting visual fit 14–22 cm widths, 2–3 mm gaps and staggered lengths. These are design proposals, not measured historical dimensions. No overlays or raised seam at Y480. Preserve threshold, analytical movement floor and stair.",
+    "aisle": "The doorway spans X−25…125 at Y480. At X50 a radius-34 capsule leaves 41 cm on each side before hinge geometry. Keep the centred entry corridor and the direct aisle to the bench clear inside the same furniture footprint. Main room approx X−180…620, Y540…1540. Rear steps remain the existing limit.",
+    "bench": "Keep furniture within bench X280…530, Y540.5…641.5. Working top around Z94.4 before the existing clue relief. Existing seat centres (346,691) and (472,695) with 44 cm collision dimensions. Retain the clear stopping area near (405,770). Keep one compact tool holder and parts tray remote from the inspection view and store bulk in drawers or shelves. Do not extend cabinets, stools or lamp stands into the route.",
+    "watch": "F gate requires Y>642 within 185 cm of (405,620); inspection eye is (405,640,123). Treat MUIR lid, paired marks, aligned lens, baize and the camera view as protected. No similar closed, engraved or nicked watch nearby. Unmarked objects and brief storage positions can suggest work without adding apparent leads. Story approves anything that looks like a clue. Exercise both crossings and F open/close in the reopened build."
+  },
+  "period": [
+    {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8590874/horological-gravers",
+      "source": "Science Museum Group, horological line graver, 2016-488, 1850–1900",
+      "fit": "Steel and wood, small hand-tool scale. Use a simple handle, flattened tang and subdued metal. Image licence is CC BY-NC-SA 4.0, used as reference only."
+    },
+    {
+      "url": "https://www.londonmuseum.org.uk/collections/v/object-277111/lathe-watchmakers-turn/",
+      "source": "London Museum, watchmaker's turn, 82.328/2, 1785–1830",
+      "fit": "Earlier British precedent for a bow-driven clamp-mounted miniature lathe. 26.7 × 9.5 × 8 cm. Supports compact manual tool proportions without proving this particular model in Andrew's shop."
+    }
+  ],
+  "selection": {
+    "floor": "Weathered Planks 200 × 200 cm. D:/Hackathon/Assets/DC021/weathered_planks_{diff,nor_dx,rough}_4k.jpg. Dimitrios Savva and Dario Barresi. CC0. RGB base colour sRGB, normal DX and roughness linear. Use narrow UV crops within a continuous board and stagger fitted ends. Board grooves and roughness should read in raking warm light while sheltered wood stays matte.",
+    "wall": "Retain inherited Lime and use local Stone Brick Wall 001 2.5 m tile only where exposed. C:/Hackathon/DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_{diff,nor_dx,rough}_2k.jpg. Dimitrios Savva, Rico Cilliers, CC0. Avoid mortar seams across plaster patches and bright modern concrete.",
+    "joinery": "Preserve fitted timber, reorient the existing board grain lengthwise on beams, lipping and narrow rails. Reserve clean single-board UVs for bench surfaces. Darken undercuts and let amber light reveal worn touch edges. Subtle tool scuffs belong in roughness first.",
+    "bench": "Refine the original geometry from tools/DC024/Art/workbench.py. Keep small watch tools together in a remote tray. Use low brass hardware and short runners. Existing lamps, lens and clock stay. A weathered oak appearance is an art target, the recommended stock's species is unconfirmed.",
+    "stockUse": "Checked 25 local source files against previous digest records. CC0 three-dimensional candidates verified are existing stool, mantel clock and magnifying lens reference. All are optional stock within their original approved footprints. Closed MUIR watch is authored and protected. Asset visibility from new bindings awaits Art evidence."
+  },
+  "manual": [
+    {
+      "item": "Old Wood Floor",
+      "url": "https://polyhaven.com/a/old_wood_floor",
+      "action": "Only if stock cannot express the board relief, Desktop can use the public 2K JPG diffuse, DirectX normal and roughness downloads. Save to a private DC032 source folder, verify from the official manifest, fit at 3 m width, and map to board geometry before import.",
+      "manifest": "https://api.polyhaven.com/files/old_wood_floor"
+    },
+    {
+      "item": "Fine Grained Wood",
+      "url": "https://polyhaven.com/a/fine_grained_wood",
+      "action": "Optional 2K diffuse, DirectX normal and roughness for bench or joinery if stock cannot deliver. Save outside public Git, verify provider MD5 and use the 60 cm tile.",
+      "manifest": "https://api.polyhaven.com/files/fine_grained_wood"
+    },
+    {
+      "item": "Lime Plaster Wall",
+      "url": "https://www.fab.com/listings/2ef7e48f-aee8-4fac-8cfa-9e151c23fc93",
+      "action": "Live page requires licence selection and purchase flow. Excluded unless Desktop already holds this exact grant and it offers the existing Download control. Keep the inherited Lime finish as the viable route."
+    }
+  ],
+  "stock": {
+    "maps": {
+      "D:/Hackathon/Assets/DC021/weathered_planks_diff_4k.jpg": {
+        "expected": "e270daa7ac5aed9d8c0f55e1bdccb219405ec581d4fabce9eda8785acf5df484",
+        "actual": "e270daa7ac5aed9d8c0f55e1bdccb219405ec581d4fabce9eda8785acf5df484"
+      },
+      "D:/Hackathon/Assets/DC021/weathered_planks_nor_dx_4k.jpg": {
+        "expected": "ef3c80415a63e4b070eadc129bf81c76aea10528334822e558097d91c891c10a",
+        "actual": "ef3c80415a63e4b070eadc129bf81c76aea10528334822e558097d91c891c10a"
+      },
+      "D:/Hackathon/Assets/DC021/weathered_planks_rough_4k.jpg": {
+        "expected": "ba6a0db5c819717792d9727565259c310dd2d55a2a4996258491e8115e581bef",
+        "actual": "ba6a0db5c819717792d9727565259c310dd2d55a2a4996258491e8115e581bef"
+      },
+      "C:/Hackathon/DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg": {
+        "expected": "d0ae8ede03545ce2e7d25e10ec02e789",
+        "actual": "d0ae8ede03545ce2e7d25e10ec02e789"
+      },
+      "C:/Hackathon/DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_nor_dx_2k.jpg": {
+        "expected": "3e61f7f09481b05f5262c04f929ff075",
+        "actual": "3e61f7f09481b05f5262c04f929ff075"
+      },
+      "C:/Hackathon/DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_rough_2k.jpg": {
+        "expected": "c4ca4a5e4525d017c5eb697fa33cb4b1",
+        "actual": "c4ca4a5e4525d017c5eb697fa33cb4b1"
+      },
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_Displacement.png": {
+        "expected": "B247CF6D0E839A88A458CDF5B42EFB931F3E03088FA356397D079285BAE326FC",
+        "actual": "b247cf6d0e839a88a458cdf5b42efb931f3e03088fa356397d079285bae326fc"
+      },
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_NormalDX.png": {
+        "expected": "C8C76D4ABAB6B8DCB6158F8E9E6A95FD06A2E98911E73CD4F0D8B24C9663348F",
+        "actual": "c8c76d4abab6b8dcb6158f8e9e6a95fd06a2e98911e73cd4f0d8b24c9663348f"
+      },
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_Roughness.png": {
+        "expected": "BCB47E42CE82860D15894C6AF8F6A1951337ED05FF6A6569F0E22451630B1414",
+        "actual": "bcb47e42ce82860d15894c6af8f6a1951337ed05ff6a6569f0e22451630b1414"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\wooden_stool_01\\wooden_stool_01_2k.gltf": {
+        "expected": "c02502685cece3b0418bea9e9f7c0861",
+        "actual": "c02502685cece3b0418bea9e9f7c0861"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\wooden_stool_01\\wooden_stool_01.bin": {
+        "expected": "883e9617a69e90be7e19447dca83041c",
+        "actual": "883e9617a69e90be7e19447dca83041c"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\wooden_stool_01\\textures\\wooden_stool_01_rough_2k.jpg": {
+        "expected": "f22525d65238293e60ef7abc720cd5f5",
+        "actual": "f22525d65238293e60ef7abc720cd5f5"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\wooden_stool_01\\textures\\wooden_stool_01_diff_2k.jpg": {
+        "expected": "ee6190745468180c358e2f0c39da8871",
+        "actual": "ee6190745468180c358e2f0c39da8871"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\wooden_stool_01\\textures\\wooden_stool_01_nor_gl_2k.jpg": {
+        "expected": "cdaccb09cc95589de6de34a8e0e3f224",
+        "actual": "cdaccb09cc95589de6de34a8e0e3f224"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\mantel_clock_01\\mantel_clock_01_2k.gltf": {
+        "expected": "fbaa413aa76ce09f60fb939e9d936e0b",
+        "actual": "fbaa413aa76ce09f60fb939e9d936e0b"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\mantel_clock_01\\textures\\mantel_clock_01_nor_gl_2k.jpg": {
+        "expected": "b4e18656156891c1750a5cd52f375fc0",
+        "actual": "b4e18656156891c1750a5cd52f375fc0"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\mantel_clock_01\\textures\\mantel_clock_01_arm_2k.jpg": {
+        "expected": "d899112c43726237f548bc53e5555a46",
+        "actual": "d899112c43726237f548bc53e5555a46"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\mantel_clock_01\\textures\\mantel_clock_01_diff_2k.jpg": {
+        "expected": "46ef16af0abbf676a9c1cdea9346cbc5",
+        "actual": "46ef16af0abbf676a9c1cdea9346cbc5"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\mantel_clock_01\\mantel_clock_01.bin": {
+        "expected": "200740e20c08d0c370b608af6a17e9f9",
+        "actual": "200740e20c08d0c370b608af6a17e9f9"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\magnifying_glass_01_2k.gltf": {
+        "expected": "a6f573c0381a88957d25baf780a45772",
+        "actual": "a6f573c0381a88957d25baf780a45772"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\textures\\magnifying_glass_01_rough_2k.jpg": {
+        "expected": "7078892e66bdc2f499793236752aea1e",
+        "actual": "7078892e66bdc2f499793236752aea1e"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\textures\\magnifying_glass_01_diff_2k.jpg": {
+        "expected": "ba26ad3ed918faf39ac4da96eaae7069",
+        "actual": "ba26ad3ed918faf39ac4da96eaae7069"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\magnifying_glass_01.bin": {
+        "expected": "26b09b8afbfef0965f85b08483afabef",
+        "actual": "26b09b8afbfef0965f85b08483afabef"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\textures\\magnifying_glass_01_arm_2k.jpg": {
+        "expected": "f47e8d2fc4b12c23443ac112e74ff7b6",
+        "actual": "f47e8d2fc4b12c23443ac112e74ff7b6"
+      },
+      "D:\\Hackathon\\Assets\\DC024\\magnifying_glass_01\\textures\\magnifying_glass_01_nor_gl_2k.jpg": {
+        "expected": "2972338c082799e69fdc5a7b9c86fb38",
+        "actual": "2972338c082799e69fdc5a7b9c86fb38"
+      }
+    },
+    "wood": {
+      "Dimitrios Savva": "Photography",
+      "Dario Barresi": "Processing"
+    },
+    "tile": [
+      2,
+      2
+    ],
+    "props": {
+      "pocket_watch": {
+        "source": "https://polyhaven.com/a/pocket_watch",
+        "author": {
+          "PierreB3D": "All"
+        },
+        "license": "CC0",
+        "local": "D:/Hackathon/Assets/DC024/pocket_watch/pocket_watch_2k.gltf",
+        "providerManifest": "https://api.polyhaven.com/files/pocket_watch",
+        "format": "glTF, 2K JPEG, OpenGL normals",
+        "measuredXYZcmYUp": [
+          5.77,
+          7.56,
+          1.56
+        ],
+        "triangles": 15615,
+        "materials": [
+          "pocket_watch",
+          "pocket_watch_glass"
+        ],
+        "nodes": [
+          "pocket_watch_button",
+          "pocket_watch_frame",
+          "pocket_watch_hand_hours",
+          "pocket_watch_ring",
+          "pocket_watch_hand_secondes",
+          "pocket_watch_hand_minutes"
+        ]
+      },
+      "wooden_stool_01": {
+        "source": "https://polyhaven.com/a/wooden_stool_01",
+        "author": {
+          "Kuutti Siitonen": "All"
+        },
+        "license": "CC0",
+        "local": "D:/Hackathon/Assets/DC024/wooden_stool_01/wooden_stool_01_2k.gltf",
+        "providerManifest": "https://api.polyhaven.com/files/wooden_stool_01",
+        "format": "glTF, 2K JPEG, OpenGL normals",
+        "measuredXYZcmYUp": [
+          42.54,
+          43.74,
+          44.24
+        ],
+        "triangles": 10946,
+        "materials": [
+          "wooden_stool_01"
+        ],
+        "nodes": [
+          "wooden_stool_01"
+        ]
+      },
+      "mantel_clock_01": {
+        "source": "https://polyhaven.com/a/mantel_clock_01",
+        "author": {
+          "Yann Kervran": "Rigging",
+          "Rico Cilliers": "Modeling & Texturing"
+        },
+        "license": "CC0",
+        "local": "D:/Hackathon/Assets/DC024/mantel_clock_01/mantel_clock_01_2k.gltf",
+        "providerManifest": "https://api.polyhaven.com/files/mantel_clock_01",
+        "format": "glTF, 2K JPEG, OpenGL normals",
+        "measuredXYZcmYUp": [
+          34.23,
+          16.05,
+          12.62
+        ],
+        "triangles": 25721,
+        "materials": [
+          "mantel_clock_01",
+          "mantel_clock_01_glass"
+        ],
+        "nodes": [
+          "mantel_clock_01",
+          "mantel_clock_01_glass"
+        ]
+      },
+      "magnifying_glass_01": {
+        "source": "https://polyhaven.com/a/magnifying_glass_01",
+        "author": {
+          "Nazar Borodavka": "All"
+        },
+        "license": "CC0",
+        "local": "D:/Hackathon/Assets/DC024/magnifying_glass_01/magnifying_glass_01_2k.gltf",
+        "providerManifest": "https://api.polyhaven.com/files/magnifying_glass_01",
+        "format": "glTF, 2K JPEG, OpenGL normals",
+        "measuredXYZcmYUp": [
+          13.21,
+          27.16,
+          2.67
+        ],
+        "triangles": 7240,
+        "materials": [
+          "magnifying_glass_01",
+          "magnifying_glass_01_lense"
+        ],
+        "nodes": [
+          "magnifying_glass_01"
+        ]
+      },
+      "Leaking018A": {
+        "source": "https://ambientcg.com/view?id=Leaking018A",
+        "author": "ambientCG",
+        "license": "CC0 1.0",
+        "local": "D:/Hackathon/Assets/DC024/Leaking018A/",
+        "providerArchive": "https://ambientcg.com/get?file=Leaking018A_2K-PNG.zip",
+        "format": "2048 square PNG, procedural PBR, no opacity map",
+        "check": "34969 sampled pixels per image, red in 8-bit view. Displacement 0–23, NormalDX 124–132, Roughness 5–41. Read as linear data. Low displacement suggests amplifying a derived mask in a material instance."
+      }
+    }
+  },
+  "verification": "Verify the matched Workshop, Threshold, Bench and Watch images when Art and Desktop supply them. Confirm floorboard joints, sheltered wall and wear, bench work zones, readable watch/title/nicks and unchanged navigable margins. No Stage writes, engine operations, asset acquisition or claim of reopened DC032 evidence."
+}

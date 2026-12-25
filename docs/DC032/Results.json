@@ -1,0 +1,44 @@
+{
+  "baseline_map_sha256": "11bb77cefa956d392a82bbd25fc99d8af7d8b0f7bc4a69d7abc44df054139552",
+  "selected_map": "/Game/WorkshopFinishSutherlandPassage",
+  "selected_map_sha256": "dcf4df9b758bb9f855915ad15e02fb5d86f1b20e72d1983a6a19ff038b84a957",
+  "fixed_step_route": {
+    "passed": true,
+    "samples": 1128,
+    "updates_per_second": 30,
+    "crossings": 2,
+    "dedicated_blockers": 31,
+    "opening_capsule_margin_cm": 39,
+    "watch_test_range_cm": 152.14
+  },
+  "recording": {
+    "duration_seconds": 36.93,
+    "resolution": [1920, 1080],
+    "frames_per_second": 15,
+    "encoded_frames": 554,
+    "held_frames": 4,
+    "audio": false,
+    "route_passed": true
+  },
+  "performance": {
+    "gpu": "NVIDIA RTX A4500",
+    "resolution": [1920, 1080],
+    "renderer": "DX12 SM6, software Lumen, VSM",
+    "samples": 900,
+    "texture_streaming_settled_frames": 515,
+    "mean_fps": 43.11,
+    "frame_time_ms": {"median": 20.23, "p95": 26.82, "peak": 445.87},
+    "gpu_time_ms": {"median": 13.83, "p95": 15.61},
+    "local_gpu_memory_median_mb": 4178.53,
+    "frames_above_33_33ms": 12,
+    "vsm_queue_overflows": 1,
+    "conditions": "Real-time automated route with streaming, native screenshots and a separate background Windows cook"
+  },
+  "art_review": {
+    "target": 7,
+    "design": 6.8,
+    "qa": 6.6,
+    "independent_visual": 6.6,
+    "target_met": false
+  }
+}

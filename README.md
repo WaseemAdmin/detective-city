@@ -1,5 +1,7 @@
 # Detective City
 
+[DC032 workshop advisor review](docs/DC032/README.md) compares Andrew Sutherland's rebuilt floor, materials and inventory with DC031. The reopened Unreal route passed entry, MUIR watch inspection and the return to the street. Independent visual scores remain below the 7/10 target. Review the playable workshop and the Windows packaging findings before the next production decision.
+
 [DC031 living street review](docs/DC031/README.md) examines a parked freight team, resident activity and spatial rain in the existing Unreal neighborhood. Review the playable benchmark and its remaining cast and animation gaps before deciding on wider production.
 
 [DC030 character review](docs/DC030/README.md) compares Daniel Muir's fitted wardrobe, calibrated foot contact and camera framing in the retained DC029 street. Both instrumented routes passed. The independent character scores remain below the 7/10 goal. The playable study is ready for director review.

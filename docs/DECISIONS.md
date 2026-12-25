@@ -2,6 +2,8 @@
 
 ## Recorded decisions
 
+On 25 December 2026 the director provisionally retained DC031 at `8e9a2fb` and authorized [DC032](DC032/README.md) to rebuild Andrew Sutherland's workshop in an isolated Unreal map. Preserve the playable street, the open preview route and the MUIR watch inspection. Verify local Windows Development packaging separately. Review the reopened workshop before accepting the art or authorizing another milestone.
+
 On 25 December 2026 the director retained DC028 B as the foundation and authorized [DC029](DC029/README.md) at `a72ef7b` for lighting, material response and limited repairs. Keep the existing renderer for play, isolate the hardware comparison and preserve prior maps, identity and investigation. Wider reconstruction and new character work await a separate decision.
 
 On 24 December 2026 the owner approved [DC-026](../tools/DC026/README.md) at `c2fb003` for a visual comparison of the existing 1890 street. This supersedes the earlier proposal to expand interaction in this milestone. The warmed DC025 view shows a flat facade blocking the lane, repetitive paving and a dark shop threshold. Keep the 10 × 15 m route and matched camera fixed so changes to depth, drainage and light can be judged during play. Preserve DC025 and limit the isolated build to one integration and one correction for demonstrated defects. Further work needs a separate decision.

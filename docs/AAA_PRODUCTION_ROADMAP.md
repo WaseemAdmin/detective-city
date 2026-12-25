@@ -10,7 +10,7 @@ Follow [project rules](../AGENTS.md), the [development skill](../.agents/skills/
 
 ## Proposed phases
 
-**DC029 update.** Waseem retained the [DC028 street](DC028/README.md) as the foundation for an isolated [lighting and material benchmark](DC029/README.md). Judge the normal camera against C alongside measured frame time, streaming, contact and watch visibility. Director review precedes expansion. Character, horse and NPC production remain separate.
+**DC030 update.** Waseem retained the [DC029 software-rendered street](DC029/README.md) for a separate [Daniel character benchmark](DC030/README.md). Review silhouette, clothing, foot contact and camera framing in the existing playable route. The study leaves horse, carriage and NPC work for a separate decision.
 
 | Phase | Work and exit evidence |
 |---|---|

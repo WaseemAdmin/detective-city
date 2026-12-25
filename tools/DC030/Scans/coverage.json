@@ -1,0 +1,725 @@
+{
+  "revision": "DC030 / 07f2dd4 / Design #89 / GPT-6.2 Sol",
+  "scope": "Detective Daniel Muir, age 23, fictional Edinburgh 1890. Original Daniel body, head, grooms and existing project rig. Direct owner approval covers garment reconstruction and motion work. Art owns fit and editor assets, Gameplay owns controller checks and Desktop owns captures and final integration.",
+  "coverageMethod": "Ten categories across general Fab, Quixel Megascans, Poly Haven, ambientCG and Sketchfab. Fifty domain-limited queries returned, plus three Fab refinements. Directly opened plausible leads separately. The table records the strongest inspected result or the reason for a miss. Blocked means usable access or rights remain unverified and is excluded from successful searches. Rejected items have the wrong cut, surface, purpose or fit. A material listing is not wearable evidence. No downloads, account actions or new entitlements.",
+  "counts": {
+    "blocked": 22,
+    "material": 8,
+    "reject": 9,
+    "miss": 11
+  },
+  "prior": {
+    "register": "tools/DC023/Scans/coverage.json",
+    "sha256": "79cef9258e75945d65522c9448a1586171ffc3c4d6c6d23a13f24670eb4624f5",
+    "notes": "Prior register includes 45 indexed queries and no acquired external wardrobe. DC023 missing assembly was historical. Use the existing approved Daniel assets per DC030 authorization.",
+    "fit": "tools/DC023/Wardrobe/README.md",
+    "correction": "tools/DC023/Wardrobe/Correction/"
+  },
+  "baseline": {
+    "map": "/Game/LightingFinalSutherlandPassage",
+    "sha256": "27388003ea4160e0cb4c406219b115b6364e790a3176c5d58353f9cc315bf59f",
+    "reference": "docs/Edinburgh/C.png",
+    "reference_sha256": "aa876959c07ad7aedec65992a173c145c003b93e80487e9ee90170533076e814",
+    "play_sha256": "c835a664f27ad3f72deb2854ef19f26399e2f351e05794c207a88af986512dfc",
+    "matched_sha256": "b2c9cd029d4329c20fb2e8d176202e2162f1d7f7e269129bd8f8c2a607f0a2d1",
+    "observed": "Final rear views keep the right-shoulder to left-hip strap. Compared with C, the sleeve reads as a broad smooth cylinder, the coat back has few tension folds and the hem has too little separation at the stride. Boot sole contact through gait cannot be inferred. Rear screenshots cannot verify the shirt, waistcoat or neckwear."
+  },
+  "references": [
+    {
+      "url": "https://fashionhistory.fitnyc.edu/1890-1899/",
+      "fit": "Menswear section supports tall bowler proportions, narrow tailoring and formal neck details. Use C for exact character silhouette, not formal dress conventions alone."
+    },
+    {
+      "url": "https://www.nationalgalleries.org/art-and-artists/29868/high-street-edinburgh-about-1890",
+      "fit": "Prior DC023 date and street reference. No dimensions inferred or photograph imported."
+    }
+  ],
+  "rights": {
+    "polyhaven": "https://polyhaven.com/license",
+    "ambientCG": "https://docs.ambientcg.com/license/",
+    "fab": "https://www.fab.com/eula. No asset-specific grant assumed from a free price. Verify existing grant before acquisition and keep standalone packages private.",
+    "sketchfab": "Verify exact licence version and access first. CC BY adaptations need creator, title, source, applicable licence and a note on changes. Exclude incompatible NC or ND terms.",
+    "local": "Original project design and private Daniel assets. Use within the approved workspace. Installed clips remain in the MetaHuman plugin. No extraction for public distribution."
+  },
+  "runnersUp": [
+    {
+      "url": "https://www.fab.com/listings/b910abee-3189-4396-9bd2-d8ce57b7bb88",
+      "creator": "Epic Games",
+      "item": "MetaHuman Chelsea Boots",
+      "rig": "Parametric outfit, colour controls and LODs, assembly and source-size fit required.",
+      "tradeoff": "Free download control seen. No local entitlement established and elastic gore differs from laced brief."
+    },
+    {
+      "url": "https://sketchfab.com/3d-models/old-leather-bag-45fccda8e74a4127b6a5c660dd1a86dd",
+      "creator": "irs1182",
+      "item": "Old leather bag",
+      "rig": "4.8k triangles from earlier index. No strap or binding confirmation.",
+      "tradeoff": "Direct open failed. Exact licence version and dimensions unverified."
+    },
+    {
+      "url": "https://www.fab.com/listings/201339db-08fc-4b6a-a332-0c9142bbb430",
+      "item": "Mocap Actions & Balance Pack",
+      "rig": "FBX with advertised in-place variants for some takes.",
+      "tradeoff": "Live purchase flow. Beam and door actions do not clear everyday walking or foot contact."
+    }
+  ],
+  "recommendation": {
+    "geometry": "No external wearable passed rights, era, construction and binding together. Use approved fitted originals and reconstruct demonstrated defects. Reuse measured DC023 pattern references and the corrected private source available to Art. The base and corrected FBX and fit.json names are visible under C:/Hackathon/DC023/Wardrobe, but private contents and digests could not be read in this session. Art owns input verification.",
+    "coat": "Fit the sleeve cap to the shoulder and build elbow ease in stride. Use diffuse with restrained contrast, broad fibre sheen and a narrow damp accent across shoulders. Preserve the two-button half-belt and open vent. Give the hem enough lateral clearance for front and reverse stride and avoid a uniformly stiff edge.",
+    "layers": "Fit waistcoat over shirt with independent ease. Keep a crisp white collar edge and narrow dark tied neckwear. Check head rotation and lapel opening in neutral. Turn wool grain with pattern pieces and keep trouser rise, crease, knee and cuff break visible.",
+    "boots": "Keep a rounded lace-up upper, separately readable welt, heel and tread. Reuse the approved foot rig. Measure actual planted surfaces in foot and ball coordinates after dressing. DC023 base sole extension 2.58 cm is historical and cannot substitute for DC030 heel or toe offset.",
+    "head": "Keep felt brim compact, with a thin edge and distinct hatband. Maintain groom silhouette and check nape and temples in neutral, turn and dusk profile.",
+    "bag": "Retain right-shoulder to left-hip path. Prior pattern used a 32.4 mm strap. Check the strap lies on both coat and shoulder in motion, then resolves into independent loops and subdued brass fittings. Check left hand clears the bag and coat vent in stride.",
+    "surface": "Surface candidates are optional and unacquired. Diffuse uses sRGB. Roughness, AO and height are linear. Decode normals with the appropriate tangent convention. For hero cloth two 2K scalar or colour maps at BC4/BC1 plus BC5 normal would cost about 10.7 MiB with mips. The actual engine compression and residency remain unknown.",
+    "verification": "Compare neutral front/profile/rear, full-body dusk at the same camera and start, cadence, stop, turn and reverse from Desktop evidence. Inspect silhouette, face and hair, interlayer penetration, planted heel and toe, camera, fixed route and watch. Record LODs, actual material slots and reopened captures before accepting."
+  },
+  "motion": {
+    "root": "/MetaHumanCharacter/Optional/Animation/UEFNAnimPreset/Locomotion/",
+    "installedRoot": "C:/Users/Shadow/Epic Games/UE_5.9/Engine/Plugins/MetaHuman/MetaHumanCharacter/Content/Optional/Animation/UEFNAnimPreset/Locomotion",
+    "onDisk": [
+      {
+        "Name": "AS_MH_Neutral_Walk_Loop_B.uasset",
+        "Length": 827061
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Loop_F.uasset",
+        "Length": 824259
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Loop_LR.uasset",
+        "Length": 822024
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Loop_RL.uasset",
+        "Length": 821787
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Start_B_Lfoot.uasset",
+        "Length": 734777
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Start_F_Rfoot.uasset",
+        "Length": 761348
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Start_LR_Lfoot.uasset",
+        "Length": 711304
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Start_RL_Rfoot.uasset",
+        "Length": 716298
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Stop_B_Rfoot.uasset",
+        "Length": 641854
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Stop_F_Lfoot.uasset",
+        "Length": 625993
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Stop_LR_Lfoot.uasset",
+        "Length": 780863
+      },
+      {
+        "Name": "AS_MH_Neutral_Walk_Stop_RL_Rfoot.uasset",
+        "Length": 807111
+      }
+    ],
+    "use": "Existing DC025 MuirPose.cpp references the local F and B loops. F start, loop and stop plus B/LR/RL variants are on disk. Design has not loaded the assets or established turn compatibility, root displacement, phase or contact. Keep speed and collision with Gameplay."
+  },
+  "alternatives": {
+    "shape": "Local fitted reconstruction can proceed under the existing approval. No outside package is a dependency.",
+    "conditional": "If Desktop already has a cleared period candidate, verify actual contents, licence, LODs and Daniel binding before reconsidering. Treat acquired surfaces and wearable replacements separately."
+  },
+  "coverage": {
+    "coat": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free 1890 Victorian men's wool overcoat frock coat",
+          "refined": "site:fab.com/listings Victorian wool overcoat tailored long coat MetaHuman -Quixel",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Best listed long coat and waistcoat. Live purchase flow. Separation and weights unverified.",
+          "item": "Victorian Formal Suit Tailored Coat Vest Shirt Elegant Professional Set",
+          "url": "https://www.fab.com/listings/8e906437-c84f-41a3-8060-0152bdc9d1b4",
+          "creator": "OF Studio",
+          "format": "MHPKG/FBX/OBJ",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" 1890 Victorian men's wool overcoat frock coat PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Surface only, grant unknown.",
+          "item": "Fabric Clothes Wool Plain Weave Dark Brown",
+          "url": "https://www.fab.com/listings/b9ad9534-9f0e-447f-bd1e-a55a2f49aa17",
+          "creator": "Quixel Megascans",
+          "format": "25 cm wool PBR",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ 1890 Victorian men's wool overcoat frock coat PBR material or model",
+          "outcome": "material",
+          "access": "Direct listing viewed",
+          "fit": "Modern blend. Fine normal and roughness only.",
+          "item": "Poly Wool Herringbone Texture",
+          "url": "https://polyhaven.com/a/poly_wool_herringbone",
+          "creator": "colormass and Rico Cilliers",
+          "format": "27.008 × 27.57 cm PBR",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view 1890 Victorian men's wool overcoat frock coat PBR material or model",
+          "outcome": "material",
+          "access": "Direct listing viewed",
+          "fit": "Orange-red diffuse needs replacement with charcoal tint.",
+          "item": "Fabric 085",
+          "url": "https://ambientcg.com/view?id=Fabric085",
+          "creator": "ambientCG",
+          "format": "Photometric stereo wool PBR",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable 1890 Victorian men's wool overcoat frock coat",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "1830s skirt and waist.",
+          "item": "1830s Frock Coat (Unbuttoned)",
+          "url": "https://sketchfab.com/3d-models/1830s-frock-coat-unbuttoned-bb2d52721c394447904afa41f70ca56c",
+          "creator": "Digital Dressmaker",
+          "format": "36.1k triangles, CC BY shown",
+          "licence": "CC BY shown. Exact licence version unverified. Verify credit, source, terms and changes before use.",
+          "costUSD": null
+        }
+      }
+    },
+    "waistcoat": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian men's tailored waistcoat wool vest",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Live open failed. Separate vest unverified.",
+          "item": "Light Formal Victorian Suit Tailored Coat Vest Elegant Executive Outfit",
+          "url": "https://www.fab.com/listings/fe7fa4c8-a8c6-448a-84e4-86feefa10c0d",
+          "creator": "OF Studio",
+          "format": "Layered suit",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian men's tailored waistcoat wool vest PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Wrong fibre and no grant.",
+          "item": "Fabric Clothes Cotton Polyester Twill Weave Black",
+          "url": "https://www.fab.com/listings/ba9267de-441e-4cd5-9b85-cc279fd9634f",
+          "creator": "Quixel Megascans",
+          "format": "25 cm cotton/polyester twill",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian men's tailored waistcoat wool vest PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No fitted vest.",
+          "sample": "https://docs.polyhaven.com/en/technical-standards/textures"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian men's tailored waistcoat wool vest PBR material or model",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Vest tag supplies no fitted geometry.",
+          "item": "Fabric 049",
+          "url": "https://ambientcg.com/view?id=Fabric049",
+          "creator": "ambientCG",
+          "format": "Polyester surface",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian men's tailored waistcoat wool vest",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live listing, no verified download or weights.",
+          "item": "Waistcoat",
+          "url": "https://sketchfab.com/3d-models/waistcoat-e9f974edbd1e428daaede035e5bf201d",
+          "creator": null,
+          "format": "329.1k triangles",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        }
+      }
+    },
+    "shirt": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian mens shirt stiff standing collar detachable",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Modern rolled sleeves and open band omit stiff standing collar.",
+          "item": "Olive Casual Work Shirt with Band Collar and Rolled Sleeves Utility Style",
+          "url": "https://www.fab.com/listings/c762dfb7-3b4c-4eea-9c8c-f2675ab2afc2",
+          "creator": "OF Studio",
+          "format": "Work shirt",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian mens shirt stiff standing collar detachable PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Dark gray surface only.",
+          "item": "Fabric Clothes Cotton Twill Weave Dark Gray",
+          "url": "https://www.fab.com/listings/0d239be9-d45d-41c9-947c-831dca389d36",
+          "creator": "Quixel Megascans",
+          "format": "25 cm cotton twill",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian mens shirt stiff standing collar detachable PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No standing collar garment.",
+          "sample": "https://docs.polyhaven.com/en/technical-standards/textures"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian mens shirt stiff standing collar detachable PBR material or model",
+          "outcome": "material",
+          "access": "Index reviewed",
+          "fit": "Use for surface only. Keep collar edge thickness.",
+          "item": "Fabric 001",
+          "url": "https://ambientcg.com/view?id=Fabric001",
+          "creator": "ambientCG",
+          "format": "White fabric PBR",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian mens shirt stiff standing collar detachable",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Live open failed. Separate layers unverified.",
+          "item": "Victorian Outfit",
+          "url": "https://sketchfab.com/3d-models/victorian-outfit-6cbbe64f31d149cebc9d9d99658fca03",
+          "creator": "Vasian-Digital3D",
+          "format": "CC BY indexed, 247.3k triangles, Character Creator rig",
+          "licence": "CC BY shown. Exact licence version unverified. Verify credit, source, terms and changes before use.",
+          "costUSD": null
+        }
+      }
+    },
+    "neckwear": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian mens narrow tie cravat neckwear",
+          "refined": "site:fab.com/listings Victorian necktie cravat tie free 3d model -Quixel",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Modern loose prop, no knot on a wearer.",
+          "item": "Tie V2 - Untied Classic Red Necktie",
+          "url": "https://www.fab.com/listings/2d4cd460-e4e4-4cb9-a7b7-4efe5be18e7c",
+          "creator": "BeshMesh",
+          "format": "Untied red necktie model",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian mens narrow tie cravat neckwear PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Surface only and no grant.",
+          "item": "Plain Weave Cotton",
+          "url": "https://www.fab.com/listings/12b55557-213e-4e45-b324-d17c22cc7ced",
+          "creator": "Quixel Megascans",
+          "format": "100 cm cotton PBR",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian mens narrow tie cravat neckwear PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No neckwear in reviewed hits.",
+          "sample": "https://docs.polyhaven.com/en/technical-standards/textures"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian mens narrow tie cravat neckwear PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No neckwear or dedicated surface.",
+          "sample": "https://ambientcg.com/view"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian mens narrow tie cravat neckwear",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Renaissance ruff has wrong form.",
+          "item": "Renaissance Victorian Neck Ruff - Buy Royalty Free 3D model by 3dia [f48e6b8] - Sketchfab Store",
+          "url": "https://sketchfab.com/3d-models/renaissance-victorian-neck-ruff-f48e6b88544d4a2eab2ebdf992a25603",
+          "creator": "3dia",
+          "format": "9.2k triangle store mesh",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        }
+      }
+    },
+    "trousers": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian men's wool high waist straight trousers",
+          "refined": "site:fab.com/listings formal dress pants MetaHuman trousers wool -Quixel",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "DC023 purchase flow. Modern rise and break.",
+          "item": "Formal Dress Pants - Metahuman Compatible",
+          "url": "https://www.fab.com/listings/cf13337f-fba0-46c9-85ef-a71db91f2c6d",
+          "creator": "2AwesomeWork",
+          "format": "MHPKG, Epic skeleton, 26,839 LOD0 vertices",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian men's wool high waist straight trousers PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Surface only and no grant.",
+          "item": "Fabric Clothes Wool Plain Weave Brown",
+          "url": "https://www.fab.com/listings/100cc139-f92f-4068-a369-0576899a480d",
+          "creator": "Quixel Megascans",
+          "format": "100 cm wool PBR",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian men's wool high waist straight trousers PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No wearable trousers.",
+          "sample": "https://polyhaven.com/?trk=public_profile__posts-text"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian men's wool high waist straight trousers PBR material or model",
+          "outcome": "material",
+          "access": "Index reviewed",
+          "fit": "Check hue and fibre scale before use.",
+          "item": "Fabric 086",
+          "url": "https://ambientcg.com/view?id=Fabric086",
+          "creator": "ambientCG",
+          "format": "Wool surface",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian men's wool high waist straight trousers",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Same inaccessible suit. Trouser layer and weights unverified.",
+          "item": "Victorian Outfit",
+          "url": "https://sketchfab.com/3d-models/victorian-outfit-6cbbe64f31d149cebc9d9d99658fca03",
+          "creator": "Vasian-Digital3D",
+          "format": "CC BY indexed, Character Creator rig",
+          "licence": "CC BY shown. Exact licence version unverified. Verify credit, source, terms and changes before use.",
+          "costUSD": null
+        }
+      }
+    },
+    "boots": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian men's lace up ankle boots leather",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Live open failed. Rig, sole landmarks and separate feet unverified.",
+          "item": "Victorian Boot Pack",
+          "url": "https://www.fab.com/listings/65f90ddb-4336-4d12-b561-5654f187d990",
+          "creator": null,
+          "format": "Victorian boot and accessory pack",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian men's lace up ankle boots leather PBR material or model",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "No welt or sole geometry.",
+          "item": "Leather",
+          "url": "https://www.fab.com/listings/029834fd-606a-4661-9129-92e31106ab76",
+          "creator": "Quixel Megascans",
+          "format": "29 cm leather PBR",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian men's lace up ankle boots leather PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No suitable urban boots. DC023 rubber wellies rejected.",
+          "sample": "https://docs.polyhaven.com/en/technical-standards/textures"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian men's lace up ankle boots leather PBR material or model",
+          "outcome": "material",
+          "access": "Direct listing viewed",
+          "fit": "Brown leather. Darken, retain subtle scuffs.",
+          "item": "Leather 014",
+          "url": "https://ambientcg.com/view?id=Leather014",
+          "creator": "ambientCG",
+          "format": "Approximation PBR, 2K PNG pack 59 MB",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian men's lace up ankle boots leather",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Promising cut. Live open failed. Source format and rights unverified.",
+          "item": "Men's Black Lace-up Ankle Boots",
+          "url": "https://sketchfab.com/3d-models/mens-black-lace-up-ankle-boots-80bcccf6937447c19cd54c53c99ca429",
+          "creator": null,
+          "format": "7.1k triangles",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        }
+      }
+    },
+    "bowler": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free Victorian black felt bowler derby hat",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Live open failed. Stylized circus variants. Brim and crown fit unverified.",
+          "item": "Victorian Bowler Pack",
+          "url": "https://www.fab.com/listings/783e1668-1656-4a00-92c3-3bb29bd38100",
+          "creator": null,
+          "format": "FBX and GLB variants",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian black felt bowler derby hat PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Only bowls and related props.",
+          "sample": "https://www.fab.com/listings/7add130d-69bd-4d61-85a4-91845757e070"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian black felt bowler derby hat PBR material or model",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "No bowler. Prior fisherman hat is the wrong crown and brim.",
+          "sample": "https://polyhaven.com/about-contact"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian black felt bowler derby hat PBR material or model",
+          "outcome": "material",
+          "access": "Direct listing viewed",
+          "fit": "Live-verified stronger DC023 surface lead than Fabric004. Darken the nap.",
+          "item": "Fabric 034",
+          "url": "https://ambientcg.com/view?id=Fabric034",
+          "creator": "ambientCG",
+          "format": "Fabric034 grey felt PBR, 2K PNG pack 64 MB",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable Victorian black felt bowler derby hat",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Direct response did not establish download. Verify licence version, brim and groom clearance.",
+          "item": "Bowler Hat",
+          "url": "https://sketchfab.com/3d-models/bowler-hat-3c3f5bfb98284924a70cf410ab532bc9",
+          "creator": "Joycestick",
+          "format": "2k triangles, CC BY indexed",
+          "licence": "CC BY shown. Exact licence version unverified. Verify credit, source, terms and changes before use.",
+          "costUSD": null
+        }
+      }
+    },
+    "satchel": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free vintage leather flap satchel shoulder bag Victorian",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Free listing. Plague-era kit, no verified grant, sling or weighting.",
+          "item": "Buckled Leather Satchel - Free",
+          "url": "https://www.fab.com/listings/4d5e911a-765d-4575-bc1b-51e747d39528",
+          "creator": "WonderFuel",
+          "format": "FBX/GLB, about 10k triangles, packed PBR",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": 0
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" vintage leather flap satchel shoulder bag Victorian",
+          "outcome": "blocked",
+          "access": "Index reviewed",
+          "fit": "Hard hand luggage lacks shoulder sling.",
+          "item": "Historic Mansion Decorative Suitcase Leather Old",
+          "url": "https://www.fab.com/listings/818ae59a-ed14-437d-87ca-9c2af2438711",
+          "creator": "Quixel Megascans",
+          "format": "Suitcase scan",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ vintage leather flap satchel shoulder bag Victorian",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Hard shell and hand carry unsuitable.",
+          "item": "Vintage Suitcase Model",
+          "url": "https://polyhaven.com/a/vintage_suitcase",
+          "creator": "Poly Haven",
+          "format": "CC0 suitcase model",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view vintage leather flap satchel shoulder bag Victorian",
+          "outcome": "material",
+          "access": "Direct listing viewed",
+          "fit": "Surface option for original flap and gusset.",
+          "item": "Leather 014",
+          "url": "https://ambientcg.com/view?id=Leather014",
+          "creator": "ambientCG",
+          "format": "Leather014 PBR",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable vintage leather flap satchel shoulder bag Victorian",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live listing, download and rights unverified. Heavy for hip prop.",
+          "item": "Vintage Satchel Bag",
+          "url": "https://sketchfab.com/3d-models/vintage-satchel-bag-93dbd41bb0f549e2bb3bd3c0afd143d9",
+          "creator": "Paridha Singh",
+          "format": "104.2k triangles",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        }
+      }
+    },
+    "fittings": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free leather strap brass buckle keeper historic",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "No separate verified hardware, licence grant or weighting.",
+          "item": "Buckled Leather Satchel - Free",
+          "url": "https://www.fab.com/listings/4d5e911a-765d-4575-bc1b-51e747d39528",
+          "creator": "WonderFuel",
+          "format": "Satchel and buckle mesh",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": 0
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" leather strap brass buckle keeper historic",
+          "outcome": "blocked",
+          "access": "Index returned; direct open failed",
+          "fit": "Live open failed. Leather surface cannot supply buckle or shoulder topology.",
+          "item": "Old Leather Belt",
+          "url": "https://www.fab.com/listings/f2fb6cf1-bd8c-4588-96d8-e59b7298a786",
+          "creator": "Quixel Megascans",
+          "format": "2 m × 25 cm scan",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ leather strap brass buckle keeper historic",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Sized for paper, no load-bearing strap.",
+          "item": "Binder Notebook Model",
+          "url": "https://polyhaven.com/bg/a/binder_notebook",
+          "creator": "Poly Haven",
+          "format": "CC0 notebook hardware",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view leather strap brass buckle keeper historic",
+          "outcome": "material",
+          "access": "Index reviewed",
+          "fit": "Requires independent metalwork and strap attachments.",
+          "item": "Leather 028",
+          "url": "https://ambientcg.com/view?id=Leather028",
+          "creator": "ambientCG",
+          "format": "Leather surface",
+          "licence": "CC0. Credit optional, adaptation and redistribution allowed.",
+          "costUSD": 0
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable leather strap brass buckle keeper historic",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Medieval and too dense for a small clasp.",
+          "item": "Buckle and Strap-end, Caerlaverock Castle",
+          "url": "https://sketchfab.com/3d-models/buckle-and-strap-end-caerlaverock-castle-02dfb70e71af46cfa216a9a87d1bb63f",
+          "creator": null,
+          "format": "186.7k triangle historical scan",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": null
+        }
+      }
+    },
+    "motion": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans free realistic male forward walk start stop turn animation root motion",
+          "outcome": "blocked",
+          "access": "Direct listing viewed",
+          "fit": "Live free sample. Cover and stairs loops do not supply a matched forward start, loop, stop and turn set.",
+          "item": "Free Sample Animation Set",
+          "url": "https://www.fab.com/listings/5b737d10-b4cd-4294-8f6b-757b9088039d",
+          "creator": "VanillaLoop",
+          "format": "15 FBX/UE clips, root or in-place by clip",
+          "licence": "Listing grant unverified. No new terms accepted.",
+          "costUSD": 0
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" realistic male forward walk start stop turn animation root motion",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Environment and tree scans.",
+          "sample": "https://www.fab.com/listings/2e11a225-a6ea-4781-a3e1-fe975b461894"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ realistic male forward walk start stop turn animation root motion",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Root textures and props.",
+          "sample": "https://polyhaven.com/a/roots"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view realistic male forward walk start stop turn animation root motion",
+          "outcome": "miss",
+          "access": "Index reviewed",
+          "fit": "Materials and documentation.",
+          "sample": "https://docs.ambientcg.com/license/"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models downloadable realistic male forward walk start stop turn animation root motion",
+          "outcome": "reject",
+          "access": "Index reviewed",
+          "fit": "Animated whole character, no verified Daniel-compatible transitions.",
+          "item": "Nathan Animated 003 - Walking 3D Man",
+          "url": "https://sketchfab.com/3d-models/nathan-animated-003-walking-3d-man-143a2b1ea5eb4385ae90a73657aca3bc",
+          "creator": "Renderpeople",
+          "format": "21.5k triangles, CC BY shown",
+          "licence": "CC BY shown. Exact licence version unverified. Verify credit, source, terms and changes before use.",
+          "costUSD": null
+        }
+      }
+    }
+  }
+}

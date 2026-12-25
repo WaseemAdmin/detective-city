@@ -1,0 +1,44 @@
+{
+  "A-Street": {
+    "samples": 180,
+    "settled_frames": 180,
+    "FrameTime": {
+      "median": 20.976399999999998,
+      "p95": 25.5616,
+      "peak": 31.1301
+    },
+    "mean_fps": 46.96564001604033,
+    "frames_over_33_33ms": 0,
+    "GPUTime": {
+      "median": 13.2957,
+      "p95": 14.2394,
+      "peak": 14.6046
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4101.6367,
+      "p95": 4101.6992,
+      "peak": 4101.6992
+    }
+  },
+  "B-Street": {
+    "samples": 180,
+    "settled_frames": 180,
+    "FrameTime": {
+      "median": 21.73595,
+      "p95": 27.8027,
+      "peak": 33.0951
+    },
+    "mean_fps": 45.37011579360953,
+    "frames_over_33_33ms": 0,
+    "GPUTime": {
+      "median": 13.088899999999999,
+      "p95": 14.0684,
+      "peak": 14.7417
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4099.3867,
+      "p95": 4099.6992,
+      "peak": 4099.6992
+    }
+  }
+}

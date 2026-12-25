@@ -1,0 +1,44 @@
+{
+  "RouteA": {
+    "samples": 900,
+    "settled_frames": 636,
+    "FrameTime": {
+      "median": 21.35865,
+      "p95": 28.0254,
+      "peak": 425.2091
+    },
+    "mean_fps": 41.210604173465654,
+    "frames_over_33_33ms": 17,
+    "GPUTime": {
+      "median": 13.3071,
+      "p95": 15.0837,
+      "peak": 18.2177
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4166.1562,
+      "p95": 4166.5312,
+      "peak": 4192.3906
+    }
+  },
+  "RouteB": {
+    "samples": 900,
+    "settled_frames": 697,
+    "FrameTime": {
+      "median": 19.00175,
+      "p95": 23.5807,
+      "peak": 365.1306
+    },
+    "mean_fps": 47.40175920884904,
+    "frames_over_33_33ms": 6,
+    "GPUTime": {
+      "median": 13.175049999999999,
+      "p95": 14.6855,
+      "peak": 23.9293
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4250.5859,
+      "p95": 4250.5859,
+      "peak": 4315.5547
+    }
+  }
+}

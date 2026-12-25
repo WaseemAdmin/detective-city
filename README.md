@@ -1,5 +1,7 @@
 # Detective City
 
+[DC030 character review](docs/DC030/README.md) compares Daniel Muir's fitted wardrobe, calibrated foot contact and camera framing in the retained DC029 street. Both instrumented routes passed. The independent character scores remain below the 7/10 goal. The playable study is ready for director review.
+
 [DC029 lighting review](docs/DC029/README.md) shows the reopened Unreal street, practical lighting, wet paving and matched cameras. The corrected third-person view averaged 47.75 fps across 400 settled frames. Independent visual scores vary and the 6.5 target remains open. Next, inspect the playable study before deciding on further work.
 
 [DC028 environment review](docs/DC028/README.md) compares the isolated Unreal street with DC027 and reference C. The route and watch test passed. The visual target remains open. Director review precedes any wider reconstruction.

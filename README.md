@@ -1,5 +1,7 @@
 # Detective City
 
+The [production roadmap](docs/AAA_PRODUCTION_ROADMAP.md) defines the visual review process. Phase 0 reopened local DC027 at 1920 × 1080. Muir's foot contact and framing remain open. The proposed next study requires director approval.
+
 ## DC-026 · Clockmaker Street in the rain
 
 The [street comparison](tools/DC026/README.md) uses the warmed DC025 view and [C](docs/Edinburgh/C.png) to judge the same 10 × 15 m neighborhood at player height. The approved pass focuses on stonework, the view through the arch, drainage, shop lighting and weather. DC025 remains the verified movement baseline while the isolated build is tested.

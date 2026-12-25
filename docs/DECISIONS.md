@@ -2,6 +2,8 @@
 
 ## Recorded decisions
 
+On 25 December 2026 the director authorized the [DC032 standalone fix](DC032/README.md#windows-development-packaging). Package the approved workshop for Win64 Development with DX12 SM6 and calibrated Daniel as startup defaults. Keep the executable private and publish the verified standalone results for advisor review.
+
 On 25 December 2026 the director provisionally retained DC031 at `8e9a2fb` and authorized [DC032](DC032/README.md) to rebuild Andrew Sutherland's workshop in an isolated Unreal map. Preserve the playable street, the open preview route and the MUIR watch inspection. Verify local Windows Development packaging separately. Review the reopened workshop before accepting the art or authorizing another milestone.
 
 On 25 December 2026 the director retained DC028 B as the foundation and authorized [DC029](DC029/README.md) at `a72ef7b` for lighting, material response and limited repairs. Keep the existing renderer for play, isolate the hardware comparison and preserve prior maps, identity and investigation. Wider reconstruction and new character work await a separate decision.

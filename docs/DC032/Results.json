@@ -51,6 +51,31 @@
     "requested_launch_shader_platform": "PCD3D_SM6",
     "standalone_launch_exit_code": 1,
     "standalone_launch_failure": "DirectX 12 does not support SM6.",
-    "dc032_standalone_verified": false
+    "tested_dc032_map": false
+  },
+  "standalone_build": {
+    "platform": "Win64 Development",
+    "windows_sdk": "10.0.26100.0",
+    "msvc": "14.44.35230",
+    "build_cook_stage_archive_passed": true,
+    "cooked_packages": 1447,
+    "build_seconds": 682.3,
+    "shader_platform": "PCD3D_SM6",
+    "default_rhi": "D3D12",
+    "hardware_ray_tracing": false,
+    "executable_sha256": "2c25c1b2a8763562f563faa8af42f28180dba3d09f7827a320a7233a63782ff8",
+    "default_map": "/Game/WorkshopFinishSutherlandPassage",
+    "editor_processes_at_test_start": 0,
+    "calibrated_daniel_loaded_by_default": true,
+    "route_passed": true,
+    "route_samples": 1128,
+    "watch_test_range_cm": 152.14,
+    "foreground_startup_verified": true,
+    "audio": {
+      "rain_asset_in_cooked_registry": true,
+      "mixer_initialized": true,
+      "offscreen_loopback_peak_16bit": 1,
+      "audible_rain_verified": false
+    }
   }
 }

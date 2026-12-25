@@ -51,16 +51,20 @@ The RTX A4500 run included streaming, automated screenshots and a separate backg
 
 ## Windows Development packaging
 
-Gameplay verified the installed Windows SDK 10.0.26100.0 with Unreal Turnkey and compiled both Win64 Development targets with Visual Studio 2022 and MSVC 14.44. The bounded pilot used a private DC031 project clone. It set the game default map and explicit cook entries for the dynamically loaded Daniel blueprint and locomotion content.
+The DC031 pilot built an SM5 archive and exited before loading the map when it was launched with SM6. The [DC032 packaging recipe](../../tools/DC032/Packaging/) sets DX12 as the default Windows RHI, targets `PCD3D_SM6` and cooks the approved workshop map. The map and boot calibration in the private packaging clone match the reviewed files by SHA-256. [Unreal Engine 5.9 Windows RHI settings](https://dev.epicgames.com/documentation/en-us/unreal-engine/windows-settings-in-the-unreal-engine-project-settings)
 
-The pilot cooked all 1,432 packages and completed staging and archiving in about 55 minutes. Its staged global and game shader libraries targeted PCD3D_SM5. The standalone executable exited in `ChooseForcedRHI` with code 1 and “DirectX 12 does not support SM6” when started with the established DX12 SM6 flags. The same Shadow workstation runs the selected editor-hosted game in PCD3D_SM6. A private Win64 cook explicitly targeting DX12 SM6 and a fresh standalone route test are still needed. Packaged map startup, Daniel calibration, spatial audio and watch interaction remain unverified. The private archive remains on Shadow. [UE 5.9 packaging documentation](https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.9)
+The Win64 Development cook processed 1,447 packages and wrote SM6 global and game shader libraries. Staging and archiving completed in a total build time of about 11 minutes 24 seconds. The package includes Daniel's dynamically loaded blueprint and locomotion clips. Its startup config selects calibrated Daniel and reads the staged calibration from the package content directory. [Unreal Engine 5.9 packaging documentation](https://dev.epicgames.com/documentation/unreal-engine/packaging-your-project?application_version=5.9)
+
+The archived executable selected D3D12 SM6 and loaded `WorkshopFinishSutherlandPassage` with its default map, renderer and calibration settings. Zero Unreal Editor processes were running. The packaged route passed all 1,128 samples, verified both jamb stops and 31 blockers, opened F inspection at 152.14 cm, closed it and returned to the street. Both watch rim marks and the MUIR engraving are visible in the packaged screenshot.
+
+The cooked asset registry contains `BellRainField` and the packaged audio mixer initialized. The offscreen process-loopback sample peaked at 1 on a 16-bit scale, so audible rain remains a manual check. One VSM queue overflow appeared in the route. The cook reported one inherited clothing Blueprint deprecation warning. The archive is private on Shadow. Clean-machine startup remains a release check.
 
 ## Play on Shadow
 
 ```powershell
-& 'C:/Users/Shadow/Epic Games/UE_5.9/Engine/Binaries/Win64/UnrealEditor.exe' 'C:/Hackathon/DC032/Stage/MuirPreview.uproject' /Game/WorkshopFinishSutherlandPassage -game -dx12 -sm6 -windowed -ResX=1920 -ResY=1080 -ForceRes -Muir1890 -Muir030 -MuirSoles=C:/Hackathon/DC032/Stage/Saved/Motion/SolesB.json -NoLiveCoding -nop4
+& 'C:/Hackathon/DC032Standalone/Archive/Windows/MuirPreview.exe'
 ```
 
-WASD moves, the mouse looks, Shift runs forward, and R resets the view. Walk uphill and turn right into the open workshop before the horse. Press F near the watch to open the inspection, then press F again to resume movement. Desktop verified the selected level loaded in a responsive visible window on Shadow.
+WASD moves, the mouse looks, Shift runs forward, and R resets the view. Walk uphill and turn right into the open workshop before the horse. Press F near the watch to open the inspection, then press F again to resume movement. Desktop verified the packaged launcher opened the selected level in a responsive Shadow window.
 
 [Measured results](Results.json) · [Media checksums](SHA256.txt)

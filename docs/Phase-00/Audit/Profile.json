@@ -1,0 +1,131 @@
+{
+  "csv": "Profile(20261224_213727).csv",
+  "sha": "631d019b1992d4f32ae401418b56bfb6d1c3a0a19aea9f8f93ff9d1a0c0e7aa3",
+  "n": 100,
+  "variables": {
+    "r.AntiAliasingMethod": "4",
+    "r.ScreenPercentage": "0",
+    "r.DynamicGlobalIlluminationMethod": "1",
+    "r.ReflectionMethod": "1",
+    "r.Shadow.Virtual.Enable": "1",
+    "r.RayTracing": "0",
+    "r.Lumen.HardwareRayTracing": "1",
+    "r.VolumetricFog": "1",
+    "r.SkyAtmosphere": "1",
+    "r.Nanite": "1",
+    "r.Substrate": "0",
+    "r.VSync": "0",
+    "t.MaxFPS": "0",
+    "r.SkinCache.CompileShaders": "1",
+    "r.GenerateMeshDistanceFields": "1"
+  },
+  "hwrt": false,
+  "sample": {
+    "FrameTime": {
+      "median": 17.373,
+      "p95": 21.9171,
+      "min": 6.6591,
+      "max": 45.8214
+    },
+    "GPUTime": {
+      "median": 10.928,
+      "p95": 12.0841,
+      "min": 10.0485,
+      "max": 12.4069
+    },
+    "RenderThreadTime": {
+      "median": 17.375,
+      "p95": 21.8299,
+      "min": 13.8071,
+      "max": 24.1539
+    },
+    "GameThreadTime": {
+      "median": 3.763,
+      "p95": 6.0608,
+      "min": 2.9733,
+      "max": 13.7688
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3574.113,
+      "p95": 3574.1133,
+      "min": 3573.9883,
+      "max": 3574.2383
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "TextureStreaming/DesiredDataLoadedPercent": {
+      "median": 100.0,
+      "p95": 100.0,
+      "min": 100.0,
+      "max": 100.0
+    },
+    "TextureStreaming/PendingStreamInData": {
+      "median": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    }
+  },
+  "shots": [
+    [
+      "2026.12.24-19.37.31:025",
+      "480",
+      "Street"
+    ],
+    [
+      "2026.12.24-19.37.32:350",
+      "533",
+      "RainLater"
+    ]
+  ],
+  "rain": [
+    [
+      "2026.12.24-19.37.29:461",
+      "478",
+      "NiagaraComponent0",
+      "NiagaraActor_0"
+    ],
+    [
+      "2026.12.24-19.37.32:266",
+      "531",
+      "NiagaraComponent0",
+      "NiagaraActor_0"
+    ]
+  ],
+  "wall_s": 1.325,
+  "fixed_simulation_s": 0.22083333333333333,
+  "reported_counts": [],
+  "vsm_warning": 1,
+  "map": "6d53e1fea2d70c3d07f855c681fb2f6ef0d26261b6956805051e43fa24bfe15c",
+  "dll": "087e6b9a38181dc15260444a49b49f226687b878cb5f2e9e8cca2a31bed4885c",
+  "diagnosis": {
+    "Run": {
+      "errors": 0,
+      "material": 0,
+      "fallback": 0,
+      "vsm": 1
+    },
+    "Street": {
+      "errors": 0,
+      "material": 0,
+      "fallback": 0,
+      "vsm": 1
+    },
+    "Angles": {
+      "errors": 0,
+      "material": 0,
+      "fallback": 0,
+      "vsm": 1
+    },
+    "Weather": {
+      "errors": 0,
+      "material": 0,
+      "fallback": 0,
+      "vsm": 1
+    }
+  }
+}

@@ -1,0 +1,1013 @@
+{
+  "revision": "DC027 / ab2bfb3 / Detective Muir, Edinburgh 1890",
+  "scope": "Design #73 for Art #69. Ten required categories reused from DC026 plus four targeted searches for rain impacts, weathering, single-stone grain and inlet grates. Five sources per category. Index checks are limited to the results returned. A second query filtered Quixel out of the Fab stain shortlist.",
+  "counts": {
+    "new": 20,
+    "reused": 50,
+    "blocked": 39,
+    "miss": 12,
+    "candidate": 13,
+    "previouslyDownloaded": 4,
+    "downloaded": 2
+  },
+  "limits": "A blocked lead lacks verified access or suitable rights and does not count as a successful search. A miss means the returned sample had no matching product. Candidate means a possible free input, subject to fit. Null fields remain unverified. Prices and terms on copied records are historical. Reuse dates and prior search paths are recoverable from the cited Git revision and source registers.",
+  "evidence": {
+    "reference": "docs/Edinburgh/C.png",
+    "reference_sha256": "aa876959c07ad7aedec65992a173c145c003b93e80487e9ee90170533076e814",
+    "baseline": "DC026/Evidence/Aligned/RainLater.png",
+    "baseline_sha256": "d5cfc396307938e64209e6a95267a02f451f1dc4f881dc970bb74cdab1f1f56a",
+    "observed": "C uses broken reflections to connect the right gutter to the shop. The matched baseline has a receding blue lane and a readable clock. Uniform pale bridge courses, repeated dark rounded pools and the striped edge across the left arch weaken depth. The rail reads above Muir, but the lower steps are lost behind the book stock, satchel and coat.",
+    "periodPhotos": [
+      {
+        "title": "Archibald Burns, The Cowgate, Edinburgh, 1871. National Galleries of Scotland",
+        "url": "https://www.nationalgalleries.org/art-and-artists/29874",
+        "observed": "Stepped gable, projecting triangular dormers, irregular slate edges, pale window reveals against stained walls and a very narrow curb."
+      },
+      {
+        "title": "John Patrick, High Street, Edinburgh, about 1890. National Galleries of Scotland",
+        "url": "https://www.nationalgalleries.org/art-and-artists/29868",
+        "observed": "Successively smaller roof profiles, chimneys silhouetted against the sky, hanging signs and a tall spire with open space around its upper outline."
+      }
+    ],
+    "referenceUse": "Prior DC026 visual inspection of National Galleries of Scotland photographs. Use the narrow curb and mottled reveals as proportion and wear references. Preserve the hanging sign silhouette. No photo reuse, measured dimensions or period colour inferred.",
+    "calculated": "tools/DC026/Art/architecture.py stair() and tools/DC026/README.md. UE cm, fixed eye (−465,85,113), pitch −1.5°, yaw 0°, HFOV 84.342°, 1920 × 1080. First nosing X240.3, Y−405.2 to −302.1, Z23.9. Assuming the matched camera, first three nosings span x226–380 at y646, x259–406 at y619, x289–430 at y595. The frame crop shows crates, satchel and coat in these spans. Clear the crates and striped edge on the copy, then check the first three steps in the matched and oblique views. Preserve the rise of 14.2 cm and run of 34 cm where fitted. This is projection, not a traversal result.",
+    "drainage": "tools/DC026/Art/drainage.py curb() adds four opposed pairs at X−209, −42, 181, 351 cm. At |Y|288 bar tops reach .04X−2.3 cm while the nominal bed sits at .04X−4.32 cm. The 2.02 cm excess is a design estimate before local crown variation. Sample the actual receiving mesh and recess the mouth. Keep bars clear of boots and wheels."
+  },
+  "rights": {
+    "polyhaven": "https://polyhaven.com/license — CC0 assets. Credit optional, adaptation and redistribution allowed. Source files remain private.",
+    "ambientCG": "https://docs.ambientcg.com/license/ — CC0 1.0, adaptations and redistribution allowed, credit optional.",
+    "fab": "https://www.fab.com/eula — no new grant assumed for Fab or Quixel. Under Standard, project adaptation is allowed, credit optional and standalone redistribution prohibited. Use only a verified local entitlement.",
+    "sketchfab": "https://sketchfab.com/developers/download-api/guidelines — downloads require authentication. Verify the applicable license version first. For CC Attribution include title, author, source, applicable license and changes when sharing an adaptation. Exclude NonCommercial and unresolved grants."
+  },
+  "relativeScoutDirectory": "DC027/Stage/Saved/Scout/",
+  "downloads": {
+    "rock_01": {
+      "creator": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/rock_01",
+      "index": "https://api.polyhaven.com/files/rock_01",
+      "license": "CC0, USD 0. No attribution required. Keep originals private and edit only copies.",
+      "dimensions_mm": [
+        1500,
+        1500
+      ],
+      "resolution": [
+        2048,
+        2048
+      ],
+      "md5": {
+        "rock_01_diff_2k.jpg": "fd84a894b55e56b17bdfdeec99277f92",
+        "rock_01_nor_dx_2k.jpg": "0d798c45ae8dbe1bc90bbb02298a866e",
+        "rock_01_rough_2k.jpg": "cdaa2b58562517340a9c9d00757cb71d"
+      },
+      "check": "All three MD5 values match provider data. Red-channel roughness quartiles 125, 131 and 138 on a 128 × 128 sample grid.",
+      "sha256": {
+        "rock_01_diff_2k.jpg": "fe9013368539b5604602e64bfa48bef1a2a4c452fcb6894868fb556d0b14501c",
+        "rock_01_nor_dx_2k.jpg": "f193ed312339921d694d77a6a9350671bbaa5261351f2ef7da8ebebc6ec1dbd8",
+        "rock_01_rough_2k.jpg": "fad2e7353b9af032a36d394d33b23154ec7bce3371f9e9436cf318c5f863d64d"
+      },
+      "importedUE": null,
+      "visible": null
+    },
+    "Leaking001": {
+      "creator": "ambientCG",
+      "url": "https://ambientcg.com/view?id=Leaking001",
+      "index": "https://ambientcg.com/get?file=Leaking001_2K-JPG.zip",
+      "license": "CC0, USD 0. No attribution required. Keep originals private and edit only copies.",
+      "dimensions_mm": null,
+      "resolution": [
+        2048,
+        1024
+      ],
+      "check": "Five selected JPEGs decoded. Local SHA-256 only. No provider checksum comparison. Red-channel opacity quartiles 0, 26 and 86 at 128 × 64 samples. Static mask with no particle behaviour.",
+      "sha256": {
+        "Leaking001_2K-JPG_Color.jpg": "afd55f85cc20d25f147f7eb509f36ec315d5588a2ba8a7ed5d013f53366c7e80",
+        "Leaking001_2K-JPG_Displacement.jpg": "7c4c2b8f3cbbca9c7a9454ecc6aba2d06ec269620b3710df00027edebfcaf7c4",
+        "Leaking001_2K-JPG_NormalDX.jpg": "df23d27edb3621f5bcdebaa9ec0d6878558dfa152505c49b7b8b2eae740f3c0f",
+        "Leaking001_2K-JPG_Opacity.jpg": "40da29a58a5cc0e2336887fe0a04d5873e1854ae56bdb9e03fb6e3578a6a246f",
+        "Leaking001_2K-JPG_Roughness.jpg": "ceaacc8e78b3c569f43a92504bdf00dd96346a214486b0506b1501aa92f4b3bf"
+      },
+      "importedUE": null,
+      "visible": null
+    }
+  },
+  "selection": {
+    "grain": "Use 150 cm Rock 01 on Blender copies of the individual blocks, jambs and step edges. Vary UV origins. Restrict additional fine normals to exposed crowns. Diffuse uses sRGB. Use linear roughness and normal-map decoding for DX, with no second green inversion. Preserve the existing large wall courses and geometric joints.",
+    "age": "Use only the linear Leaking001 opacity channel under coping and sills, initially 120 × 60 cm per patch. This is an art scale with 2:1 aspect. Preserve the upper edge, vary horizontal offset and attenuate before multiplying albedo. Keep the centre of the glazing clear.",
+    "road": "Keep the 240 cm cobblestone_05 roughness mask on the crowns. Use local wear where wheels travel, rougher dry ridges and shallow horizontal water pockets joined visually by wet joints. On the 4% grade a 50 cm run falls 2 cm. Check for floating planes and moving reflections from ground level.",
+    "drainage": "Import the 2K glTF in Blender. Copy section, bend, coupler and outlet only where visible. The 12 nodes are a kit. Do not export the exploded layout. Darken the galvanized finish to painted iron on the copy, simplify brackets and avoid a modern funnel. A uniform 0.70 scale on the section gives approximately 11 cm diameter and 70 cm length. Terminate at a shallow gutter away from the threshold. No new collision in the route. Use original short bars over a recessed dark opening instead of a modern cast label. Use only a few real collection points.",
+    "facade": "Use on continuous recessed side walls and chimney stacks. Scale UVs at 250 cm, preserve reveal thickness. Keep the separate curved arch stones free of a second mortar grid. Wet the foot courses selectively.",
+    "shop": "Retain two-sided Leaking018A glass trails with low contrast, sheltered displays, the clock and a visible handle. Keep the previously unused wall lamp in reserve. Test local amber light reaching the threshold without brightening the whole frontage.",
+    "rain": "No cleared, suitable animated impact pack. Retain the local outdoor Niagara system. Isolate moving droplets against dark stone with matched rain-on and rain-off frames. Track impacts and ripples separately from moving normals. A still or configured rate cannot establish live particle count.",
+    "fog": "Use existing volumetric controls to separate receding roof planes and preserve a cool open view under the bridge. Check parallax and the bell from the side.",
+    "cost": "Three 2048² stone maps plus one 2048 × 1024 mask would cost about 12 MiB including mips under BC1 diffuse, BC5 normal and BC4 scalar assumptions. Share texture instances and limit overlapping decals. Format, residency, GPU time and draw calls remain unmeasured."
+  },
+  "localReuse": {
+    "source": "tools/DC026/Scans/coverage.json",
+    "source_sha256": "ebcd790c495ee1a27de4754aa3eb0ea2330ab884a846b4c25a90b1b946ddb643",
+    "previous": "DC026 records the 250 cm stone wall, 300 cm slate and gutter kit. Prior Blender check found 12 meshes and 16,490 triangles in the complete kit. Flip green once for raw GL normal maps in UE. Confirm actual Nanite bindings after reopening, given earlier material warnings.",
+    "stock": "tools/DC025/Art/weather.py and README.md record cobblestone_05 roughness as a linear 240 cm mask and Leaking018A for two-sided static trails. street_lamp_02 was held back to keep the clock clear. Reuse weathered joinery and the existing Niagara system.",
+    "leak": "ambientCG Leaking018A https://ambientcg.com/view?id=Leaking018A CC0, static streaks. See tools/DC024/Scans/coverage.json.",
+    "rechecked": "19 MD5 digests from DC026 and DC025 plus three SHA-256 values from DC024. Stock includes unchanged slate detail.",
+    "digests": {
+      "DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_diff_2k.jpg": "d0ae8ede03545ce2e7d25e10ec02e789",
+      "DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_nor_dx_2k.jpg": "3e61f7f09481b05f5262c04f929ff075",
+      "DC026/Scout/stone_brick_wall_001/stone_brick_wall_001_rough_2k.jpg": "c4ca4a5e4525d017c5eb697fa33cb4b1",
+      "DC026/Scout/roof_slates_02/roof_slates_02_diff_2k.jpg": "2bd2c8593d8cbaea04878203be4bc7ad",
+      "DC026/Scout/roof_slates_02/roof_slates_02_nor_dx_2k.jpg": "ed6a78530ae1a73b358a01879dd951d9",
+      "DC026/Scout/roof_slates_02/roof_slates_02_rough_2k.jpg": "925f6de5f84f351c8d061086a278c005",
+      "DC026/Scout/modular_metal_gutter/modular_metal_gutter_2k.gltf": "0da4077a854d501e175a17ba8cd9bd73",
+      "DC026/Scout/modular_metal_gutter/textures/modular_metal_gutter_diff_2k.jpg": "55c59be1ac460ee3561ba0d978e8238a",
+      "DC026/Scout/modular_metal_gutter/textures/modular_metal_gutter_arm_2k.jpg": "5dbbc26569f501b84c67cdff942fe53e",
+      "DC026/Scout/modular_metal_gutter/textures/modular_metal_gutter_nor_gl_2k.jpg": "54d22b1a063a1e3a76ad0205c3fed2ff",
+      "DC026/Scout/modular_metal_gutter/modular_metal_gutter.bin": "61175678f23d8247a3b2db3926654b03",
+      "DC025/Stage/Saved/DC025Scans/street_lamp_02/street_lamp_02_2k.gltf": "95eb967639b4ffc2746f72fce7f16a27",
+      "DC025/Stage/Saved/DC025Scans/street_lamp_02/textures/street_lamp_02_diff_2k.jpg": "d00366ed54812e700f14022036de5d30",
+      "DC025/Stage/Saved/DC025Scans/street_lamp_02/textures/street_lamp_02_nor_gl_2k.jpg": "873f5e78389709e9a4674b6ce7a17d7d",
+      "DC025/Stage/Saved/DC025Scans/street_lamp_02/textures/street_lamp_02_arm_2k.jpg": "1b56d651674f6d18cb0ebae0b39ece25",
+      "DC025/Stage/Saved/DC025Scans/street_lamp_02/street_lamp_02.bin": "5c89269a65d65cdb33d018012f003ef7",
+      "DC025/Stage/Saved/DC025Scans/cobblestone_05/cobblestone_05_diff_2k.jpg": "c14877c8d6094db274505e49f73bf4ad",
+      "DC025/Stage/Saved/DC025Scans/cobblestone_05/cobblestone_05_nor_dx_2k.jpg": "1e79da2c01e151cf0078c8df0a201de8",
+      "DC025/Stage/Saved/DC025Scans/cobblestone_05/cobblestone_05_rough_2k.jpg": "16d672e14a8f03b3ad65f8dc2b7f61c1",
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_Displacement.png": "B247CF6D0E839A88A458CDF5B42EFB931F3E03088FA356397D079285BAE326FC",
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_NormalDX.png": "C8C76D4ABAB6B8DCB6158F8E9E6A95FD06A2E98911E73CD4F0D8B24C9663348F",
+      "D:/Hackathon/Assets/DC024/Leaking018A/Leaking018A_2K-PNG_Roughness.png": "BCB47E42CE82860D15894C6AF8F6A1951337ED05FF6A6569F0E22451630B1414"
+    }
+  },
+  "use": "Design decoded the new JPEGs, reviewed grain and opacity and handed off the unmodified private source paths. No UE operations or imported asset claims. Art #69 owns saved bindings, fallback warnings, reopened captures and runtime evidence. Keep unavailable or unused alternatives out of acceptance claims.",
+  "coverage": {
+    "facadeStone": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.stone",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans weathered dark sandstone ashlar stone blocks wall free",
+          "status": "blocked",
+          "fit": "Weathered ashlar with visible cement patchwork. High texture demand.",
+          "asset": "Aged sandstone ashlar wall",
+          "url": "https://www.fab.com/listings/c53ffd66-06c4-48dc-83c4-a63df845fbcf",
+          "creator": null,
+          "format": "8K scan FBX",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" weathered dark sandstone ashlar stone blocks wall",
+          "status": "blocked",
+          "fit": "Existing private masonry and fitted blocks avoid a new tile scale.",
+          "asset": "Stone Wall",
+          "url": "https://www.fab.com/listings/af06683d-9176-4577-b8e8-6c0830b0be67",
+          "creator": "Quixel Megascans",
+          "format": "4 × 2 m texture set and glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ weathered dark sandstone ashlar stone blocks wall",
+          "status": "previously downloaded",
+          "fit": "Chosen for flat stonework. Keep the fitted arch ring separate.",
+          "asset": "Stone Brick Wall 001 Texture",
+          "url": "https://polyhaven.com/a/stone_brick_wall_001",
+          "creator": "Dimitrios Savva and Rico Cilliers",
+          "format": "2.5 m, up to 16K PBR",
+          "costUSD": 0,
+          "access": "Three files verified locally",
+          "terms": "CC0",
+          "previousDownload": "stone_brick_wall_001"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view weathered dark sandstone ashlar stone blocks wall",
+          "status": "candidate",
+          "fit": "Flat church masonry lacks damp soot and variable relief.",
+          "asset": "Bricks 008",
+          "url": "https://ambientcg.com/view?id=Bricks008",
+          "creator": "ambientCG",
+          "format": "Sandstone PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models weathered dark sandstone ashlar stone blocks wall downloadable",
+          "status": "blocked",
+          "fit": "60k triangles. Photographic wall still needs cutting around vault.",
+          "asset": "Stone Block Wall",
+          "url": "https://sketchfab.com/3d-models/stone-block-wall-cad6adac08604281863e8383a0bc77e6",
+          "creator": "Mikhail Volkov",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.facadeStone"
+    },
+    "arch": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.arch",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old stone bridge arch tunnel archway free",
+          "refined": "site:fab.com/listings -Quixel \"stone bridge\" medieval modular game ready Unreal",
+          "status": "blocked",
+          "fit": "Rothenburg bridge. Listing copy indicates free but direct view shows license selection and purchase flow. Fit and collision unverified.",
+          "asset": "Medieval Stone Bridge - Nanite Game-Ready (Rothenburg Medieval City Series)",
+          "url": "https://www.fab.com/listings/4c64ce34-195b-4b45-8e14-70273cc984b5",
+          "creator": "Pierogi3",
+          "format": "UE static mesh and Blueprint",
+          "costUSD": 0,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old stone bridge arch tunnel archway",
+          "status": "blocked",
+          "fit": "A flat arch motif adds no passage depth.",
+          "asset": "Stone Arch",
+          "url": "https://www.fab.com/listings/e7fec13a-1e13-42dc-a6c9-d45ab3bad2a1",
+          "creator": "Quixel Megascans",
+          "format": "2 m square texture set and glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old stone bridge arch tunnel archway",
+          "status": "miss",
+          "fit": "Bridge and cloister HDRIs only. No walkable geometry.",
+          "sample": "https://polyhaven.com/ko/a/adams_place_bridge"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old stone bridge arch tunnel archway",
+          "status": "miss",
+          "fit": "Arched paving pattern, no vault.",
+          "sample": "https://ambientcg.com/view?id=PavingStones147"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old stone bridge arch tunnel archway downloadable",
+          "status": "blocked",
+          "fit": "6.7k triangles. German bridge, unmatched span and contact points.",
+          "asset": "Old stone bridge",
+          "url": "https://sketchfab.com/3d-models/old-stone-bridge-ecba230600694cde9d1abd5dae4a18a2",
+          "creator": "el_cerilla",
+          "format": null,
+          "costUSD": null,
+          "access": "No verified download or use rights",
+          "terms": "Unverified"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.arch"
+    },
+    "paving": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.paving",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans historic grey granite setts wet worn cobblestone street free",
+          "refined": "site:fab.com/listings -Quixel \"cobblestone\" material seamless procedural substance designer",
+          "status": "blocked",
+          "fit": "Procedural and tiled. Extra authoring and unverified entitlement.",
+          "asset": "Cobblestone",
+          "url": "https://www.fab.com/listings/5563ab3a-cfa4-4800-b82d-58d5d75d0f76",
+          "creator": "MaterialsTextures",
+          "format": "4K ORM, TGA, SBS",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" historic grey granite setts wet worn cobblestone street",
+          "status": "blocked",
+          "fit": "Single granite sett. Repeating the same block risks a regular field.",
+          "asset": "Urban Street Cobblestone Granite",
+          "url": "https://www.fab.com/listings/74f5343b-447c-47e1-a5d5-e74944640c36",
+          "creator": "Quixel Megascans",
+          "format": "13 × 11 × 11 cm closed FBX/glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ historic grey granite setts wet worn cobblestone street",
+          "status": "previously downloaded",
+          "fit": "Rougher, irregular wear. See measured comparison above.",
+          "asset": "Cobblestone 05 Texture",
+          "url": "https://polyhaven.com/a/cobblestone_05",
+          "creator": "Rob Tuytel",
+          "format": "2K PBR JPG",
+          "costUSD": 0,
+          "access": "Verified private files",
+          "terms": "CC0",
+          "priorDownload": "cobblestone_05"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view historic grey granite setts wet worn cobblestone street",
+          "status": "candidate",
+          "fit": "Grey Cologne paving with baked course spacing.",
+          "asset": "Paving Stones 042",
+          "url": "https://ambientcg.com/view?id=PavingStones042",
+          "creator": "ambientCG",
+          "format": "Photogrammetry PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models historic grey granite setts wet worn cobblestone street downloadable",
+          "status": "blocked",
+          "fit": "487.7k triangles for a paving sample exceeds the existing road count.",
+          "asset": "Granite parkway paving",
+          "url": "https://sketchfab.com/3d-models/granite-parkway-paving-c8386177175e4e94a7362a6baa437d69",
+          "creator": "333DDD",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.paving"
+    },
+    "puddles": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.wet",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans wet asphalt puddle patch grunge roughness mask free",
+          "refined": "site:fab.com/listings -Quixel \"puddle\" \"decals\" wetness UE5 road",
+          "status": "blocked",
+          "fit": "Eight static puddles. Existing horizontal pool surfaces suit a sloping street.",
+          "asset": "Simple Water Puddles (Free)",
+          "url": "https://www.fab.com/listings/5718b8ac-27f7-4741-85ba-2cff7bf2f77d",
+          "creator": "JVAD3D Models",
+          "format": "UE decals",
+          "costUSD": 0,
+          "access": "No local entitlement verified",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" wet asphalt puddle patch grunge roughness mask",
+          "status": "blocked",
+          "fit": "Fine mask and roughness only. Scale repetition risk.",
+          "asset": "Grunge",
+          "url": "https://www.fab.com/listings/97700de3-9cd4-4c9f-aec8-b03b57be2e1c",
+          "creator": "Quixel Megascans",
+          "format": "25 cm square image, glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ wet asphalt puddle patch grunge roughness mask",
+          "status": "candidate",
+          "fit": "Modern asphalt aggregate disagrees with granite.",
+          "asset": "Asphalt 01 Texture",
+          "url": "https://polyhaven.com/a/asphalt_01",
+          "creator": "Charlotte Baglioni and Dario Barresi",
+          "format": "2.1 m asphalt PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view wet asphalt puddle patch grunge roughness mask",
+          "status": "candidate",
+          "fit": "Wet road response tied to damaged asphalt.",
+          "asset": "Asphalt Substance 003",
+          "url": "https://ambientcg.com/view?id=AsphaltSubstance003",
+          "creator": "ambientCG",
+          "format": "Procedural asphalt",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models wet asphalt puddle patch grunge roughness mask downloadable",
+          "status": "blocked",
+          "fit": "18-triangle sample. Flat asphalt does not describe the modeled joints.",
+          "asset": "Asphalt Wet Flat - PBR Seamless",
+          "url": "https://sketchfab.com/3d-models/asphalt-wet-flat-pbr-seamless-9d95f96c46a44854a1cbc0e5a0b10543",
+          "creator": "-Arthur-",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "CC Attribution"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.puddles"
+    },
+    "shopGlazing": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.glass",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old window glass dirty rain streaks smudges free",
+          "refined": "site:fab.com/listings -Quixel \"rainy glass\" translucent material UE5",
+          "status": "blocked",
+          "fit": "Dynamic drops and inside/outside variants, no cleared free access.",
+          "asset": "Rainy Glass FX",
+          "url": "https://www.fab.com/listings/2f104ed3-1b86-4cdd-81fa-f3444e9db10c",
+          "creator": "EffectsCreator",
+          "format": "Unreal material",
+          "costUSD": null,
+          "access": "Purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old window glass dirty rain streaks smudges",
+          "status": "blocked",
+          "fit": "Seepage brush better suited to masonry.",
+          "asset": "Leakage",
+          "url": "https://www.fab.com/listings/e78e6118-bac1-4330-9867-102209de5dbc",
+          "creator": "Quixel Megascans",
+          "format": "4 × 2 m brush",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old window glass dirty rain streaks smudges",
+          "status": "miss",
+          "fit": "No matching glazing surface. Returned an interior HDRI.",
+          "sample": "https://polyhaven.com/a/abandoned_tiled_room"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old window glass dirty rain streaks smudges",
+          "status": "candidate",
+          "fit": "Free water smears for dirt, weaker match to vertical runs than the verified local maps.",
+          "asset": "Surface Imperfections 001",
+          "url": "https://ambientcg.com/view?id=SurfaceImperfections001",
+          "creator": "ambientCG",
+          "format": "1K–4K PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old window glass dirty rain streaks smudges downloadable",
+          "status": "blocked",
+          "fit": "534 triangles. Hospital frame unsuitable for the shopfront.",
+          "asset": "Abandoned hospital window",
+          "url": "https://sketchfab.com/3d-models/abandoned-hospital-window-46b5dee7b46d44b6ae85bddfb2471c49",
+          "creator": "Corviera",
+          "format": null,
+          "costUSD": null,
+          "access": "No verified download or use rights",
+          "terms": "Unverified"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.shopGlazing"
+    },
+    "shopLight": {
+      "reuse": "tools/DC025/Scans/coverage.json / coverage.light",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans Victorian gas wall lantern brass shop lamp free",
+          "status": "blocked",
+          "fit": "Period wall gas lamps with 4532–8002 triangles. Listing shows purchase flow.",
+          "asset": "Victorian British Wall-Mounted Gas Lamps",
+          "url": "https://www.fab.com/listings/205a1448-87e3-492c-8d89-c04bd7febd5d",
+          "creator": "AndriiYS",
+          "format": "Blend, FBX, PNG",
+          "costUSD": null,
+          "access": "Direct view failed, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Victorian gas wall lantern brass shop lamp",
+          "status": "blocked",
+          "fit": "Efficient scale for a single wall light. Interior and emitter uncertain.",
+          "asset": "Urban Miscellaneous Lantern Wall Metal Old",
+          "url": "https://www.fab.com/listings/d760c233-77a1-4a6f-aa2e-62d66a321e6a",
+          "creator": "Quixel Megascans",
+          "format": "28 × 45 × 25 cm closed mesh, FBX/glTF",
+          "costUSD": null,
+          "access": "No verified entitlement for this listing",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Victorian gas wall lantern brass shop lamp",
+          "status": "previously downloaded",
+          "fit": "Victorian bracket and frosted glass. Check bulb style before adoption.",
+          "asset": "Street Lamp 02 Model",
+          "url": "https://polyhaven.com/a/street_lamp_02",
+          "creator": "Josh Dean",
+          "format": "2K glTF",
+          "costUSD": 0,
+          "access": "Verified private files",
+          "terms": "CC0",
+          "priorDownload": "street_lamp_02"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Victorian gas wall lantern brass shop lamp",
+          "status": "miss",
+          "fit": "No usable fixture in material results.",
+          "sample": "https://ambientcg.com/view"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Victorian gas wall lantern brass shop lamp downloadable",
+          "status": "blocked",
+          "fit": "233.7k triangles for one fixture. High cost relative to selected CC0 mesh.",
+          "asset": "Antique Victorian Wall Lamp",
+          "url": "https://sketchfab.com/3d-models/antique-victorian-wall-lamp-ab2b0416467247ad89c02794bd6e6628",
+          "creator": "Galinha",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed, no account action",
+          "terms": "Free Standard"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.shopLight"
+    },
+    "rain": {
+      "reuse": "tools/DC024/Scans/coverage.json / coverage.rain",
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel Niagara rain UE5 rain particle effect free",
+          "asset": "UE5 Rain VFX – Niagara Rain, Collision & Splash Effects",
+          "url": "https://www.fab.com/listings/c996b6a7-b9d8-4b5c-9c18-14f07ffaf054?lang=en",
+          "creator": "FERAMMZDEV",
+          "status": "blocked",
+          "access": "Licence selection and Buy now. No verified free access.",
+          "terms": "No listing-specific terms or credit requirements verified. No acquisition or assumed entitlement.",
+          "fit": "No package or Blueprint imported. Use local Unreal Niagara."
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Wet soil and leak textures are not Niagara particle systems."
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "No Unreal Niagara system returned."
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view Niagara rain UE5 rain particle effect",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Leaking surface maps only. No Niagara system."
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models Niagara rain UE5 rain particle effect free download CC0",
+          "asset": null,
+          "url": null,
+          "creator": null,
+          "status": "miss",
+          "access": "No qualifying listing verified.",
+          "terms": null,
+          "fit": "Animated scenes and general particles only. No saved UE Niagara system verified."
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.rain"
+    },
+    "stairs": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old worn stone stair steps photogrammetry free",
+          "refined": "site:fab.com/listings \"Stone stairs\" game ready single modular asset -Quixel",
+          "status": "blocked",
+          "fit": "Damage controls, but requires package and Blueprint dependencies.",
+          "asset": "Stone Stairs Optimized",
+          "url": "https://www.fab.com/listings/72b337c2-ca95-4ff7-bde9-900ac9e39284",
+          "creator": "Orangujanusz Store",
+          "format": "UE Blueprint / instanced individual stones",
+          "costUSD": null,
+          "access": "License selection and purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old worn stone stair steps photogrammetry",
+          "status": "blocked",
+          "fit": "Earlier 1.11 m flight superseded. The DC026 top slabs are 103.1 cm across. Use fitted geometry to retain headroom.",
+          "asset": "Historic Miscellaneous Stair Stone Old",
+          "url": "https://www.fab.com/listings/4fce076e-ed54-4dd6-9869-04a95c2c7dbb",
+          "creator": "Quixel Megascans",
+          "format": "Open mesh 2.91 × 3.61 × 0.59 m",
+          "costUSD": null,
+          "access": "No local entitlement confirmed",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old worn stone stair steps photogrammetry",
+          "status": "candidate",
+          "fit": "Brown cracked surface only. Can imply extra joints on each step.",
+          "asset": "Stone Pathway Texture",
+          "url": "https://polyhaven.com/a/stone_pathway",
+          "creator": "Amal Kumar",
+          "format": "2 m stone pathway PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old worn stone stair steps photogrammetry",
+          "status": "candidate",
+          "fit": "Interlocking paving lacks tread edge profile.",
+          "asset": "Paving Stones 152",
+          "url": "https://ambientcg.com/view?id=PavingStones152",
+          "creator": "ambientCG",
+          "format": "Photogrammetry PBR",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old worn stone stair steps photogrammetry downloadable",
+          "status": "blocked",
+          "fit": "26.8k triangles. Stone stair scan, scale and adaptation rights unknown.",
+          "asset": "Stairs Medieval Stone Steps Scan",
+          "url": "https://sketchfab.com/3d-models/stairs-medieval-stone-steps-scan-60bbad5ea500413aa0d8a73f556c4ef0",
+          "creator": "Pers Scans",
+          "format": null,
+          "costUSD": null,
+          "access": "Indexed only, no account action",
+          "terms": "Unknown"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.stairs"
+    },
+    "drainage": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans cast iron rain gutter downpipe street drain grate free",
+          "status": "blocked",
+          "fit": "Modern EN124 C250 grate and concrete edge unsuitable.",
+          "asset": "Storm drain gully grate manhole",
+          "url": "https://www.fab.com/listings/62c8f0fa-57d7-46f9-8570-0cd68f97bcbd",
+          "creator": null,
+          "format": "Photogrammetry",
+          "costUSD": null,
+          "access": "Direct view unavailable, indexed evidence only",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" cast iron rain gutter downpipe street drain grate",
+          "status": "blocked",
+          "fit": "Free indexed drain decal. No modeled pipe depth.",
+          "asset": "Old Water Drain",
+          "url": "https://www.fab.com/listings/8095ea84-a536-4aa8-a0b2-e6e79bb912a6",
+          "creator": "Quixel Megascans",
+          "format": "0.25 × 0.25 m surface",
+          "costUSD": 0,
+          "access": "No local entitlement confirmed",
+          "terms": "Listing grant unverified"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ cast iron rain gutter downpipe street drain grate",
+          "status": "previously downloaded",
+          "fit": "Separate bent and straight sections and outlet. See Blender check.",
+          "asset": "Modular Metal Gutter Model",
+          "url": "https://polyhaven.com/a/modular_metal_gutter",
+          "creator": "Maxim Domnin",
+          "format": "2K modular glTF",
+          "costUSD": 0,
+          "access": "Verified private files",
+          "terms": "CC0",
+          "previousDownload": "modular_metal_gutter"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view cast iron rain gutter downpipe street drain grate",
+          "status": "candidate",
+          "fit": "Gutter detail, no vertical drain or physical catchment.",
+          "asset": "Grate 002",
+          "url": "https://ambientcg.com/view?id=Grate002",
+          "creator": "ambientCG",
+          "format": "Grate 002 surface scan",
+          "costUSD": 0,
+          "access": "Public CC0 listing",
+          "terms": "CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models cast iron rain gutter downpipe street drain grate downloadable",
+          "refined": "site:sketchfab.com/3d-models iron downpipe drain gutter pipe 3D model",
+          "status": "blocked",
+          "fit": "1.2k triangles. Separate pipe prop lacks complete joints and bracket kit.",
+          "asset": "Rusty cast iron pipe",
+          "url": "https://sketchfab.com/3d-models/rusty-cast-iron-pipe-a6993701e19240ed853a07a09e0a19f1",
+          "creator": "Dr_Kryzel",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed only, no account action",
+          "terms": "CC Attribution, verify version"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.drainage"
+    },
+    "fog": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans low fog mist sheet translucent smoke texture Unreal free",
+          "status": "blocked",
+          "fit": "Adds an external package. Use installed volumetrics.",
+          "asset": "Easy Fog",
+          "url": "https://www.fab.com/listings/0a1c0c21-ff23-4fb7-9dc5-7beb6e16ce64",
+          "creator": "William Faucher",
+          "format": "UE fog tool",
+          "costUSD": null,
+          "access": "License selection and purchase flow",
+          "terms": "Listing grant unverified"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" low fog mist sheet translucent smoke texture Unreal",
+          "status": "miss",
+          "fit": "Moss, oak and debris, no fog input.",
+          "sample": "https://www.fab.com/listings/88e47045-bb5c-407a-b11f-d2039c10410f"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ low fog mist sheet translucent smoke texture Unreal",
+          "status": "miss",
+          "fit": "General asset documentation, no mist sheet.",
+          "sample": "https://docs.polyhaven.com/en/technical-standards/textures"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view low fog mist sheet translucent smoke texture Unreal",
+          "status": "miss",
+          "fit": "Smear textures only, no atmospheric input.",
+          "sample": "https://ambientcg.com/view?id=Smear005"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models low fog mist sheet translucent smoke texture Unreal downloadable",
+          "status": "blocked",
+          "fit": "4.9k triangles. White transparent fog can obscure the lane from a side angle.",
+          "asset": "Fog",
+          "url": "https://sketchfab.com/3d-models/fog-168a728c79014cebb27cbec6e7c3bf96",
+          "creator": "m-Savage",
+          "format": null,
+          "costUSD": 0,
+          "access": "Indexed only, no account action",
+          "terms": "CC Attribution, verify version"
+        }
+      },
+      "via": "tools/DC026/Scans/coverage.json / coverage.fog"
+    },
+    "rainImpact": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans \"rain\" raindrop splash ripple water normal texture free",
+          "status": "blocked",
+          "asset": "Water Surface VFX Flipbooks - Ripples, Caustics, Rain - 14 Effects",
+          "url": "https://www.fab.com/listings/7470d4ed-979d-42f1-a4c5-ccadb61c5a29",
+          "creator": "cancap",
+          "format": "1K / 2K PNG sheets, AI-assisted",
+          "fit": "Rings and splashes would require new Niagara bindings. Licence selection and purchase flow.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" \"rain\" raindrop splash ripple water normal texture",
+          "status": "blocked",
+          "asset": "Soil After Light Rain",
+          "url": "https://www.fab.com/listings/c0edf7a5-9f7a-4fb3-9d57-9451f8e6cef4",
+          "creator": "Quixel Megascans",
+          "format": "41 × 41 cm soil PBR",
+          "fit": "Free label, grant unconfirmed. Wet soil has no ripple animation.",
+          "costUSD": 0,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ \"rain\" raindrop splash ripple water normal texture",
+          "status": "miss",
+          "asset": null,
+          "url": "https://polyhaven.com/hdris?weather=clear",
+          "creator": null,
+          "format": "HDRI category",
+          "fit": "Only sky and lighting results in the sample. No animated rain impact asset.",
+          "costUSD": null,
+          "terms": null,
+          "access": "Index returned only related pages"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view \"rain\" raindrop splash ripple water normal texture",
+          "status": "candidate",
+          "asset": "Leaking 013 A",
+          "url": "https://ambientcg.com/view?id=Leaking013A",
+          "creator": "ambientCG",
+          "format": "Static wet streak PBR",
+          "fit": "Useful for glass, no concentric impacts.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models \"rain\" raindrop splash ripple water normal texture downloadable",
+          "status": "blocked",
+          "asset": "cartoon raindrop",
+          "url": "https://sketchfab.com/3d-models/cartoon-raindrop-c2071442544648d29f26db15ac938eb0",
+          "creator": "vonka (@sketcher420)",
+          "format": "960 triangles",
+          "fit": "Cartoon silhouette and excessive per-drop geometry.",
+          "costUSD": 0,
+          "terms": "CC BY shown, version unverified",
+          "access": "Indexed listing only, no account action"
+        }
+      }
+    },
+    "age": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans weathered dirt leaking streak grunge wall moss stains decal free",
+          "refined": "site:fab.com/listings \"leaks\" \"decals\" weathering stains wall pack -Quixel",
+          "status": "blocked",
+          "asset": "Stains decals Vol. 1 - Surface Wear & Grime",
+          "url": "https://www.fab.com/listings/8b833dc7-5777-4a9a-b621-70c0128f2215",
+          "creator": "Unimodels",
+          "format": "57 scanned decals",
+          "fit": "Usable stain shapes, substantial set for a single stain mask.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" weathered dirt leaking streak grunge wall moss stains decal",
+          "status": "blocked",
+          "asset": "Leakage",
+          "url": "https://www.fab.com/listings/e78e6118-bac1-4330-9867-102209de5dbc",
+          "creator": "Quixel Megascans",
+          "format": "400 × 200 cm brush",
+          "fit": "Broad runoff mask could suit coping if entitled.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ weathered dirt leaking streak grunge wall moss stains decal",
+          "status": "candidate",
+          "asset": "Mossy Stone Wall Texture",
+          "url": "https://polyhaven.com/a/mossy_stone_wall",
+          "creator": "Amal Kumar",
+          "format": "200 cm PBR up to 16K",
+          "fit": "Moss and a second block pattern compete with fitted joints.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view weathered dirt leaking streak grunge wall moss stains decal",
+          "status": "downloaded",
+          "asset": "Leaking 001",
+          "url": "https://ambientcg.com/view?id=Leaking001",
+          "creator": "ambientCG",
+          "format": "Procedural PBR with 2:1 opacity",
+          "fit": "Top-heavy trails with a clean lower fade. Works under sills with one mask sample.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0",
+          "download": "Leaking001"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models weathered dirt leaking streak grunge wall moss stains decal downloadable",
+          "status": "blocked",
+          "asset": "Dirty leaking concrete wall",
+          "url": "https://sketchfab.com/3d-models/dirty-leaking-concrete-wall-893893fc88104dd8a3bd66333411acd2",
+          "creator": "@orphanrtg",
+          "format": "12k triangles",
+          "fit": "Concrete panel replaces the wrong substrate. Leaking001 can mask existing stone.",
+          "costUSD": 0,
+          "terms": "CC BY shown, version unverified",
+          "access": "Indexed listing only, no account action"
+        }
+      }
+    },
+    "grain": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans rough grey granite stone surface rock photogrammetry grain free",
+          "status": "blocked",
+          "asset": "Granite Grey 04",
+          "url": "https://www.fab.com/listings/532afdbb-ac7b-4248-91ef-74742520f4cd",
+          "creator": "ScanWOW",
+          "format": "Photogrammetric boulder mesh",
+          "fit": "An irregular rock would require retopology and baking for dressed faces.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" rough grey granite stone surface rock photogrammetry grain",
+          "status": "blocked",
+          "asset": "Rough Granite",
+          "url": "https://www.fab.com/listings/92894828-7ed4-4268-9e75-59ecebed36e4",
+          "creator": "Quixel Megascans",
+          "format": "200 × 200 cm PBR, relief and cavity",
+          "fit": "Useful mineral grain, accessible alternative chosen.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ rough grey granite stone surface rock photogrammetry grain",
+          "status": "downloaded",
+          "asset": "Rock 01 Texture",
+          "url": "https://polyhaven.com/a/rock_01",
+          "creator": "Rob Tuytel",
+          "format": "150 × 150 cm 2K PBR",
+          "fit": "Fine warm-grey mottling on continuous stone. Use across single stones without adding a mortar grid.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0",
+          "download": "rock_01"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view rough grey granite stone surface rock photogrammetry grain",
+          "status": "candidate",
+          "asset": "Rock 064",
+          "url": "https://ambientcg.com/view?id=Rock064",
+          "creator": "ambientCG",
+          "format": "Rock stack photogrammetry",
+          "fit": "Strong green moss and stacked stone patterns conflict with the cut arch stones.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models rough grey granite stone surface rock photogrammetry grain downloadable",
+          "status": "blocked",
+          "asset": "Roche - Granite gris",
+          "url": "https://sketchfab.com/3d-models/roche-granite-gris-0c43edeffd134fd297dff0856759f7b0",
+          "creator": "Société Géologique de France",
+          "format": "280.8k triangles",
+          "fit": "Heavy geological specimen and incompatible reuse terms.",
+          "costUSD": 0,
+          "terms": "CC BY-NC-SA, excluded",
+          "access": "Indexed listing only, no account action"
+        }
+      }
+    },
+    "drainGrate": {
+      "sources": {
+        "fab": {
+          "query": "site:fab.com/listings -Quixel -Megascans old iron grated street drain gully cover photogrammetry free",
+          "status": "blocked",
+          "asset": "Storm drain gully grate manhole",
+          "url": "https://www.fab.com/listings/62c8f0fa-57d7-46f9-8570-0cd68f97bcbd",
+          "creator": "Axonite",
+          "format": "Square slotted iron cover",
+          "fit": "Modern EN124 C250 pattern unsuitable at player height.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "quixel": {
+          "query": "site:fab.com/listings \"Quixel Megascans\" old iron grated street drain gully cover photogrammetry",
+          "status": "blocked",
+          "asset": "Storm Drain Cover",
+          "url": "https://www.fab.com/listings/44374f89-b32c-4f78-9de8-d4071f3ae3b7",
+          "creator": "Quixel Megascans",
+          "format": "50 × 50 cm PBR with opacity",
+          "fit": "Broader than the 33.2 × 20.2 cm grate envelope. Requires relief and a receiver.",
+          "costUSD": null,
+          "terms": "Unconfirmed grant",
+          "access": "No verified local grant"
+        },
+        "polyhaven": {
+          "query": "site:polyhaven.com/a/ old iron grated street drain gully cover photogrammetry",
+          "status": "candidate",
+          "asset": "Metal Grate Rusty Texture",
+          "url": "https://polyhaven.com/a/metal_grate_rusty",
+          "creator": "Dimitrios Savva and Rob Tuytel",
+          "format": "50 cm PBR with metal map",
+          "fit": "Raised tread and corrosion. Solid patterned surface lacks drain voids.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0"
+        },
+        "ambientCG": {
+          "query": "site:ambientcg.com/view old iron grated street drain gully cover photogrammetry",
+          "status": "candidate",
+          "asset": "Grate 002",
+          "url": "https://ambientcg.com/view?id=Grate002",
+          "creator": "ambientCG",
+          "format": "Photogrammetry PBR",
+          "fit": "Period and pitch uncertain. A flat scan cannot supply the slot depth of a close foreground grate.",
+          "costUSD": 0,
+          "terms": "CC0",
+          "access": "Public CC0"
+        },
+        "sketchfab": {
+          "query": "site:sketchfab.com/3d-models old iron grated street drain gully cover photogrammetry downloadable",
+          "status": "blocked",
+          "asset": "Countryside road drainage grate",
+          "url": "https://sketchfab.com/3d-models/countryside-road-drainage-grate-8d9783b2cf5144a58f9268d64bcf6ccd",
+          "creator": "matousekfoto",
+          "format": "249k triangles",
+          "fit": "Large fixed scan for a small inlet. No download confirmed.",
+          "costUSD": null,
+          "terms": "No licence verified",
+          "access": "Indexed listing only, no account action"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Detective City
 
+[Open the Phase 0 advisor review](docs/Phase-00/README.md) for the DC027 gameplay video, comparison gallery, visual scores, technical evidence, Shadow specifications and proposed next decision.
+
 The [production roadmap](docs/AAA_PRODUCTION_ROADMAP.md) defines the visual review process. Phase 0 reopened local DC027 at 1920 × 1080. Muir's foot contact and framing remain open. The proposed next study requires director approval.
 
 ## DC-026 · Clockmaker Street in the rain

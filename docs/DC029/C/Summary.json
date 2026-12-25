@@ -1,0 +1,40 @@
+{
+  "Play": {
+    "frames": 400,
+    "settled_frames": 338,
+    "camera": [
+      -466.3401,
+      7.0,
+      142.3671,
+      0.9945,
+      0.0,
+      -0.1045,
+      0.1045,
+      0.0,
+      0.9945
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 21.694,
+      "p95": 29.4644,
+      "peak": 435.1212
+    },
+    "over_33ms": 9,
+    "mean_fps": 42.53,
+    "GPUTime": {
+      "median": 12.752,
+      "p95": 14.3671,
+      "peak": 16.0641
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4183.84,
+      "p95": 4185.2148,
+      "peak": 4247.9648
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 64.678,
+      "p95": 64.678,
+      "peak": 64.678
+    }
+  }
+}

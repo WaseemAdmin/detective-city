@@ -10,7 +10,7 @@ Follow [project rules](../AGENTS.md), the [development skill](../.agents/skills/
 
 ## Proposed phases
 
-**DC028 update.** Waseem selected a small [environment benchmark](DC028/README.md) ahead of the proposed foot-contact study. The isolated candidate combines architecture, surfaces and limited lighting work. The next decision is whether the evidence warrants wider reconstruction. Character, horse and NPC production remain separate.
+**DC029 update.** Waseem retained the [DC028 street](DC028/README.md) as the foundation for an isolated [lighting and material benchmark](DC029/README.md). Judge the normal camera against C alongside measured frame time, streaming, contact and watch visibility. Director review precedes expansion. Character, horse and NPC production remain separate.
 
 | Phase | Work and exit evidence |
 |---|---|

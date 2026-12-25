@@ -1,0 +1,294 @@
+{
+  "Bridge": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -115.0,
+      23.0,
+      129.0,
+      0.9877,
+      0.0,
+      0.1564,
+      -0.1564,
+      0.0,
+      0.9877
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 15.518,
+      "p95": 18.5049,
+      "peak": 21.1167
+    },
+    "over_33ms": 0,
+    "mean_fps": 63.74,
+    "GPUTime": {
+      "median": 11.159,
+      "p95": 12.5136,
+      "peak": 12.9385
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3766.121,
+      "p95": 3766.2461,
+      "peak": 3766.2461
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Contact": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -320.0,
+      -5.0,
+      39.0,
+      0.9606,
+      -0.2574,
+      -0.1045,
+      0.101,
+      -0.027054,
+      0.9945
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 19.802,
+      "p95": 23.0883,
+      "peak": 26.8096
+    },
+    "over_33ms": 0,
+    "mean_fps": 50.28,
+    "GPUTime": {
+      "median": 13.045,
+      "p95": 13.8889,
+      "peak": 14.3487
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4161.957,
+      "p95": 4289.957,
+      "peak": 4289.957
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Facade": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -30.0,
+      192.0,
+      145.0,
+      0.5589,
+      0.8285,
+      -0.034899,
+      0.019516,
+      0.028933,
+      0.9994
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 16.546,
+      "p95": 20.0892,
+      "peak": 25.6227
+    },
+    "over_33ms": 0,
+    "mean_fps": 59.53,
+    "GPUTime": {
+      "median": 12.333,
+      "p95": 13.7537,
+      "peak": 14.2899
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3637.809,
+      "p95": 3637.8086,
+      "peak": 3637.8086
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Matched": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -465.0,
+      85.0,
+      113.0,
+      0.9997,
+      0.0,
+      -0.026177,
+      0.026177,
+      0.0,
+      0.9997
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 17.676,
+      "p95": 20.4826,
+      "peak": 25.3965
+    },
+    "over_33ms": 0,
+    "mean_fps": 56.19,
+    "GPUTime": {
+      "median": 12.485,
+      "p95": 13.7313,
+      "peak": 14.4125
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3709.426,
+      "p95": 3709.4258,
+      "peak": 3709.4258
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Play": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -466.3401,
+      7.0,
+      142.3671,
+      0.9945,
+      0.0,
+      -0.1045,
+      0.1045,
+      0.0,
+      0.9945
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 20.614,
+      "p95": 25.5966,
+      "peak": 32.1325
+    },
+    "over_33ms": 0,
+    "mean_fps": 47.75,
+    "GPUTime": {
+      "median": 13.27,
+      "p95": 14.2809,
+      "peak": 14.7745
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4097.637,
+      "p95": 4097.7617,
+      "peak": 4097.7617
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Road": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      -236.0,
+      175.0,
+      46.0,
+      0.9568,
+      0.2034,
+      -0.2079,
+      0.2034,
+      0.043227,
+      0.9781
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 18.577,
+      "p95": 23.5258,
+      "peak": 29.1445
+    },
+    "over_33ms": 0,
+    "mean_fps": 52.46,
+    "GPUTime": {
+      "median": 13.317,
+      "p95": 14.6052,
+      "peak": 15.1669
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3701.684,
+      "p95": 3701.6836,
+      "peak": 3701.6836
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Route": {
+    "frames": 900,
+    "settled_frames": 721,
+    "FrameTime": {
+      "median": 18.944,
+      "p95": 22.9886,
+      "peak": 444.9462
+    },
+    "over_33ms": 6,
+    "mean_fps": 47.61,
+    "GPUTime": {
+      "median": 13.26,
+      "p95": 14.8731,
+      "peak": 20.6855
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 4316.848,
+      "p95": 4317.6445,
+      "peak": 4320.832
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  },
+  "Sign": {
+    "frames": 400,
+    "settled_frames": 400,
+    "camera": [
+      380.0,
+      140.0,
+      159.0,
+      0.3039,
+      0.8827,
+      0.3584,
+      -0.1167,
+      -0.3388,
+      0.9336
+    ],
+    "settled_at_shot": true,
+    "FrameTime": {
+      "median": 15.084,
+      "p95": 18.1565,
+      "peak": 23.3977
+    },
+    "over_33ms": 0,
+    "mean_fps": 65.41,
+    "GPUTime": {
+      "median": 10.669,
+      "p95": 12.0526,
+      "peak": 12.6858
+    },
+    "GPUMem/LocalUsedMB": {
+      "median": 3634.809,
+      "p95": 3634.8086,
+      "peak": 3634.8086
+    },
+    "RayTracingGeometry/TotalResidentSizeMB": {
+      "median": 0.0,
+      "p95": 0.0,
+      "peak": 0.0
+    }
+  }
+}

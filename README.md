@@ -1,5 +1,7 @@
 # Detective City
 
+[DC029 lighting review](docs/DC029/README.md) shows the reopened Unreal street, practical lighting, wet paving and matched cameras. The corrected third-person view averaged 47.75 fps across 400 settled frames. Independent visual scores vary and the 6.5 target remains open. Next, inspect the playable study before deciding on further work.
+
 [DC028 environment review](docs/DC028/README.md) compares the isolated Unreal street with DC027 and reference C. The route and watch test passed. The visual target remains open. Director review precedes any wider reconstruction.
 
 [Open the Phase 0 advisor review](docs/Phase-00/README.md) for the DC027 gameplay video, comparison gallery, visual scores, technical evidence, Shadow specifications and proposed next decision.

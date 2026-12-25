@@ -1,8 +1,10 @@
 # Detective City
 
+[DC028 environment review](docs/DC028/README.md) compares the isolated Unreal street with DC027 and reference C. The route and watch test passed. The visual target remains open. Director review precedes any wider reconstruction.
+
 [Open the Phase 0 advisor review](docs/Phase-00/README.md) for the DC027 gameplay video, comparison gallery, visual scores, technical evidence, Shadow specifications and proposed next decision.
 
-The [production roadmap](docs/AAA_PRODUCTION_ROADMAP.md) defines the visual review process. Phase 0 reopened local DC027 at 1920 × 1080. Muir's foot contact and framing remain open. The proposed next study requires director approval.
+The [production roadmap](docs/AAA_PRODUCTION_ROADMAP.md) defines the visual review process. Phase 0 reopened local DC027 at 1920 × 1080. Muir's foot contact and framing remain open for a separate character milestone.
 
 ## DC-026 · Clockmaker Street in the rain
 

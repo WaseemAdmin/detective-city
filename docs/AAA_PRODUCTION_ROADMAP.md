@@ -10,6 +10,8 @@ Follow [project rules](../AGENTS.md), the [development skill](../.agents/skills/
 
 ## Proposed phases
 
+**DC028 update.** Waseem selected a small [environment benchmark](DC028/README.md) ahead of the proposed foot-contact study. The isolated candidate combines architecture, surfaces and limited lighting work. The next decision is whether the evidence warrants wider reconstruction. Character, horse and NPC production remain separate.
+
 | Phase | Work and exit evidence |
 |---|---|
 | 0 · Baseline | Inspect the actual game, match C, rank visible failures and document limitations. Review only. DC026 is the published gameplay baseline. Local DC027 HighSutherlandPassage has route evidence and open visual and review issues. |
